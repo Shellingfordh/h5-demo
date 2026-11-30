@@ -1,661 +1,1784 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>衣间星河 VESTORIA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#282338;--muted:#817b91;--line:#eee9f2;--paper:#fbf9fc;--lav:#eee8f8;--violet:#8066a9;--plum:#55436f;--rose:#d9a8b9;--sage:#b9c8bb;--gold:#c5a875;--shadow:0 18px 50px #55436f12}
-*{box-sizing:border-box}body{margin:0;background:#f5f1f7;color:var(--ink);font-family:"DM Sans","PingFang SC",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #9d83c2;outline-offset:2px}
-.app{min-height:100vh;max-width:1600px;margin:auto;background:var(--paper);display:grid;grid-template-columns:250px 1fr;box-shadow:0 0 80px #44345112}
-.sidebar{background:#f6f1f7;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px;min-height:100vh;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.brand-mark{width:38px;height:38px;border-radius:14px;background:linear-gradient(145deg,#8c78b4,#d9a8b9);color:white;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px #8066a933}.brand-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px;letter-spacing:.06em}.brand-en{font-size:9px;letter-spacing:.25em;color:var(--violet);margin-top:3px}
-.side-label{font-size:10px;letter-spacing:.16em;color:#a29aaa;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{background:transparent;text-align:left;color:#827b8d;padding:12px 13px;border-radius:13px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:600;transition:.2s}.nav button .ico{font-size:17px;width:20px;text-align:center}.nav button.active,.nav button:hover{background:white;color:var(--plum);box-shadow:0 5px 18px #49345c0b}.nav button.active{font-weight:700}.side-bottom{margin-top:auto}.profile-mini{display:flex;align-items:center;gap:10px;padding:13px;background:#fff;border-radius:16px}.avatar-mini{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e8c6d4,#a99bc8);display:grid;place-items:center}.profile-mini b{font-size:12px}.profile-mini small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.main{min-width:0}.topbar{height:76px;padding:0 42px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#fff9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:10}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--violet);font-weight:700}.page-title{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:600;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;color:#6e6579;font-size:11px}.primary{background:var(--plum);color:white;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:700;box-shadow:0 8px 20px #55436f22}.primary:hover{background:#453458}.soft{background:white;border:1px solid var(--line);color:var(--plum);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700}.content{padding:30px 42px 60px;max-width:1450px;margin:auto}.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.section-head h2{font:600 25px "Noto Serif SC",serif;margin:4px 0}.section-head p{font-size:12px;color:var(--muted);margin:0}.muted{color:var(--muted)}.tiny{font-size:10px;color:var(--muted)}.grid{display:grid;gap:18px}.home-grid{grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr)}.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.hero{padding:24px;min-height:440px;position:relative;overflow:hidden;background:linear-gradient(125deg,#f2edf8 0%,#faf5f6 52%,#eef3ef 100%)}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#fff8;right:8%;top:8%;filter:blur(2px)}.hero-copy{position:relative;z-index:2;max-width:340px}.hero-copy h1{font:600 32px/1.35 "Noto Serif SC",serif;margin:14px 0 9px}.hero-copy p{font-size:12px;line-height:1.9;color:#756d80}.hero-stage{position:absolute;right:2%;bottom:-10px;width:52%;height:95%;z-index:1}.hero-stage canvas{width:100%;height:100%;display:block}.hero-foot{position:absolute;left:24px;bottom:22px;z-index:3;display:flex;gap:8px;align-items:center}.look-chip{background:#ffffffc9;border:1px solid #fff;padding:9px 13px;border-radius:12px;font-size:10px;color:#685d78;backdrop-filter:blur(12px)}
-.stack{display:grid;gap:18px}.welcome-card{padding:22px}.welcome-card h3{font:600 19px "Noto Serif SC",serif;margin:9px 0}.welcome-card p{font-size:11px;line-height:1.8;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#faf8fb;border-radius:13px;padding:12px}.stat b{display:block;font:600 20px "DM Sans";color:var(--plum)}.stat span{font-size:9px;color:var(--muted)}
-.card-head{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0}.card-head h3{font:600 17px "Noto Serif SC",serif;margin:0}.card-body{padding:18px 20px 20px}.recommend-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f3eff5}.recommend-row:last-child{border:0}.swatch{width:48px;height:55px;border-radius:12px;flex-shrink:0;border:1px solid #eee}.recommend-row b{font-size:11px}.recommend-row small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.two-col{grid-template-columns:1fr 1fr}.feature-card{padding:20px;min-height:165px;position:relative;overflow:hidden}.feature-card h3{font:600 18px "Noto Serif SC",serif;margin:9px 0}.feature-card p{font-size:11px;color:var(--muted);max-width:260px;line-height:1.8}.feature-card .big-ico{position:absolute;right:20px;bottom:12px;font-size:64px;opacity:.18}
-.studio-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.85fr);gap:18px;align-items:start}.studio-main{overflow:hidden}.studio-toolbar{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.studio-toolbar b{font-size:13px}.stage-wrap{height:580px;position:relative;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#f2edf8 53%,#e9e3ef 100%);overflow:hidden}.stage-wrap canvas{width:100%;height:100%;display:block}.stage-top{position:absolute;left:18px;top:16px;display:flex;gap:7px;z-index:2}.stage-label{background:#ffffffc9;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:999px;padding:8px 11px;font-size:10px;color:#655a75}.stage-controls{position:absolute;right:16px;top:16px;display:grid;gap:7px;z-index:2}.icon-btn{width:34px;height:34px;border-radius:11px;background:#ffffffcf;border:1px solid #fff;color:#655a75}.stage-bottom{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;z-index:2}.stage-hint{font-size:10px;color:#81788c;background:#ffffffb8;padding:8px 11px;border-radius:10px}.style-switch{display:flex;gap:5px;background:#eae5ef;padding:4px;border-radius:12px}.style-switch button{font-size:10px;color:#766c82;padding:8px 10px;background:transparent;border-radius:9px}.style-switch button.active{background:white;color:var(--plum);box-shadow:0 3px 10px #46335212}
-.control-panel{padding:18px;display:grid;gap:17px}.control-tabs{display:flex;border-bottom:1px solid var(--line);gap:18px}.control-tabs button{background:none;color:#92899b;font-size:11px;padding:0 0 11px}.control-tabs button.active{color:var(--plum);border-bottom:2px solid var(--violet);font-weight:700}.control-section{display:none}.control-section.active{display:block}.field{margin-bottom:15px}.field-title{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:9px}.field-title small{color:var(--muted);font-weight:400}.swatches{display:flex;gap:8px;flex-wrap:wrap}.color-dot{width:27px;height:27px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd;cursor:pointer}.color-dot.selected{box-shadow:0 0 0 2px var(--violet)}input[type=range]{width:100%;accent-color:var(--violet)}.range-row{display:flex;align-items:center;gap:12px}.range-row input{flex:1}.range-row span{font-size:10px;color:var(--muted);width:30px;text-align:right}.option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.option{background:#faf8fb;border:1px solid var(--line);padding:10px 6px;border-radius:11px;text-align:center;font-size:10px;color:#6f657b}.option.active{border-color:#a18aba;background:#f5f0fa;color:var(--plum)}.category-tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px}.category-tabs button{white-space:nowrap;border-radius:999px;padding:8px 11px;background:#f6f3f8;color:#82788d;font-size:10px}.category-tabs button.active{background:var(--plum);color:white}.wardrobe-mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;max-height:280px;overflow:auto}.garment{border:1px solid var(--line);border-radius:13px;padding:9px;background:#fff;text-align:left;min-width:0}.garment.active{border-color:#967bb6;background:#f8f4fb}.garment-art{height:82px;border-radius:9px;display:grid;place-items:center;font-size:32px;margin-bottom:8px}.garment b{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.garment small{font-size:9px;color:var(--muted)}
-.wardrobe-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.wardrobe-grid{grid-template-columns:repeat(4,1fr)}.wardrobe-card{padding:12px}.wardrobe-card .garment-art{height:150px;font-size:54px}.wardrobe-card b{font-size:12px}.wardrobe-card small{font-size:10px}.tag{display:inline-block;padding:5px 8px;border-radius:999px;background:#f4eff8;color:#79688e;font-size:9px;margin-top:8px}
-.ai-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px}.chat-panel{padding:20px;min-height:560px;display:flex;flex-direction:column}.chat-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}.ai-orb{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#927bb4,#d9a8b9);display:grid;place-items:center;color:white}.chat-messages{flex:1;padding:18px 0;display:grid;align-content:start;gap:14px;max-height:420px;overflow:auto}.bubble{max-width:84%;padding:13px 15px;border-radius:16px;font-size:11px;line-height:1.8}.bubble.ai{background:#f5f1f8;border:1px solid #eee8f3}.bubble.user{background:var(--plum);color:white;margin-left:auto}.chat-input{display:flex;gap:8px}.chat-input input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11px}.product-card{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px}.product-art{width:74px;height:88px;border-radius:10px;display:grid;place-items:center;font-size:34px;flex-shrink:0}.product-card b{font-size:11px}.product-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:5px 0}.price{font-size:12px;font-weight:700;color:#7b527d}.product-actions{display:flex;gap:7px;margin-top:7px}.product-actions button{font-size:9px;padding:7px 9px;border-radius:8px}.community-grid{grid-template-columns:repeat(3,1fr)}.post{overflow:hidden}.post-art{height:240px;background:linear-gradient(145deg,#f3edf7,#f9edf1);display:grid;place-items:center;position:relative}.post-art canvas{width:100%;height:100%}.post-body{padding:15px}.post-body b{font-size:12px}.post-body p{font-size:10px;color:var(--muted);line-height:1.6}.post-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted)}
-.modal-backdrop{position:fixed;inset:0;background:#241b30a6;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:white;border-radius:22px;padding:24px;box-shadow:0 25px 80px #17101f44}.modal h3{font:600 20px "Noto Serif SC",serif;margin:0 0 6px}.modal p{font-size:11px;color:var(--muted);line-height:1.7}.modal label{font-size:10px;color:#746b7d;display:block;margin:13px 0 6px}.modal input,.modal select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:11px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#33273f;color:white;border-radius:999px;padding:11px 17px;font-size:11px;z-index:100;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}
-.mobile-nav{display:none}
-@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.content{padding:24px}.topbar{padding:0 24px}.home-grid,.studio-layout,.ai-layout{grid-template-columns:1fr}.studio-layout .control-panel{grid-template-columns:1fr 1fr}.wardrobe-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.app{display:block;padding-bottom:68px}.sidebar{display:none}.topbar{height:64px;padding:0 17px}.topbar .eyebrow{display:none}.page-title{font-size:17px}.top-actions .pill{display:none}.content{padding:18px 14px 28px}.hero{min-height:430px}.hero-copy h1{font-size:26px;max-width:220px}.hero-stage{width:75%;height:74%;right:-2%;bottom:5px}.hero-foot{left:15px;bottom:15px}.studio-layout .control-panel{grid-template-columns:1fr}.stage-wrap{height:480px}.wardrobe-grid{grid-template-columns:repeat(2,1fr)}.wardrobe-card .garment-art{height:120px}.community-grid{grid-template-columns:repeat(2,1fr)}.post-art{height:180px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;background:#fffd;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:20}.mobile-nav button{background:none;color:#93899e;font-size:9px;display:grid;gap:4px;justify-items:center}.mobile-nav button span:first-child{font-size:17px}.mobile-nav button.active{color:var(--plum);font-weight:700}.section-head h2{font-size:22px}}
+# VESTORIA｜AI 真实照片虚拟试穿与智能穿搭生成专项方案
 
-/* VESTORIA MOBILE APP: phone-first layout at every viewport width */
-html,body{width:100%;height:100%;min-height:100%;margin:0}
-body{display:flex;justify-content:center;align-items:center;padding:0;background:radial-gradient(circle at 15% 15%,#e9e0f1 0%,transparent 42%),radial-gradient(circle at 85% 20%,#f4e5ec 0%,transparent 40%),#e9e5ec;overflow:hidden}
-.app{width:min(430px,100vw);height:min(920px,100dvh);min-height:0;margin:0;display:block;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 18px 70px #34243f25;border-radius:34px}
-.sidebar{display:none!important}
-.main{width:100%;height:100%;min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.topbar{height:auto;min-height:64px;flex:0 0 auto;padding:calc(9px + env(safe-area-inset-top)) 15px 10px;border-bottom:1px solid #eee9f2;background:#fffE;position:relative;top:auto}
-.topbar .eyebrow{display:none}
-.page-title{font-size:17px;margin:0}
-.top-actions{gap:6px}
-.top-actions .pill{display:none}
-.top-actions .soft{width:34px;height:34px;padding:0;border-radius:50%}
-.top-actions .primary{padding:9px 11px;font-size:10px}
-.content{width:100%;max-width:none;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:15px 13px calc(92px + env(safe-area-inset-bottom));margin:0}
-.content::-webkit-scrollbar{display:none}
-.section-head{align-items:center;gap:8px;margin-bottom:14px}
-.section-head h2{font-size:21px}
-.section-head p{font-size:10px;line-height:1.6}
-.home-grid,.studio-layout,.ai-layout,.two-col{grid-template-columns:minmax(0,1fr);gap:12px}
-.hero{min-height:420px;padding:18px}
-.hero-copy{max-width:70%}
-.hero-copy h1{font-size:26px;line-height:1.4;max-width:220px}
-.hero-copy p{font-size:11px;line-height:1.8}
-.hero-stage{width:75%;height:76%;right:-4%;bottom:3px}
-.hero-foot{left:13px;bottom:13px;gap:5px;flex-wrap:wrap}
-.look-chip{padding:7px 9px;font-size:9px}
-.stack{gap:12px}
-.welcome-card{padding:17px}
-.card-head{padding:16px 15px 0}
-.card-head h3{font-size:15px}
-.card-body{padding:13px 15px 16px}
-.feature-card{min-height:145px;padding:17px}
-.studio-layout{display:flex;flex-direction:column;align-items:stretch}
-.studio-main,.control-panel{width:100%;min-width:0}
-.studio-toolbar{padding:13px;gap:8px}
-.studio-toolbar>div:last-child{gap:5px!important}
-.studio-toolbar .soft,.studio-toolbar .primary{padding:9px 10px;font-size:10px}
-.stage-wrap{height:clamp(330px,49dvh,440px);touch-action:pan-y}
-.stage-top{left:10px;top:10px;gap:5px}
-.stage-label{padding:7px 8px;font-size:9px}
-.stage-controls{right:10px;top:10px}
-.stage-bottom{left:10px;right:10px;bottom:10px;gap:6px}
-.stage-hint{font-size:9px;padding:7px 8px}
-.control-panel{padding:14px;gap:13px}
-.control-tabs{gap:15px;overflow-x:auto;white-space:nowrap}
-.control-tabs button{font-size:10px}
-.control-section .field{margin-bottom:13px}
-.option-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.wardrobe-top{align-items:flex-start;gap:8px;flex-direction:column}
-.wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.wardrobe-card{padding:9px;min-width:0}
-.wardrobe-card .garment-art{height:116px;font-size:42px}
-.wardrobe-card b{font-size:10px;line-height:1.5;display:block}
-.wardrobe-card small{font-size:9px;line-height:1.5}
-.wardrobe-mini-grid{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
-.chat-panel{min-height:470px;padding:14px}
-.chat-messages{min-height:230px;max-height:42dvh}
-.chat-input input{font-size:12px;min-width:0}
-.product-card{gap:9px;padding:9px}
-.product-art{width:64px;height:76px;flex:0 0 64px}
-.community-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.post-art{height:155px}
-.post-body{padding:11px}
-.post-body b{font-size:10px;line-height:1.5}
-.post-body p{font-size:9px}
-.mobile-nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#fffd;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid #eee9f2;z-index:30}
-.mobile-nav button{min-width:0;padding:3px 0;background:transparent;color:#93899e;font-size:9px;display:grid;gap:4px;justify-items:center;align-content:center}
-.mobile-nav button span:first-child{font-size:19px;line-height:1.1}
-.mobile-nav button.active{color:var(--plum);font-weight:700}
-.modal-backdrop{position:absolute;inset:0;align-items:flex-end;padding:0;z-index:60}
-.modal{width:100%;max-height:86%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
-.modal h3{font-size:18px}
-.toast{position:absolute;bottom:82px;max-width:calc(100% - 36px);white-space:normal;text-align:center}
-@media(max-width:430px){body{background:var(--paper)}.app{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
-@media(max-width:360px){.content{padding-left:10px;padding-right:10px}.hero{min-height:400px}.hero-copy h1{font-size:23px}.stage-wrap{height:320px}.mobile-nav button{font-size:8px}.section-head h2{font-size:19px}}
-@media(min-width:431px){.app{outline:1px solid #ffffffaa}}
+> **文档版本：** V1.0  
+> **产品模块：** AI 穿搭 / 虚拟试穿 / 智能衣橱  
+> **文档性质：** 产品需求 + AI 技术方案 + 数据结构 + 接口设计 + 测试验收  
+> **核心原则：** 用户上传自己的照片和衣服，AI 理解人物、衣物、天气和场景，生成用户穿着指定衣服的真实效果图片。  
+> **首期实现方向：** 多图参考的 AI 图像生成，不以 3D 人体建模、服装网格、骨骼绑定和布料模拟作为前置条件。
 
+---
 
-/* Gender selector and local demo model status */
-.gender-switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:#eee9f3;border:1px solid #e8e0ed}
-.gender-switch button{padding:7px 9px;border-radius:8px;background:transparent;color:#81778e;font-size:10px;font-weight:700;white-space:nowrap}
-.gender-switch button.active{background:#fff;color:var(--plum);box-shadow:0 2px 8px #46335212}
-.demo-status{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:3;max-width:65%;padding:7px 10px;border:1px solid #ffffffb8;border-radius:999px;background:#ffffffc9;color:#776b86;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(10px)}
-.demo-status.loading{color:#8268a5}.demo-status.ready{color:#58775e}
-@media(max-width:360px){.gender-switch button{padding:7px 6px;font-size:9px}.studio-toolbar .primary{padding:8px 8px}}
+# 一、产品方向重新定义
 
-/* Multi-angle garment intake: full-screen mobile workflow */
-.upload-flow{display:none;position:fixed;z-index:80;inset:0;width:min(430px,100vw);height:min(920px,100dvh);left:50%;top:50%;transform:translate(-50%,-50%);background:#fbf9fc;color:var(--ink);flex-direction:column;overflow:hidden;border-radius:30px;box-shadow:0 24px 90px #241b3040}
-.upload-flow.active{display:flex}
-.upload-header{height:68px;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(9px + env(safe-area-inset-top)) 16px 9px;border-bottom:1px solid var(--line);background:#fff}
-.upload-back,.upload-close{width:36px;height:36px;border-radius:50%;background:#f5f1f8;color:var(--plum);font-size:23px;display:grid;place-items:center;flex:0 0 auto}
-.upload-close{font-size:15px;margin-left:auto}
-.upload-header-copy{display:grid;gap:3px}.upload-header-copy b{font-size:14px}.upload-header-copy small{font-size:10px;color:var(--muted)}
-.upload-progress{height:3px;background:#eee9f2;flex:0 0 auto}.upload-progress>div{height:100%;width:20%;background:linear-gradient(90deg,#8066a9,#d9a8b9);transition:width .3s}
-.upload-flow-body{min-height:0;flex:1;overflow:auto;padding:22px 17px 24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.upload-flow-body::-webkit-scrollbar{display:none}
-.upload-step{display:none;animation:uploadFade .25s ease}.upload-step.active{display:block}
-@keyframes uploadFade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.upload-kicker{font-size:9px;letter-spacing:.18em;font-weight:700;color:var(--violet);margin-bottom:10px}
-.upload-step h2{font:600 24px/1.35 "Noto Serif SC",serif;margin:0 0 8px;color:#30283d}
-.upload-lead{font-size:11px;line-height:1.85;color:#82798d;margin:0 0 20px}
-.upload-illustration{height:142px;border-radius:20px;background:linear-gradient(135deg,#f0eaf7,#f8edf1 60%,#eef2ed);position:relative;display:grid;place-items:center;overflow:hidden;margin-bottom:20px}
-.upload-orbit{position:absolute;width:116px;height:116px;border:1px solid #bba9ce;border-radius:50%;box-shadow:0 0 0 18px #fff4,0 0 0 36px #fff2}
-.upload-illustration-icon{font-size:58px;color:#8e78aa;z-index:1;text-shadow:0 8px 25px #8066a933}
-.upload-illustration>span{position:absolute;bottom:12px;font-size:8px;letter-spacing:.24em;color:#998ba8}
-.upload-field-label{font-size:11px;font-weight:700;margin-bottom:10px}
-.upload-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.upload-type{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 5px 10px;text-align:center;display:grid;justify-items:center;gap:5px;color:#655b72;min-width:0}
-.upload-type>span{font-size:23px}.upload-type b{font-size:10px}.upload-type small{font-size:8px;color:#9a91a2;white-space:nowrap}
-.upload-type.selected{border-color:#9d85b9;background:#f7f2fa;box-shadow:0 0 0 2px #a18aba18}
-.upload-tip{display:flex;gap:10px;padding:13px;margin-top:16px;border-radius:14px;background:#f4f0f7;color:#756a84}
-.upload-tip>span{font-size:15px;color:#947daf}.upload-tip b{font-size:10px}.upload-tip p{font-size:9px;line-height:1.7;color:#8b8295;margin:4px 0 0}.upload-tip.compact{margin-top:13px}
-.capture-summary{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:9px;color:var(--muted)}
-.capture-count{font-size:11px;font-weight:700;color:var(--plum);background:#f0eaf6;border-radius:999px;padding:7px 10px}
-.capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.capture-card{min-width:0;border:1px solid var(--line);border-radius:15px;padding:8px;background:#fff;overflow:hidden}
-.capture-preview{height:130px;border-radius:10px;background:linear-gradient(145deg,#f6f3f8,#eee9f2);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.capture-preview:before{content:"";position:absolute;width:66px;height:94px;border:1px dashed #c6b9d2;border-radius:28px 28px 12px 12px;opacity:.65}
-.capture-preview img{position:absolute;width:100%;height:100%;object-fit:cover}
-.capture-guide{font:600 28px "Noto Serif SC",serif;color:#aa9bb9;z-index:1;opacity:.7}
-.capture-preview small{position:absolute;bottom:7px;z-index:2;background:#ffffffd9;color:#8a7f96;border-radius:20px;padding:4px 8px;font-size:8px}
-.capture-card-info{display:flex;justify-content:space-between;align-items:start;gap:4px;padding:9px 1px 7px}
-.capture-card-info b{display:block;font-size:10px}.capture-card-info small{display:block;font-size:8px;line-height:1.5;color:#968da0;margin-top:3px}
-.capture-card-info em{font-style:normal;font-size:8px;color:#9479a9;white-space:nowrap}
-.capture-card.done{border-color:#b8c9bc}.capture-card.done .capture-action{background:#edf4ee;color:#56735d}
-.capture-action{height:34px;border-radius:9px;background:#f5f1f8;color:#705b88;font-size:9px;font-weight:700;display:grid;place-items:center}
-.capture-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.ai-build-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#f7f2fa,#fff);padding:22px 18px;text-align:center}
-.ai-build-orb{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#8c78b4,#d9a8b9);margin:0 auto 13px;display:grid;place-items:center;color:white;font-size:28px;position:relative;box-shadow:0 10px 30px #8066a933}
-.ai-build-ring{position:absolute;inset:-7px;border:1px solid #bca9cf;border-radius:50%;border-top-color:transparent;animation:spin 2s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ai-build-card>b{display:block;font:600 15px "Noto Serif SC",serif}.ai-build-card>small{display:block;font-size:9px;color:var(--muted);margin-top:6px}
-.ai-build-progress{height:5px;background:#ebe5f0;border-radius:10px;margin:17px 0 8px;overflow:hidden}.ai-build-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8066a9,#d9a8b9);transition:width .35s}
-.ai-build-percent{font-size:10px;font-weight:700;color:var(--plum)}
-.asset-pipeline{display:grid;gap:0;margin-top:16px}
-.pipeline-item{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid #eee9f2}
-.pipeline-item>span{width:28px;height:28px;border-radius:9px;background:#f1edf5;display:grid;place-items:center;font-size:9px;color:#8d7ba3}
-.pipeline-item div{flex:1;min-width:0}.pipeline-item b{font-size:10px;display:block}.pipeline-item small{font-size:8px;color:var(--muted);display:block;margin-top:3px}
-.pipeline-item>i{font-size:8px;color:#a39aaa;font-style:normal}.pipeline-item.done>span{background:#eaf2eb;color:#55765d}.pipeline-item.done>i{color:#5d8564}
-.demo-disclaimer{font-size:9px;line-height:1.7;color:#8d8297;background:#f5f1f7;padding:11px 12px;border-radius:11px;margin-top:14px}
-.asset-preview-card{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:15px;background:white;margin-bottom:17px}
-.asset-preview-image{width:76px;height:88px;flex:0 0 76px;border-radius:11px;background:linear-gradient(145deg,#f1eaf6,#f8edf1);display:grid;place-items:center;font-size:25px;overflow:hidden}
-.asset-preview-image img{width:100%;height:100%;object-fit:cover}
-.asset-preview-copy{display:grid;gap:6px;min-width:0}.asset-preview-copy b{font-size:12px}.asset-preview-copy small{font-size:9px;color:var(--muted)}
-.asset-status{font-size:9px;color:#63816a}
-.review-fields{display:grid;gap:13px}.review-fields label{font-size:10px;color:#746b7d;display:grid;gap:6px}
-.review-fields input,.review-fields select{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;padding:0 11px;background:#fff;color:var(--ink);font-size:11px;min-width:0}
-.review-fields input[type=color]{padding:5px;height:42px}
-.review-two{display:grid;grid-template-columns:1fr 86px;gap:10px}
-.review-note{font-size:9px;line-height:1.6;color:#8a7d98;background:#f4f0f7;border-radius:11px;padding:11px}
-.upload-success-icon{width:64px;height:64px;border-radius:50%;margin:34px auto 20px;background:linear-gradient(135deg,#8c78b4,#d9a8b9);display:grid;place-items:center;color:#fff;font-size:27px;box-shadow:0 10px 28px #8066a933}
-.success-title{text-align:center!important}.success-lead{text-align:center;margin:0 auto 22px;max-width:270px}
-.success-asset{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;display:flex;align-items:center;gap:12px;min-height:100px}
-.success-actions{display:grid;gap:9px;margin-top:22px}.success-actions button{height:46px}
-.upload-footer{flex:0 0 auto;display:flex;gap:9px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
-.upload-secondary,.upload-next{height:44px;border-radius:13px;font-size:11px;font-weight:700}
-.upload-secondary{padding:0 15px;background:#f5f1f8;color:#756a84}
-.upload-next{flex:1;background:var(--plum);color:white;box-shadow:0 7px 18px #55436f22}
-.upload-next span{font-size:16px;margin-left:5px}
-.upload-flow.complete .upload-footer{display:none}
-@media(max-width:430px){.upload-flow{width:100vw;height:100dvh;border-radius:0;box-shadow:none}.upload-flow-body{padding-left:15px;padding-right:15px}.upload-header{padding-top:calc(9px + env(safe-area-inset-top))}}
-@media(max-height:740px){.capture-preview{height:108px}.upload-flow-body{padding-top:16px}.upload-illustration{height:115px}}
+## 1.1 我们究竟要做什么
 
-</style>
-</head>
-<body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">衣间星河</div><div class="brand-en">V E S T O R I A</div></div></div>
-  <div><div class="side-label">YOUR UNIVERSE</div><nav class="nav">
-    <button class="active" data-view="home"><span class="ico">⌂</span>我的世界</button>
-    <button data-view="wardrobe"><span class="ico">▧</span>数字衣橱</button>
-    <button data-view="studio"><span class="ico">✧</span>角色工坊</button>
-    <button data-view="stylist"><span class="ico">✳</span>AI 穿搭顾问</button>
-    <button data-view="community"><span class="ico">♡</span>灵感社区</button>
-    <button data-view="profile"><span class="ico">◉</span>个人空间</button>
-  </nav></div>
-  <div class="side-bottom"><div class="side-label">ACCOUNT</div><button class="profile-mini" style="border:0;width:100%;text-align:left;cursor:pointer" onclick="go('profile')"><div class="avatar-mini">✦</div><div><b>星河收藏家</b><small>个人空间 · 我的造型档案</small></div></button></div>
-</aside>
-<main class="main">
-<header class="topbar"><div><div class="eyebrow" id="topEyebrow">YOUR PERSONAL FASHION UNIVERSE</div><div class="page-title" id="pageTitle">我的世界</div></div><div class="top-actions"><span class="pill">✦ 今日灵感已更新</span><button class="soft" onclick="go('profile')" aria-label="个人空间">我</button><button class="primary" onclick="openUpload()">＋ 录入衣物</button></div></header>
-<div class="content">
-<section class="view active" id="view-home">
-  <div class="grid home-grid">
-    <div class="panel hero">
-      <div class="hero-copy"><div class="eyebrow">A WORLD DRESSED BY YOU</div><h1>让每一种<br>风格都有自己的星球。</h1><p>把现实衣橱带进数字世界，为你的角色创造下一套造型。灵感、搭配与发现，都从这里开始。</p><button class="primary" onclick="go('studio')">进入角色工坊　↗</button></div>
-      <div class="hero-stage" id="homeStage"></div>
-      <div class="hero-foot"><span class="look-chip">✦ <b id="homeCharacterName">星野 · Luna</b></span><span class="look-chip" id="homeLook">秋日学院清冷风</span></div>
-    </div>
-    <div class="stack">
-      <div class="panel welcome-card"><div class="eyebrow">YOUR DIGITAL CLOSET</div><h3>衣橱正在生长</h3><p>把喜欢的衣物变成可组合的数字资产，让每次搭配都留下版本记录。</p><div class="stats"><div class="stat"><b id="statGarments">8</b><span>衣橱单品</span></div><div class="stat"><b id="statLooks">2</b><span>已保存造型</span></div><div class="stat"><b>3</b><span>风格宇宙</span></div></div><button class="soft" style="width:100%;margin-top:14px" onclick="go('wardrobe')">整理我的衣橱　→</button></div>
-      <div class="panel welcome-card"><div class="eyebrow">STYLE NOTE · 01</div><h3>今天想尝试什么？</h3><p>告诉 Vivi 你的场景、心情或预算。她会优先从已有衣橱搭配，再告诉你还缺哪一件。</p><button class="soft" style="width:100%" onclick="go('stylist')">和 AI 造型顾问聊聊　→</button></div>
-    </div>
-  </div>
-  <div class="grid two-col" style="margin-top:18px">
-    <div class="panel"><div class="card-head"><h3>今日衣橱提案</h3><span class="tiny">19°C · 微风 · 通勤</span></div><div class="card-body" id="homeRec"></div><div style="padding:0 20px 18px"><button class="primary" onclick="applyHomeLook()">穿到 Luna 身上</button> <button class="soft" onclick="go('stylist')">查看缺失单品</button></div></div>
-    <div class="panel"><div class="card-head"><h3>星河灵感精选</h3><button class="soft" onclick="go('community')">更多作品 →</button></div><div class="card-body"><div class="recommend-row"><div class="swatch" style="background:linear-gradient(145deg,#d9e1dc,#eee6d9)"></div><div><b>月白新中式 · 清雅游园</b><small>设计师原创 · 允许复用搭配配方</small></div></div><div class="recommend-row"><div class="swatch" style="background:linear-gradient(145deg,#30313c,#b8a6a0)"></div><div><b>千禧甜酷 · 夜色街头</b><small>社区热门 · 1,284 人喜欢</small></div></div></div></div>
-  </div>
-  <div class="grid two-col" style="margin-top:18px">
-    <div class="panel feature-card" style="background:#f1edf7"><div class="eyebrow">CHARACTER STUDIO</div><h3>角色不止一种模样</h3><p>精致娃娃、动漫潮流、半写实人物。选择你想生活的数字形象。</p><button class="soft" onclick="go('studio')">开始创造 →</button><span class="big-ico">🪞</span></div>
-    <div class="panel feature-card" style="background:#f6eff0"><div class="eyebrow">GLOBAL DISCOVERY</div><h3>缺的那一件，去星河里找</h3><p>AI 识别穿搭缺口，按地区、预算和风格推荐可购买单品。</p><button class="soft" onclick="go('stylist')">探索商品 →</button><span class="big-ico">✧</span></div>
-  </div>
-</section>
+VESTORIA 首期的核心不是让用户创建一个复杂的 3D 人物模型，再把衣服一件件挂载到人物身上。
 
-<section class="view" id="view-wardrobe">
-  <div class="section-head"><div><div class="eyebrow">REAL TO DIGITAL</div><h2>我的数字衣橱</h2><p>现实衣物、虚拟单品与授权素材统一管理。</p></div><button class="primary" onclick="openUpload()">＋ 拍照入橱</button></div>
-  <div class="panel welcome-card" style="margin-bottom:16px"><div class="stats" style="margin:0"><div class="stat"><b id="wardrobeCount">8</b><span>全部资产</span></div><div class="stat"><b>6</b><span>现实衣物</span></div><div class="stat"><b>2</b><span>设计师素材</span></div></div></div>
-  <div class="wardrobe-top"><div class="category-tabs" id="wardrobeFilters"></div><span class="tiny">点击单品可在工坊试穿</span></div>
-  <div class="grid wardrobe-grid" id="wardrobeGrid"></div>
-</section>
+我们希望实现的是：
 
-<section class="view" id="view-studio">
-  <div class="section-head"><div><div class="eyebrow">CHARACTER CREATION & DRESS-UP</div><h2>角色工坊</h2><p>你的数字角色，由你定义。拖动旋转，滚轮缩放，实时调整造型。</p></div><div class="style-switch" id="avatarStyleSwitch"><button class="active" data-style="doll">精致娃娃</button><button data-style="anime">潮流动漫</button><button data-style="semi">半写实</button></div></div>
-  <div class="studio-layout">
-    <div class="panel studio-main">
-      <div class="studio-toolbar"><div style="min-width:0"><b id="studioName">星野 · Luna</b><div class="tiny" id="studioMeta">ARA 3D GEN · FEMALE</div></div><div style="display:flex;align-items:center;gap:6px;flex-shrink:0"><div class="gender-switch" id="genderSwitch"><button type="button" data-gender="female" class="active" onclick="switchGender('female')">♀ 女</button><button type="button" data-gender="male" onclick="switchGender('male')">♂ 男</button></div><button class="primary" onclick="saveLook()">保存</button></div></div>
-      <div class="stage-wrap" id="studioStage">
-        <div class="stage-top"><span class="stage-label" id="sceneLabel">✦ 星河试衣间</span></div><div class="demo-status ready" id="demoStatus">本地演示模型 · 正在准备角色</div>
-        <div class="stage-controls"><button class="icon-btn" title="重置视角" onclick="resetCamera()">⌖</button><button class="icon-btn" title="旋转" onclick="toggleAutoRotate()">↻</button></div>
-        <div class="stage-bottom"><span class="stage-hint">拖动旋转 · 滚轮缩放 · 双击重置</span><span class="stage-hint" id="rotationState">自动旋转：关闭</span></div>
-      </div>
-    </div>
-    <div class="panel control-panel">
-      <div class="control-tabs"><button class="active" data-tab="appearance">角色外观</button><button data-tab="wardrobe">穿搭管理</button><button data-tab="scene">场景与姿态</button></div>
-      <div class="control-section active" id="tab-appearance">
-        <div class="field"><div class="field-title">角色档案 <small>切换不同角色</small></div><div class="option-grid" id="avatarSelector"></div></div>
-        <div class="field"><div class="field-title">角色风格 <small>角色模型风格</small></div><div class="option-grid"><button class="option active" data-style-pick="doll">精致娃娃</button><button class="option" data-style-pick="anime">潮流动漫</button><button class="option" data-style-pick="semi">半写实</button></div></div>
-        <div class="field"><div class="field-title">肤色</div><div class="swatches" id="skinSwatches"></div></div>
-        <div class="field"><div class="field-title">发色</div><div class="swatches" id="hairSwatches"></div></div>
-        <div class="field"><div class="field-title">发型</div><div class="option-grid" id="hairOptions"><button class="option active" data-hair="long">柔顺长发</button><button class="option" data-hair="bob">精致短发</button><button class="option" data-hair="twin">双马尾</button></div></div>
-        <div class="field"><div class="field-title">角色模型身形 <small>程序化演示参数</small></div><div class="range-row"><input type="range" id="bodyScale" min="85" max="115" value="100"><span id="bodyScaleValue">100%</span></div></div>
-        <div class="field"><div class="field-title">角色模型面部比例</div><div class="range-row"><input type="range" id="faceScale" min="85" max="115" value="100"><span id="faceScaleValue">100%</span></div></div>
-      </div>
-      <div class="control-section" id="tab-wardrobe">
-        <div class="field"><div class="field-title">穿搭部位 <small>支持分层叠穿</small></div><div class="category-tabs" id="studioCategories"></div></div>
-        <div class="wardrobe-mini-grid" id="studioGarments"></div>
-        <div class="tiny" style="line-height:1.7;margin-top:10px">当前为本地程序化角色演示模型，支持男女角色切换、基础外观调整和现有衣橱穿搭预览。</div>
-      </div>
-      <div class="control-section" id="tab-scene">
-        <div class="field"><div class="field-title">展示场景</div><div class="option-grid" id="sceneOptions"><button class="option active" data-scene="0">星河试衣间</button><button class="option" data-scene="1">巴黎花园</button><button class="option" data-scene="2">霓虹秀场</button></div></div>
-        <div class="field"><div class="field-title">角色姿态</div><div class="option-grid" id="poseOptions"><button class="option active" data-pose="0">自然站姿</button><button class="option" data-pose="1">秀场姿态</button><button class="option" data-pose="2">俏皮姿态</button></div></div>
-        <div class="field"><div class="field-title">镜头</div><div class="option-grid"><button class="option" onclick="cameraZoom(0.8)">拉近</button><button class="option" onclick="cameraZoom(1.2)">拉远</button><button class="option" onclick="resetCamera()">恢复默认</button></div></div>
-      </div>
-      <div style="display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px"><button class="soft" style="flex:1" onclick="undoLook()">撤销更改</button><button class="primary" style="flex:1" onclick="saveLook()">保存当前版本</button></div>
-    </div>
-  </div>
-</section>
+**用户上传一张自己的照片，再上传自己拥有的衣服，系统自动识别衣服的外观、颜色、款式、细节和适用场景，用户选择搭配方案后，AI 直接生成一张用户穿着这些衣服的照片。**
 
-<section class="view" id="view-stylist">
-  <div class="section-head"><div><div class="eyebrow">YOUR AI STYLE DIRECTOR</div><h2>AI 穿搭顾问</h2><p>优先使用已有衣物，识别缺失单品，再给出可购买的补充建议。</p></div><span class="pill">Vivi · 在线演示</span></div>
-  <div class="ai-layout">
-    <div class="panel chat-panel"><div class="chat-head"><div class="ai-orb">✳</div><div><b style="font-size:13px">Vivi · 私人造型总监</b><div class="tiny">已读取你的数字衣橱与当前角色造型</div></div></div><div class="chat-messages" id="chatMessages"></div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px"><button class="pill" onclick="quickPrompt('周末去美术馆，想要温柔高级的搭配')">美术馆约会</button><button class="pill" onclick="quickPrompt('想要一套千禧甜酷风，预算 500 元')">千禧甜酷</button><button class="pill" onclick="quickPrompt('给我推荐一套新中式穿搭')">新中式灵感</button></div><div class="chat-input"><input id="chatInput" placeholder="描述场景、风格、预算或所在市场…"><button class="primary" onclick="sendPrompt()">生成搭配</button></div></div>
-    <div class="panel"><div class="card-head"><h3>缺失单品 · 商品发现</h3><span class="tiny">CN / GLOBAL</span></div><div class="card-body"><div style="display:flex;gap:7px;margin-bottom:13px"><select id="marketSelect" class="pill" style="flex:1"><option value="CN">中国市场 · CNY</option><option value="GLOBAL">国际市场 · USD</option></select><select id="budgetSelect" class="pill" style="flex:1"><option value="all">全部预算</option><option value="low">经济型</option><option value="mid">中端</option><option value="high">设计师</option></select></div><div class="tiny" style="margin-bottom:10px">以下为演示商品数据，尚未连接实时电商库存或价格。</div><div id="productRecommendations"></div></div></div>
-  </div>
-</section>
+例如：
 
-<section class="view" id="view-community">
-  <div class="section-head"><div><div class="eyebrow">VESTORIA COMMUNITY</div><h2>灵感社区</h2><p>发现创作者的数字造型，复用获得授权的搭配配方。</p></div><button class="primary" onclick="publishCurrent()">发布当前造型</button></div>
-  <div class="category-tabs" style="margin-bottom:16px"><button class="active">为你精选</button><button>允许复用</button><button>独立设计师</button><button>新中式</button><button>学院风</button></div>
-  <div class="grid community-grid" id="communityGrid"></div>
-</section>
-<section class="view" id="view-profile">
-  <div class="section-head"><div><div class="eyebrow">YOUR VESTORIA ARCHIVE</div><h2>个人空间</h2><p>管理角色、保存的造型版本、作品授权与个人数字资产。</p></div><span class="pill">星河收藏家 · DEMO</span></div>
-  <div class="grid two-col">
-    <div class="panel welcome-card"><div style="display:flex;align-items:center;gap:14px"><div class="avatar-mini" style="width:54px;height:54px;font-size:20px">✦</div><div><b style="font-size:14px">星河收藏家</b><div class="tiny" style="margin-top:5px">VESTORIA MEMBER · 体验账户</div></div></div><div class="stats"><div class="stat"><b id="profileLookCount">0</b><span>保存造型</span></div><div class="stat"><b id="profilePostCount">0</b><span>发布作品</span></div><div class="stat"><b id="profileAssetCount">0</b><span>数字单品</span></div></div></div>
-    <div class="panel welcome-card"><div class="eyebrow">PRIVACY & PERMISSIONS</div><h3>素材与作品权限</h3><p>现实衣物原图默认仅本人可见。社区作品的配方复用权限与原始素材授权分开管理。当前原型仅演示权限字段，不执行真实素材分发。</p><button class="soft" onclick="toast('隐私与授权管理将在正式版本接入')">查看隐私设置</button></div>
-  </div>
-  <div class="panel" style="margin-top:18px"><div class="card-head"><h3>我的角色</h3><button class="soft" onclick="go('studio')">进入角色工坊</button></div><div class="card-body" id="profileAvatars"></div></div>
-  <div class="panel" style="margin-top:18px"><div class="card-head"><h3>已保存的造型版本</h3><span class="tiny">可继续编辑与复用</span></div><div class="card-body" id="savedLookList"></div></div>
-</section>
-</div>
-<nav class="mobile-nav"><button class="active" data-view="home"><span>⌂</span>我的世界</button><button data-view="wardrobe"><span>▧</span>衣橱</button><button data-view="studio"><span>✧</span>工坊</button><button data-view="stylist"><span>✳</span>AI 穿搭</button><button data-view="community"><span>♡</span>社区</button></nav>
-</main>
-</div>
+用户上传一张自己的全身照。
 
+用户衣橱中有：
 
-<div class="upload-flow" id="uploadFlow" aria-hidden="true">
-  <header class="upload-header">
-    <button class="upload-back" id="uploadBack" type="button" aria-label="返回">‹</button>
-    <div class="upload-header-copy"><b id="uploadHeaderTitle">录入衣物</b><small id="uploadHeaderStep">建立你的数字衣物资产</small></div>
-    <button class="upload-close" type="button" onclick="closeUpload()">✕</button>
-  </header>
-  <div class="upload-progress"><div id="uploadProgressBar"></div></div>
-  <main class="upload-flow-body">
-    <section class="upload-step active" data-upload-step="1">
-      <div class="upload-kicker">STEP 01 · ITEM PROFILE</div>
-      <h2>先认识这件衣服</h2>
-      <p class="upload-lead">选择衣物类型，接下来会引导你从几个角度拍摄。照片越完整，后续数字化效果越稳定。</p>
-      <div class="upload-illustration"><div class="upload-orbit"></div><div class="upload-illustration-icon">✧</div><span>REAL ITEM</span></div>
-      <div class="upload-field-label">这是一件什么单品？</div>
-      <div class="upload-type-grid" id="uploadTypeGrid">
-        <button class="upload-type selected" data-type="top"><span>👚</span><b>上装</b><small>衬衫、针织、T恤</small></button>
-        <button class="upload-type" data-type="outer"><span>🧥</span><b>外套</b><small>大衣、夹克、风衣</small></button>
-        <button class="upload-type" data-type="bottom"><span>👖</span><b>下装</b><small>裤装、半裙</small></button>
-        <button class="upload-type" data-type="dress"><span>👗</span><b>连衣裙</b><small>连体及套装裙</small></button>
-        <button class="upload-type" data-type="shoes"><span>👢</span><b>鞋履</b><small>平底、靴子、高跟</small></button>
-        <button class="upload-type" data-type="accessory"><span>👜</span><b>配饰</b><small>包袋、帽饰、首饰</small></button>
-      </div>
-      <div class="upload-tip"><span>✦</span><div><b>拍摄前的小建议</b><p>将衣物平铺或用衣架挂好，选择干净、光线均匀的背景，尽量避免强烈阴影和其他物品遮挡。</p></div></div>
-    </section>
+- 一件奶油白色针织开衫。
+- 一条深灰色百褶短裙。
+- 一双黑色长筒靴。
+- 一个棕色单肩包。
 
-    <section class="upload-step" data-upload-step="2">
-      <div class="upload-kicker">STEP 02 · MULTI-ANGLE CAPTURE</div>
-      <h2>从四个角度记录它</h2>
-      <p class="upload-lead">正面与背面为必拍角度。侧面帮助识别厚度和廓形，细节照用于识别面料、纹理与装饰。</p>
-      <div class="capture-summary"><span class="capture-count" id="captureCount">0 / 4</span><span>建议完成全部四张</span></div>
-      <div class="capture-grid">
-        <article class="capture-card required" data-capture-card="front">
-          <div class="capture-preview" id="preview-front"><span class="capture-guide front-guide">正</span><small>正面全貌</small></div>
-          <div class="capture-card-info"><div><b>正面</b><small>衣物完整展开，镜头与衣物平行</small></div><em>必拍</em></div>
-          <label class="capture-action" for="capture-front">＋ 拍摄 / 选择照片</label>
-          <input class="capture-input" id="capture-front" type="file" accept="image/*" capture="environment" data-angle="front">
-        </article>
-        <article class="capture-card required" data-capture-card="back">
-          <div class="capture-preview" id="preview-back"><span class="capture-guide back-guide">背</span><small>背面全貌</small></div>
-          <div class="capture-card-info"><div><b>背面</b><small>展示后片、背部结构与细节</small></div><em>必拍</em></div>
-          <label class="capture-action" for="capture-back">＋ 拍摄 / 选择照片</label>
-          <input class="capture-input" id="capture-back" type="file" accept="image/*" capture="environment" data-angle="back">
-        </article>
-        <article class="capture-card" data-capture-card="side">
-          <div class="capture-preview" id="preview-side"><span class="capture-guide side-guide">侧</span><small>侧面轮廓</small></div>
-          <div class="capture-card-info"><div><b>侧面</b><small>展示厚度、袖型与衣长</small></div><em>推荐</em></div>
-          <label class="capture-action" for="capture-side">＋ 拍摄 / 选择照片</label>
-          <input class="capture-input" id="capture-side" type="file" accept="image/*" capture="environment" data-angle="side">
-        </article>
-        <article class="capture-card" data-capture-card="detail">
-          <div class="capture-preview" id="preview-detail"><span class="capture-guide detail-guide">纹</span><small>面料 / 细节</small></div>
-          <div class="capture-card-info"><div><b>细节</b><small>面料纹理、纽扣、印花或标签</small></div><em>推荐</em></div>
-          <label class="capture-action" for="capture-detail">＋ 拍摄 / 选择照片</label>
-          <input class="capture-input" id="capture-detail" type="file" accept="image/*" capture="environment" data-angle="detail">
-        </article>
-      </div>
-      <div class="upload-tip compact"><span>ⓘ</span><div><b>拍摄注意</b><p>尽量保持同一光线和背景。避免滤镜、过度修图、衣物折叠及身体遮挡。你也可以从相册选择已有照片。</p></div></div>
-    </section>
+用户打开 AI 穿搭，选择：
 
-    <section class="upload-step" data-upload-step="3">
-      <div class="upload-kicker">STEP 03 · AI ASSET GENERATION</div>
-      <h2>把实物整理成数字资产</h2>
-      <p class="upload-lead">系统将多角度照片作为同一件衣物的素材，整理轮廓、纹理与结构信息，形成可供衣橱和角色工坊调用的资产。</p>
-      <div class="ai-build-card">
-        <div class="ai-build-orb"><div class="ai-build-ring"></div><span>✧</span></div>
-        <b id="aiBuildTitle">正在准备素材</b><small id="aiBuildSubtitle">检查照片完整度与清晰度</small>
-        <div class="ai-build-progress"><i id="aiBuildBar"></i></div>
-        <div class="ai-build-percent" id="aiBuildPercent">0%</div>
-      </div>
-      <div class="asset-pipeline">
-        <div class="pipeline-item" data-pipeline="0"><span>01</span><div><b>多角度素材校验</b><small>检查正面、背面及补充照片</small></div><i>待处理</i></div>
-        <div class="pipeline-item" data-pipeline="1"><span>02</span><div><b>衣物轮廓与区域分割</b><small>区分衣物主体、背景及透明区域</small></div><i>待处理</i></div>
-        <div class="pipeline-item" data-pipeline="2"><span>03</span><div><b>纹理与结构信息提取</b><small>整理颜色、面料、版型与细节</small></div><i>待处理</i></div>
-        <div class="pipeline-item" data-pipeline="3"><span>04</span><div><b>多视角资产合成</b><small>生成可供后续试穿适配的数字衣物数据</small></div><i>待处理</i></div>
-      </div>
-      <div class="demo-disclaimer">当前原型为流程演示，进度与分析结果为模拟展示。真实的图像分割、跨视角重建、3D 网格生成和材质贴图需要接入视觉模型及资产生成服务。</div>
-    </section>
+- 场景：秋日城市约会。
+- 天气：18℃，多云。
+- 风格：韩系温柔。
+- 目标：显高、自然、不要过度正式。
 
-    <section class="upload-step" data-upload-step="4">
-      <div class="upload-kicker">STEP 04 · REVIEW & SAVE</div>
-      <h2>确认这件数字衣物</h2>
-      <p class="upload-lead">AI 识别结果需要你最后确认。保存后会进入数字衣橱，可继续在角色工坊中尝试搭配。</p>
-      <div class="asset-preview-card">
-        <div class="asset-preview-image" id="assetPreviewImage"><span>✧</span></div>
-        <div class="asset-preview-copy"><b id="assetPreviewName">新录入衣物</b><small id="assetPreviewCategory">上装 · 多角度素材</small><span class="asset-status">✓ 素材已整理</span></div>
-      </div>
-      <div class="review-fields">
-        <label>单品名称<input id="newName" value="法式蕾丝拼接短开衫" maxlength="40"></label>
-        <div class="review-two">
-          <label>所属类别<select id="newCategory"><option value="top">上装</option><option value="outer">外套</option><option value="bottom">下装</option><option value="dress">连衣裙</option><option value="shoes">鞋履</option><option value="hat">帽饰</option><option value="jewelry">首饰</option><option value="bag">包袋</option></select></label>
-          <label>主色<input id="newColor" type="color" value="#e8c5d4"></label>
-        </div>
-        <label>风格标签<input id="newStyle" value="温柔法式" maxlength="30"></label>
-        <div class="review-note"><span>✦</span>照片仅用于本次演示资产记录，当前不会上传至真实 AI 处理服务。</div>
-      </div>
-    </section>
-    <section class="upload-step" data-upload-step="5">
-      <div class="upload-kicker">YOUR DIGITAL CLOSET</div>
-      <div class="upload-success-icon">✓</div>
-      <h2 class="success-title">这件衣物，已加入星河</h2>
-      <p class="upload-lead success-lead">数字衣物资产已保存到你的衣橱。现在可以继续录入其他衣物，或把它穿到角色身上。</p>
-      <div class="success-asset" id="successAsset"></div>
-      <div class="success-actions"><button class="primary" onclick="closeUpload();go('wardrobe')">查看我的衣橱</button><button class="soft" onclick="closeUpload();go('studio');setTimeout(()=>{document.querySelector('[data-tab=wardrobe]')?.click()},80)">去角色工坊试穿</button></div>
-    </section>
-  </main>
-  <footer class="upload-footer" id="uploadFooter">
-    <button class="upload-secondary" id="uploadSkip" type="button">稍后补充</button>
-    <button class="upload-next" id="uploadNext" type="button">开始拍摄 <span>→</span></button>
-  </footer>
-</div>
-</div>
-<div class="modal-backdrop" id="publishModal"><div class="modal"><h3>发布穿搭作品</h3><p>作品配方授权与原始素材授权分开管理。此处只控制是否允许他人复用搭配配方。</p><label>作品标题</label><input id="publishTitle" value="星野的今日灵感搭配"><label>配方权限</label><select id="publishLicense"><option value="reuse">允许他人复用搭配配方</option><option value="view">仅公开展示，不允许复用</option></select><div class="modal-actions"><button class="soft" onclick="closePublish()">取消</button><button class="primary" onclick="confirmPublish()">发布作品</button></div></div></div>
-<div class="toast" id="toast"></div>
+系统读取用户已有衣服，推荐一套搭配，自动将衣服组合起来，最后生成一张用户本人穿着这套衣服、处于秋日城市街景中的完整照片。
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
-</script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+用户可以继续选择：
 
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const categories=[['all','全部'],['top','上装'],['outer','外套'],['bottom','下装'],['dress','连衣裙'],['shoes','鞋履'],['hat','帽饰'],['jewelry','首饰'],['bag','包袋']];
-const items=[
-{id:'top-cream',name:'奶油白绞花针织衫',cat:'top',emoji:'🧶',color:'#eee5d8',style:'学院温柔',source:'现实衣物',layer:20,slot:'torso'},
-{id:'top-leather',name:'廓形短款机车皮衣',cat:'outer',emoji:'🧥',color:'#30313a',style:'千禧甜酷',source:'现实衣物',layer:30,slot:'torso'},
-{id:'top-chinese',name:'月白盘扣立领真丝衫',cat:'top',emoji:'👘',color:'#dce8df',style:'新中式',source:'设计师联名',layer:20,slot:'torso'},
-{id:'bot-pleat',name:'燕麦灰高腰百褶短裙',cat:'bottom',emoji:'👗',color:'#c8c2c5',style:'学院百搭',source:'现实衣物',layer:10,slot:'legs'},
-{id:'bot-denim',name:'水洗复古微喇牛仔裤',cat:'bottom',emoji:'👖',color:'#55749a',style:'松弛通勤',source:'现实衣物',layer:10,slot:'legs'},
-{id:'bot-song',name:'青瓷暗纹马面长裙',cat:'bottom',emoji:'🎐',color:'#a8c7b9',style:'新中式',source:'设计师联名',layer:10,slot:'legs'},
-{id:'sho-loafer',name:'焦糖棕厚底乐福鞋',cat:'shoes',emoji:'👞',color:'#70462e',style:'复古学院',source:'现实衣物',layer:0,slot:'feet'},
-{id:'acc-bag',name:'星月银链腋下法棍包',cat:'bag',emoji:'👜',color:'#c9a7b8',style:'精致点睛',source:'现实衣物',layer:40,slot:'bag'},
-{id:'dress-rose',name:'雾粉缎面收腰连衣裙',cat:'dress',emoji:'👗',color:'#d8aaba',style:'浪漫轻熟',source:'虚拟单品',layer:15,slot:'full'},
-{id:'hat-beret',name:'奶油色羊毛贝雷帽',cat:'hat',emoji:'🎩',color:'#d6c9ae',style:'法式复古',source:'虚拟单品',layer:50,slot:'head'},
-{id:'jewel-pearl',name:'珍珠垂坠耳饰',cat:'jewelry',emoji:'💎',color:'#e9dfd4',style:'优雅精致',source:'现实衣物',layer:60,slot:'ear'}
-];
-let avatars=[
-{id:'luna',gender:'female',name:'星野 · Luna',role:'主理人分身',skin:'#f4d8c8',hair:'#34283e',hairStyle:'long',style:'doll',scale:1,face:1,wearing:{top:'top-cream',bottom:'bot-pleat',shoes:'sho-loafer',bag:'acc-bag'},history:[]},
-{id:'momo',gender:'female',name:'小星 · Momo',role:'虚拟女儿',skin:'#f5dfca',hair:'#9b563f',hairStyle:'twin',style:'anime',scale:1,face:1,wearing:{top:'top-chinese',bottom:'bot-song',shoes:'sho-loafer'},history:[]},
-{id:'noah',gender:'male',name:'星河 · Noah',role:'男生基础角色',skin:'#f0c6ae',hair:'#34283e',hairStyle:'bob',style:'doll',scale:1,face:1,wearing:{top:'top-cream',bottom:'bot-denim',shoes:'sho-loafer'},history:[]}
-];
-let activeAvatar='luna', activeCat='all', studioCat='all', sceneIndex=0, poseIndex=0, autoRotate=false, savedLooks=[], posts=[
-{id:'p1',title:'月白新中式 · 清雅游园',author:'林雾 · 独立设计师',likes:1284,reuse:342,allow:true,recipe:{top:'top-chinese',bottom:'bot-song',shoes:'sho-loafer'},hair:'#34283e',skin:'#f4d8c8'},
-{id:'p2',title:'千禧甜酷 · 夜色街头',author:'苏打气泡水',likes:856,reuse:198,allow:true,recipe:{top:'top-leather',bottom:'bot-pleat',shoes:'sho-loafer'},hair:'#9b563f',skin:'#f5dfca'},
-{id:'p3',title:'极简学院 · 秋日漫游',author:'Atelier K',likes:2190,reuse:0,allow:false,recipe:{top:'top-cream',bottom:'bot-denim',shoes:'sho-loafer'},hair:'#34283e',skin:'#f4d8c8'}
-];
-const getAv=()=>avatars.find(a=>a.id===activeAvatar)||avatars[0], getItem=id=>items.find(i=>i.id===id);
-function persist(){const state={items,avatars,activeAvatar,savedLooks,posts};localStorage.setItem('vestoria-state-v2',JSON.stringify(state));apiSave(state)}
-function restore(){try{const s=JSON.parse(localStorage.getItem('vestoria-state-v2'));if(s){if(s.items?.length)items.splice(0,items.length,...s.items);if(s.avatars?.length)avatars=s.avatars;if(s.savedLooks)savedLooks=s.savedLooks;if(s.posts)posts=s.posts;activeAvatar=s.activeAvatar||'luna'}}catch(e){}avatars.forEach(a=>{if(!a.gender)a.gender=a.id==='noah'?'male':'female'});if(!avatars.some(a=>a.gender==='male'))avatars.push({id:'noah',gender:'male',name:'星河 · Noah',role:'男生基础角色',skin:'#f0c6ae',hair:'#34283e',hairStyle:'bob',style:'doll',scale:1,face:1,wearing:{top:'top-cream',bottom:'bot-denim',shoes:'sho-loafer'},history:[]})}
-async function apiSave(state){try{await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)})}catch(e){}}
-async function apiLoad(){try{const r=await fetch('/api/state');if(r.ok){const s=await r.json();if(s&&s.avatars?.length){avatars=s.avatars; if(s.items?.length)items.splice(0,items.length,...s.items);savedLooks=s.savedLooks||[];posts=s.posts||posts;activeAvatar=s.activeAvatar||'luna'}}}catch(e){}}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
-function go(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const titles={home:'我的世界',wardrobe:'数字衣橱',studio:'角色工坊',stylist:'AI 穿搭顾问',community:'灵感社区',profile:'个人空间'};$('#pageTitle').textContent=titles[name];$('#topEyebrow').textContent=({home:'YOUR PERSONAL FASHION UNIVERSE',wardrobe:'REAL TO DIGITAL ASSETS',studio:'CHARACTER CREATION STUDIO',stylist:'YOUR AI STYLE DIRECTOR',community:'VESTORIA COMMUNITY',profile:'YOUR VESTORIA ARCHIVE'})[name];if(name==='studio')resizeStudio();if(name==='wardrobe')renderWardrobe();if(name==='community')renderCommunity();if(name==='profile')renderProfile()}
-$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
-$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$$('.control-section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab))}));
-function renderFilters(){const make=(id)=>`<button class="${id==='all'?'active':''}" data-cat="${id}">${categories.find(c=>c[0]===id)[1]}</button>`;$('#wardrobeFilters').innerHTML=categories.map(c=>make(c[0])).join('');$('#studioCategories').innerHTML=categories.map(c=>make(c[0])).join('');$$('[data-cat]').forEach(b=>b.onclick=()=>{const parent=b.parentElement;$$('[data-cat]').filter(x=>x.parentElement===parent).forEach(x=>x.classList.toggle('active',x===b));if(parent.id==='wardrobeFilters'){activeCat=b.dataset.cat;renderWardrobe()}else{studioCat=b.dataset.cat;renderStudioGarments()}})}
-function artBg(item){return `linear-gradient(145deg,${item.color}33,${item.color}99)`;}
-function renderWardrobe(){const list=items.filter(i=>activeCat==='all'||i.cat===activeCat);$('#wardrobeGrid').innerHTML=list.map(i=>`<div class="panel wardrobe-card"><div class="garment-art" style="background:${artBg(i)}">${i.coverPhoto?`<img src="${i.coverPhoto}" alt="${i.name}" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`:i.emoji}</div><b>${i.name}</b><small>${i.source} · ${i.style}</small><div><span class="tag">${categories.find(c=>c[0]===i.cat)?.[1]||'配饰'}</span></div><button class="soft" style="width:100%;margin-top:10px" onclick="tryItem('${i.id}')">在工坊试穿</button></div>`).join('');$('#wardrobeCount').textContent=items.length;$('#statGarments').textContent=items.length}
-function renderStudioGarments(){const list=items.filter(i=>studioCat==='all'||i.cat===studioCat);$('#studioGarments').innerHTML=list.map(i=>{const active=Object.values(getAv().wearing).includes(i.id);return `<button class="garment ${active?'active':''}" onclick="wearItem('${i.id}')"><div class="garment-art" style="background:${artBg(i)}">${i.emoji}</div><b>${i.name}</b><small>${active?'已穿戴':i.source}</small></button>`}).join('')}
-function renderAvatars(){const av=getAv();$('#avatarSelector').innerHTML=avatars.map(a=>`<button class="option ${a.id===activeAvatar?'active':''}" onclick="switchAvatar('${a.id}')">${a.name}</button>`).join('');$('#studioName').textContent=av.name;$('#studioMeta').textContent=(av.gender==='male'?'MALE':'FEMALE')+' / ARA 3D GEN · 65-BONE GAME RIG';$$('#genderSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.gender===(av.gender||'female')));$$('[data-style-pick]').forEach(b=>b.classList.toggle('active',b.dataset.stylePick===av.style));$$('#avatarStyleSwitch button').forEach(b=>b.classList.toggle('active',b.dataset.style===av.style));}
-function renderAppearance(){const av=getAv();$('#skinSwatches').innerHTML=['#f4d8c8','#f0c6ae','#dba98d','#b97e65','#f5e4d2'].map(c=>`<button class="color-dot ${av.skin===c?'selected':''}" style="background:${c}" onclick="setAppearance('skin','${c}')"></button>`).join('');$('#hairSwatches').innerHTML=['#34283e','#17151d','#9b563f','#c18a75','#79628e','#d8b48b'].map(c=>`<button class="color-dot ${av.hair===c?'selected':''}" style="background:${c}" onclick="setAppearance('hair','${c}')"></button>`).join('');$$('[data-hair]').forEach(b=>b.classList.toggle('active',b.dataset.hair===av.hairStyle));$('#bodyScale').value=Math.round(av.scale*100);$('#bodyScaleValue').textContent=Math.round(av.scale*100)+'%';$('#faceScale').value=Math.round(av.face*100);$('#faceScaleValue').textContent=Math.round(av.face*100)+'%'}
-function switchAvatar(id){activeAvatar=id;renderAvatars();renderAppearance();renderStudioGarments();updateCharacter();setLocalDemoCharacter();persist()}
-function switchGender(gender){const target=avatars.find(a=>(a.gender||'female')===gender);if(!target){toast('该性别角色尚未建立');return}switchAvatar(target.id)}
-function setDemoStatus(text,state='ready'){const el=$('#demoStatus');if(!el)return;el.textContent=text;el.className='demo-status '+state}
-function setLocalDemoCharacter(){
-  // 本地演示模式：不请求外部角色 SDK 或远程角色服务，直接使用当前页面内的程序化角色模型。
-  const gender=(getAv().gender||'female')==='female'?'女性':'男性';
-  if(characterRoot)characterRoot.visible=true;
-  setDemoStatus('本地演示模型 · '+gender+'角色已就绪','ready');
+- 换一个背景。
+- 换一个姿势。
+- 换一套衣服。
+- 保留原衣服，只改变场景。
+- 保留人物和场景，只改变某件衣服。
+- 生成多张不同效果图。
+
+这就是首期要让用户理解和感受到的产品能力。
+
+## 1.2 产品概念调整
+
+| 原先的产品理解 | 首期实际产品定义 |
+|---|---|
+| 创建 3D 人物模型 | 上传本人照片，建立人物参考档案 |
+| 创建服装网格 | 上传衣服图片，AI 识别并建立服装档案 |
+| 服装绑定骨骼 | AI 通过服装参考图理解衣物外观和穿着位置 |
+| 角色换装渲染 | AI 生成用户穿着指定衣服的照片 |
+| 调整人体 Morph | 上传不同角度人物照片，补充人物外观参考 |
+| 3D 场景渲染 | AI 根据场景提示生成背景和环境 |
+| 服装物理模拟 | 图像生成模型处理衣服与人体的视觉关系 |
+| 角色拍照 | 生成不同姿势、背景和风格的照片 |
+
+这不是说 3D 技术永远不需要，而是首期没有必要为了实现一张虚拟试穿照片，先建立一套完整的 3D 服装生产系统。
+
+## 1.3 首期产品目标
+
+**P0 必须完成：**
+
+1. 用户上传自己的照片。
+2. 用户上传真实衣物图片。
+3. AI 自动识别衣物品类、颜色、版型、图案、材质等属性。
+4. AI 对一件衣服的不同角度照片进行关联识别。
+5. 建立人物照片档案和衣物档案。
+6. 用户选择一件或多件衣服。
+7. 根据季节、天气、温度、场景和用户偏好推荐穿搭。
+8. 用户确认穿搭方案。
+9. AI 生成用户穿着指定衣服的照片。
+10. 支持重新生成、换背景、换姿势和保存作品。
+11. 对失败、识别错误、生成异常提供完整兜底。
+
+**P1 扩展：**
+
+- 同一套衣服生成多个场景。
+- 多人物参考图增强人物一致性。
+- 根据用户身材偏好优化穿搭建议。
+- 个人风格长期记忆。
+- 根据历史反馈调整推荐。
+- 生成照片的局部修改。
+- 多张图片批量生成。
+- AI 穿搭日历。
+
+**P2 扩展：**
+
+- 视频虚拟试穿。
+- 动态姿势生成。
+- 多人合照穿搭。
+- 角色化形象和娃娃形象。
+- 服装设计与虚拟服装创作。
+- 更高精度的三维展示。
+
+---
+
+# 二、完整用户使用流程
+
+## 2.1 主流程
+
+![Fashion wardrobe flat lay photography](https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200)
+
+用户首先需要建立两个基础资料：
+
+- 我是谁：人物照片档案。
+- 我有哪些衣服：个人数字衣橱。
+
+之后 AI 才能根据这两个资料生成真实照片。
+
+```mermaid
+flowchart TD
+    A[用户注册并进入 VESTORIA] --> B{是否已有本人照片}
+    B -->|没有| C[上传本人照片]
+    B -->|已有| D[选择已有人物档案]
+    C --> E[人物识别与照片质量检查]
+    E --> F[建立人物参考档案]
+    D --> G[进入个人衣橱]
+    F --> G
+    G --> H{是否已有衣服}
+    H -->|没有| I[拍照或上传衣服]
+    H -->|已有| J[选择衣服]
+    I --> K[AI识别衣物和图片视角]
+    K --> L[生成衣物属性JSON]
+    L --> M[用户确认识别结果]
+    M --> N[建立衣物档案]
+    N --> O[AI穿搭首页]
+    J --> O
+    O --> P[选择场景、天气、风格]
+    P --> Q[AI读取衣橱并推荐搭配]
+    Q --> R[用户选择或修改方案]
+    R --> S[AI生成本人穿着效果图]
+    S --> T{生成质量是否通过}
+    T -->|通过| U[预览、保存、分享]
+    T -->|不通过| V[自动修复或提示用户]
+    V --> S
+```
+
+## 2.2 用户端页面设计
+
+| 页面 | 页面职责 | 主要操作 |
+|---|---|---|
+| AI 穿搭首页 | 展示今日穿搭和生成入口 | 今日推荐、开始试穿 |
+| 我的形象 | 管理本人照片 | 上传、删除、切换照片 |
+| 我的衣橱 | 管理真实衣物 | 上传、识别、编辑、删除 |
+| 衣物详情 | 展示一件衣服的识别信息 | 查看多视角、修改属性 |
+| AI 穿搭需求 | 收集穿搭意图 | 场景、天气、风格、温度 |
+| 穿搭推荐 | 展示多套候选方案 | 选择、换一套、调整 |
+| 生成预览 | 展示生成任务进度 | 取消、重试 |
+| 生成结果 | 展示真实照片效果 | 保存、重新生成、局部修改 |
+| 我的作品 | 管理生成历史 | 查看、删除、分享 |
+
+## 2.3 关键交互：尽量不要让用户填写复杂信息
+
+用户不应该在上传衣服时手动填写二十多个属性。
+
+正确流程：
+
+1. 用户上传衣服。
+2. AI 自动识别。
+3. 系统展示识别结果。
+4. 用户只需要确认或修改错误项。
+
+例如：
+
+**AI 识别结果**
+
+- 名称：奶油白针织开衫。
+- 类型：上装。
+- 颜色：奶油白。
+- 材质：疑似羊毛混纺。
+- 版型：宽松。
+- 季节：春、秋、冬（室内）。
+- 适宜温度：约 12–22℃，需结合内搭和天气。
+- 风格：韩系、温柔、日常。
+
+用户只需要点击确认。
+
+如果 AI 不确定材质，就显示“材质待确认”，而不是编造一个确定答案。
+
+---
+
+# 三、人物照片档案：让 AI 认识用户本人
+
+## 3.1 人物照片上传
+
+![Full body fashion portrait photography](https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200)
+
+人物照片是整个虚拟试穿功能最重要的参考素材之一。
+
+如果人物参考图质量不好，最终生成结果可能出现：
+
+- 脸部变化。
+- 发型变化。
+- 身材比例变化。
+- 肤色变化。
+- 年龄感变化。
+- 人物看起来不像用户本人。
+- 衣服穿着位置不自然。
+
+因此人物照片不能只当作普通头像处理，需要建立独立的照片档案。
+
+## 3.2 推荐拍摄角度
+
+| 照片类型 | 优先级 | 用途 |
+|---|---|---|
+| 正面全身照 | 必须 | 人物整体比例、服装试穿主参考 |
+| 正面半身照 | 推荐 | 脸部、发型、上半身细节 |
+| 45° 侧身照 | 推荐 | 身体轮廓、侧面比例 |
+| 侧面全身照 | 可选 | 侧面身材参考 |
+| 背面照片 | 可选 | 发型、背部外观参考 |
+| 自然生活照 | 可选 | 人物面部和整体风格参考 |
+
+首期不应该强制用户上传全部角度。
+
+最简单的路径：
+
+- 一张清晰的正面全身照即可开始生成。
+- 如果用户希望人物更稳定，可以继续上传半身照和侧身照。
+- 系统根据生成效果判断是否需要补充参考照片。
+
+## 3.3 人物照片质量检查
+
+上传后自动检查：
+
+| 检查项 | 判断条件 | 处理方式 |
+|---|---|---|
+| 人物完整度 | 全身照是否包含完整身体 | 提示重新拍摄 |
+| 人物清晰度 | 面部是否模糊 | 提示上传更清晰图片 |
+| 人物遮挡 | 身体是否被物体遮挡 | 提示更换图片 |
+| 光线 | 是否过暗或过曝 | 提示补充照片 |
+| 背景 | 是否过于复杂 | 可自动抠图或继续使用 |
+| 人物数量 | 是否包含多个人 | 让用户选择目标人物 |
+| 图片方向 | 是否横竖方向错误 | 自动旋转 |
+| 姿态 | 是否适合试穿 | 推荐正面自然站姿 |
+
+### 特别处理：人物照片中已有衣服
+
+用户上传本人照片时，人物可能穿着一件宽松外套、卫衣或长裙。
+
+AI 需要识别：
+
+- 当前人物原本穿着什么。
+- 哪些衣物需要替换。
+- 哪些部分应该保留。
+- 用户本次准备试穿哪些新衣服。
+
+例如用户只选择一条裙子，系统不应该擅自改变用户的上衣、脸部、头发和背景。
+
+## 3.4 人物档案 JSON
+
+```json
+{
+  "person_profile_id": "person_10001",
+  "owner_user_id": "user_10001",
+  "profile_name": "我的形象",
+  "status": "active",
+  "identity_reference": {
+    "primary_image_id": "person_img_001",
+    "reference_image_ids": [
+      "person_img_001",
+      "person_img_002",
+      "person_img_003"
+    ],
+    "face_reference_image_id": "person_img_002",
+    "full_body_reference_image_id": "person_img_001",
+    "side_reference_image_id": "person_img_003"
+  },
+  "visual_attributes": {
+    "hair_color": {
+      "value": "black",
+      "confidence": 0.98
+    },
+    "hair_style": {
+      "value": "long_straight",
+      "confidence": 0.91
+    },
+    "skin_tone": {
+      "value": "light_warm",
+      "confidence": 0.82
+    },
+    "body_shape": {
+      "value": "standard",
+      "confidence": 0.76
+    },
+    "height_cm": null,
+    "body_measurements": null
+  },
+  "identity_constraints": {
+    "preserve_face": true,
+    "preserve_hair": true,
+    "preserve_skin_tone": true,
+    "preserve_body_proportion": true,
+    "allow_pose_change": true,
+    "allow_background_change": true
+  },
+  "privacy": {
+    "visibility": "private",
+    "allow_model_training": false,
+    "allow_public_display": false
+  },
+  "created_at": "2026-11-30T09:00:00Z",
+  "updated_at": "2026-11-30T09:00:00Z"
 }
-function refreshDemoCharacter(){setLocalDemoCharacter()}
-function setAppearance(k,v){getAv()[k]=v;renderAppearance();updateCharacter();persist()}
-$$('[data-style]').forEach(b=>b.onclick=()=>setStyle(b.dataset.style));$$('[data-style-pick]').forEach(b=>b.onclick=()=>setStyle(b.dataset.stylePick));
-function setStyle(style){getAv().style=style;renderAvatars();updateCharacter();persist()}
-$$('[data-hair]').forEach(b=>b.onclick=()=>{getAv().hairStyle=b.dataset.hair;renderAppearance();updateCharacter();persist()});
-$('#bodyScale').oninput=e=>{getAv().scale=+e.target.value/100;$('#bodyScaleValue').textContent=e.target.value+'%';updateCharacter()};
-$('#faceScale').oninput=e=>{getAv().face=+e.target.value/100;$('#faceScaleValue').textContent=e.target.value+'%';updateCharacter()};
-function wearItem(id){const item=getItem(id),av=getAv();if(!item)return;av.history.push(JSON.parse(JSON.stringify(av.wearing)));if(item.cat==='dress'){delete av.wearing.top;delete av.wearing.bottom;av.wearing.dress=id}else if(item.cat==='top'||item.cat==='outer'){delete av.wearing.dress;av.wearing[item.cat]=id}else if(item.cat==='bottom'){delete av.wearing.dress;av.wearing.bottom=id}else av.wearing[item.cat]=id;renderStudioGarments();updateCharacter();persist();toast('已将「'+item.name+'」应用到角色')}
-function tryItem(id){go('studio');setTimeout(()=>{$$('[data-tab]').find(b=>b.dataset.tab==='wardrobe').click();wearItem(id)},60)}
-function undoLook(){const av=getAv();if(av.history.length)av.wearing=av.history.pop();updateCharacter();renderStudioGarments();persist();toast('已撤销最近一次换装')}
-function saveLook(){const av=getAv();const look={id:'look-'+Date.now(),avatarId:av.id,name:av.name+' · '+new Date().toLocaleDateString()+'造型',recipe:{...av.wearing},style:av.style,createdAt:new Date().toISOString()};savedLooks.unshift(look);persist();toast('造型版本已保存');if($('#view-profile').classList.contains('active'))renderProfile()} 
-function renderProfile(){$('#profileLookCount').textContent=savedLooks.length;$('#profilePostCount').textContent=posts.length;$('#profileAssetCount').textContent=items.length;$('#profileAvatars').innerHTML=avatars.map(a=>`<div class="recommend-row"><div class="avatar-mini">${a.style==='anime'?'✧':'✦'}</div><div style="flex:1"><b>${a.name}</b><small>${a.role} · ${a.style.toUpperCase()}</small></div><button class="soft" onclick="switchAvatar('${a.id}');go('studio')">编辑角色</button></div>`).join('');$('#savedLookList').innerHTML=savedLooks.length?savedLooks.map(l=>`<div class="recommend-row"><div class="swatch" style="display:grid;place-items:center;background:#f4eff7;font-size:22px">✧</div><div style="flex:1"><b>${l.name}</b><small>${new Date(l.createdAt).toLocaleString()} · ${l.style}</small></div><button class="soft" onclick="loadLook('${l.id}')">继续编辑</button></div>`).join(''):'<div class="tiny" style="padding:10px 0">还没有保存的造型。去角色工坊完成搭配后，点击「保存当前版本」。</div>'}
-function loadLook(id){const l=savedLooks.find(x=>x.id===id);if(!l)return;activeAvatar=l.avatarId||activeAvatar;getAv().wearing={...l.recipe};go('studio');updateCharacter();persist();toast('已载入保存的造型版本')}
-function setScene(index){sceneIndex=index%3;const names=['星河试衣间','巴黎花园','霓虹秀场'];$('#sceneLabel').textContent='✦ '+names[sceneIndex];const colors=[['#f2edf8','#e9e3ef'],['#f5eee3','#dce7dc'],['#29263b','#5c456b']][sceneIndex];if(studioScene){studioScene.background=new THREE.Color(colors[0]);studioScene.fog.color=new THREE.Color(colors[1])}$$('[data-scene]').forEach(b=>b.classList.toggle('active',+b.dataset.scene===sceneIndex))}
-function cycleScene(){setScene(sceneIndex+1)}
-$$('[data-scene]').forEach(b=>b.onclick=()=>setScene(+b.dataset.scene));
-$$('[data-pose]').forEach(b=>b.onclick=()=>{poseIndex=+b.dataset.pose;$$('[data-pose]').forEach(x=>x.classList.toggle('active',x===b));if(characterRoot)characterRoot.rotation.z=[0,-.08,.06][poseIndex]});
-function applyHomeLook(){getAv().history.push({...getAv().wearing});getAv().wearing={top:'top-cream',bottom:'bot-denim',shoes:'sho-loafer',bag:'acc-bag'};updateCharacter();persist();toast('今日提案已穿到角色身上')}
+```
 
-const uploadState={step:1,type:'top',photos:{},processing:false};
-const uploadSteps=5;
-const uploadTitles={1:['录入衣物','建立你的数字衣物资产'],2:['多角度拍摄','正面与背面必拍，侧面与细节推荐'],3:['AI 资产整理','从多视角素材构建衣物数据'],4:['确认衣物信息','检查识别结果并补充属性'],5:['录入完成','衣物已加入你的数字衣橱']};
-const uploadTypeCategory={top:'top',outer:'outer',bottom:'bottom',dress:'dress',shoes:'shoes',accessory:'bag'};
-const uploadTypeNames={top:'上装',outer:'外套',bottom:'下装',dress:'连衣裙',shoes:'鞋履',accessory:'配饰'};
-function updateUploadStep(){
-  $$('.upload-step').forEach(el=>el.classList.toggle('active',+el.dataset.uploadStep===uploadState.step));
-  const title=uploadTitles[uploadState.step];$('#uploadHeaderTitle').textContent=title[0];$('#uploadHeaderStep').textContent=title[1];
-  $('#uploadProgressBar').style.width=(uploadState.step/uploadSteps*100)+'%';
-  $('#uploadBack').style.visibility=uploadState.step===1||uploadState.step===5?'hidden':'visible';
-  $('#uploadFooter').style.display=uploadState.step===5?'none':'flex';
-  $('#uploadSkip').style.display=uploadState.step===2?'block':'none';$('#uploadSkip').textContent='跳过侧面与细节';
-  $('#uploadNext').textContent=({1:'开始拍摄　→',2:'整理数字资产　→',3:'确认识别结果　→',4:'保存到我的衣橱　→'})[uploadState.step]||'继续';
-  if(uploadState.step===4)prepareAssetReview();
-  $('.upload-flow-body').scrollTop=0;
+注意：
+
+- 人物特征的识别结果不是绝对事实。
+- 身高、体重、三围等信息不应仅通过照片自动推断并作为准确数据使用。
+- 用户可以自行修改人物档案。
+- 人物照片默认私有。
+- 不默认允许第三方模型使用用户照片训练。
+
+---
+
+# 四、衣物上传与多视角 AI 识别
+
+## 4.1 用户如何上传衣服
+
+![Clothing flat lay photography](https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=1200)
+
+用户可以通过两种方式上传：
+
+1. 拍照：直接拍摄衣服。
+2. 相册：选择已经拍好的衣服图片。
+
+支持的衣服类型：
+
+- 上衣。
+- 裤子。
+- 裙子。
+- 连衣裙。
+- 外套。
+- 鞋子。
+- 包包。
+- 帽子。
+- 围巾。
+- 首饰。
+- 其他配饰。
+
+## 4.2 多视角拍摄规则
+
+每件衣服可以包含多个角度，但不是每个角度都必须由用户提供。
+
+| 视角 | 作用 | 首期要求 |
+|---|---|---|
+| 正面 | 识别主要款式、颜色、图案 | 必须 |
+| 背面 | 识别背部结构、印花、细节 | 推荐 |
+| 左侧面 | 识别厚度、袖型、侧面结构 | 可选 |
+| 右侧面 | 补充另一侧细节 | 可选 |
+| 领口局部 | 识别领型、纽扣、装饰 | 按需 |
+| 袖口局部 | 识别袖型、材质、细节 | 按需 |
+| 面料局部 | 识别纹理、印花 | 按需 |
+| 穿着效果 | 参考真实版型 | 可选 |
+
+![Clothing garment details photography](https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200)
+
+**重点：系统必须知道每张图片是什么视角，而不是简单把五张图片作为五张无关联图片存起来。**
+
+例如用户上传了三张图片：
+
+- 第一张是衣服正面。
+- 第二张是衣服背面。
+- 第三张是衣服袖口细节。
+
+AI 需要识别它们属于同一件衣服，并将图片角色分别关联。
+
+## 4.3 多视角识别处理流程
+
+```mermaid
+flowchart TD
+    A[用户上传一张或多张图片] --> B[图片文件检查]
+    B --> C[图像质量检测]
+    C --> D[识别每张图片中的服装主体]
+    D --> E[判断图片视角]
+    E --> F[判断多张图片是否属于同一件衣服]
+    F --> G[建立统一服装档案]
+    G --> H[提取衣物属性]
+    H --> I[识别服装关键部位]
+    I --> J[生成位置与区域信息]
+    J --> K[建立图片与属性关联]
+    K --> L[生成标准JSON]
+    L --> M[用户确认]
+    M --> N[保存到个人衣橱]
+```
+
+## 4.4 AI 对每件衣服应该自动认识什么
+
+这里是整个产品需要重点设计的部分。
+
+系统不仅要知道“这是一件衣服”，还要知道：
+
+**这件衣服的正面在哪里、背面在哪里、衣领在哪里、袖子在哪里、衣服覆盖身体的什么位置、哪些细节不能被 AI 改掉。**
+
+识别维度分为六类。
+
+### A. 基础属性
+
+- 服装品类。
+- 二级品类。
+- 颜色。
+- 主色、辅色。
+- 材质。
+- 图案。
+- 版型。
+- 尺寸标签。
+- 风格。
+
+### B. 结构属性
+
+- 领型。
+- 袖型。
+- 袖长。
+- 衣长。
+- 肩部结构。
+- 腰部结构。
+- 裤型。
+- 裙型。
+- 开合方式。
+- 口袋。
+- 拉链。
+- 纽扣。
+
+### C. 服装部位定位
+
+AI 需要识别：
+
+- 领口。
+- 左肩。
+- 右肩。
+- 左袖。
+- 右袖。
+- 衣身。
+- 腰线。
+- 下摆。
+- 裤腰。
+- 裤腿。
+- 裙摆。
+- 鞋面。
+- 包带。
+- 饰品主体。
+
+这些部位主要用于理解衣物结构、辅助图像生成和检查结果，不代表首期要将其绑定到三维骨骼。
+
+### D. 图片空间位置
+
+每张图片都需要记录：
+
+- 图片尺寸。
+- 图片方向。
+- 衣服主体边界框。
+- 衣服分割区域。
+- 关键点坐标。
+- 关键部位区域。
+- 遮挡情况。
+- 视角类别。
+- 识别置信度。
+
+### E. 多图关系
+
+系统要知道：
+
+- 哪几张图属于同一件衣服。
+- 哪张是正面。
+- 哪张是背面。
+- 哪张是局部细节。
+- 哪张图片是主要生成参考。
+- 哪些图片之间存在矛盾。
+- 哪些视角是 AI 补全的，不是真实拍摄。
+
+### F. 生成约束
+
+例如：
+
+- 衣服图案必须保留。
+- 衣服颜色不能随意改变。
+- 不允许凭空添加 Logo。
+- 不允许改变衣服的领型。
+- 不允许把长袖变成短袖。
+- 不允许把短款改成长款。
+- 背面没有拍摄时，不允许将生成的背面描述为真实细节。
+
+## 4.5 衣物标准 JSON：核心数据结构
+
+下面是每件衣服的统一档案结构。
+
+```json
+{
+  "garment_id": "garment_10001",
+  "owner_user_id": "user_10001",
+  "name": "奶油白针织开衫",
+  "status": "ready",
+  "schema_version": "1.0",
+
+  "category": {
+    "level_1": "top",
+    "level_2": "cardigan",
+    "display_name": "针织开衫",
+    "body_region": [
+      "upper_body",
+      "arms"
+    ]
+  },
+
+  "appearance": {
+    "primary_color": {
+      "name": "奶油白",
+      "hex": "#F2E9D8",
+      "confidence": 0.96
+    },
+    "secondary_colors": [],
+    "pattern": {
+      "type": "solid",
+      "description": "纯色无明显图案",
+      "confidence": 0.97
+    },
+    "texture": {
+      "type": "knit",
+      "description": "细密针织纹理",
+      "confidence": 0.89
+    },
+    "material": {
+      "value": "wool_blend",
+      "display_name": "疑似羊毛混纺",
+      "confidence": 0.65,
+      "is_confirmed": false
+    },
+    "fit": "loose",
+    "length": "cropped",
+    "style_tags": [
+      "韩系",
+      "温柔",
+      "日常",
+      "简约"
+    ]
+  },
+
+  "structure": {
+    "neckline": "v_neck",
+    "sleeve_type": "long_sleeve",
+    "closure": "button",
+    "has_pocket": false,
+    "has_hood": false,
+    "details": [
+      "前排纽扣",
+      "罗纹袖口",
+      "针织下摆"
+    ]
+  },
+
+  "wearing_info": {
+    "wear_position": "upper_body",
+    "wear_layer": "outerwear",
+    "coverage": [
+      "torso",
+      "left_arm",
+      "right_arm"
+    ],
+    "temperature_range_c": {
+      "min": 12,
+      "max": 22,
+      "confidence": 0.55
+    },
+    "warmth_level": 3,
+    "season_tags": [
+      "spring",
+      "autumn",
+      "winter_indoor"
+    ],
+    "occasion_tags": [
+      "daily",
+      "date",
+      "commute",
+      "travel"
+    ]
+  },
+
+  "view_images": [
+    {
+      "image_id": "garment_img_001",
+      "role": "front",
+      "source_type": "user_upload",
+      "is_primary": true,
+      "image_url": "https://cdn.example.com/garment/front.jpg",
+      "width": 1200,
+      "height": 1600,
+      "orientation": "portrait",
+      "bbox": [
+        0.15,
+        0.08,
+        0.88,
+        0.95
+      ],
+      "segmentation_mask_url": "https://cdn.example.com/masks/front.png",
+      "occlusion": {
+        "has_occlusion": false,
+        "occluded_regions": []
+      },
+      "recognition_confidence": 0.97
+    },
+    {
+      "image_id": "garment_img_002",
+      "role": "back",
+      "source_type": "user_upload",
+      "is_primary": false,
+      "image_url": "https://cdn.example.com/garment/back.jpg",
+      "width": 1200,
+      "height": 1600,
+      "orientation": "portrait",
+      "bbox": [
+        0.14,
+        0.09,
+        0.87,
+        0.96
+      ],
+      "segmentation_mask_url": "https://cdn.example.com/masks/back.png",
+      "occlusion": {
+        "has_occlusion": false,
+        "occluded_regions": []
+      },
+      "recognition_confidence": 0.94
+    },
+    {
+      "image_id": "garment_img_003",
+      "role": "detail",
+      "detail_type": "sleeve",
+      "source_type": "user_upload",
+      "is_primary": false,
+      "image_url": "https://cdn.example.com/garment/sleeve.jpg",
+      "recognition_confidence": 0.91
+    }
+  ],
+
+  "landmarks": [
+    {
+      "name": "neckline_center",
+      "x": 0.51,
+      "y": 0.13,
+      "confidence": 0.96
+    },
+    {
+      "name": "left_shoulder",
+      "x": 0.25,
+      "y": 0.19,
+      "confidence": 0.92
+    },
+    {
+      "name": "right_shoulder",
+      "x": 0.77,
+      "y": 0.19,
+      "confidence": 0.92
+    },
+    {
+      "name": "waist_center",
+      "x": 0.50,
+      "y": 0.72,
+      "confidence": 0.88
+    },
+    {
+      "name": "hem_center",
+      "x": 0.50,
+      "y": 0.91,
+      "confidence": 0.95
+    }
+  ],
+
+  "generation_constraints": {
+    "preserve_color": true,
+    "preserve_pattern": true,
+    "preserve_logo": true,
+    "preserve_neckline": true,
+    "preserve_sleeve_length": true,
+    "preserve_length": true,
+    "allow_color_variation": false,
+    "allow_design_change": false
+  },
+
+  "recognition": {
+    "model_name": "vision-model",
+    "model_version": "v1",
+    "overall_confidence": 0.91,
+    "needs_user_confirmation": true,
+    "unconfirmed_fields": [
+      "material"
+    ]
+  },
+
+  "embedding_refs": {
+    "image_embedding_ids": [],
+    "text_embedding_id": null
+  },
+
+  "created_at": "2026-11-30T09:00:00Z",
+  "updated_at": "2026-11-30T09:00:00Z"
 }
-function openUpload(){
-  uploadState.step=1;uploadState.type='top';uploadState.processing=false;
-  uploadState.photos={};
-  $$('.capture-input').forEach(i=>i.value='');
-  $$('.capture-card').forEach(c=>c.classList.remove('done'));
-  $$('.capture-preview').forEach(el=>{const angle=el.id.replace('preview-','');const labels={front:['正','正面全貌'],back:['背','背面全貌'],side:['侧','侧面轮廓'],detail:['纹','面料 / 细节']};el.innerHTML=`<span class="capture-guide">${labels[angle][0]}</span><small>${labels[angle][1]}</small>`});
-  $('#uploadTypeGrid').querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('selected',b.dataset.type==='top'));
-  $('#newCategory').value='top';$('#newName').value='';$('#newStyle').value='';$('#assetPreviewImage').innerHTML='<span>✧</span>';
-  $('#uploadFlow').classList.add('active');$('#uploadFlow').setAttribute('aria-hidden','false');$('#uploadFlow').classList.remove('complete');updateUploadStep();
+```
+
+### JSON 字段解释
+
+| 字段 | 用途 |
+|---|---|
+| `garment_id` | 衣服唯一 ID |
+| `category` | 衣服分类 |
+| `appearance` | 外观和材质 |
+| `structure` | 衣服结构 |
+| `wearing_info` | 穿着部位、季节和场景 |
+| `view_images` | 同一件衣服的多视角图片 |
+| `bbox` | 衣服在图片中的位置 |
+| `segmentation_mask_url` | 衣服区域分割图 |
+| `landmarks` | 衣服关键部位位置 |
+| `generation_constraints` | AI 生成时必须遵守的限制 |
+| `recognition` | 识别模型和置信度 |
+| `embedding_refs` | 向量检索引用 |
+
+**坐标统一使用 0–1 归一化坐标。**
+
+例如：
+
+- `x=0`：图片最左边。
+- `x=1`：图片最右边。
+- `y=0`：图片最上边。
+- `y=1`：图片最下边。
+
+`bbox` 格式为 `[x_min, y_min, x_max, y_max]`。
+
+这样无论原图是 800×1200 还是 3000×4000，后续模型和服务都能使用统一的位置表达。
+
+## 4.6 多角度图片的关联识别规则
+
+用户上传多张照片时，不允许简单按上传顺序猜测。
+
+AI 应执行以下逻辑：
+
+1. 检测每张图中是否存在服装主体。
+2. 识别每张图的服装类别。
+3. 提取颜色、纹理、图案和结构特征。
+4. 判断多张图片是否属于同一件衣服。
+5. 判断图片视角。
+6. 对同一件衣服建立一个 `garment_id`。
+7. 将不同角度图片绑定到该 ID。
+8. 如果图片不属于同一件衣服，提示用户拆分。
+
+例如用户一次上传了：
+
+- 白色针织开衫正面。
+- 白色针织开衫背面。
+- 黑色半身裙正面。
+
+系统应该识别出两件衣服，而不是把三张图合并成一件。
+
+### 多视角冲突处理
+
+如果正面显示有纽扣，背面图却识别到拉链：
+
+- 检查是否属于同一件衣服。
+- 检查是否存在图片错误。
+- 不确定时将冲突字段设为 `needs_review`。
+- 不允许直接覆盖原有已确认属性。
+
+### AI 补全图片与真实图片必须区分
+
+如果用户只上传正面照片，AI 可以生成一张背面示意图用于视觉展示，但必须标记：
+
+```json
+{
+  "role": "back",
+  "source_type": "ai_generated_estimate",
+  "is_verified": false,
+  "can_be_used_as_factual_reference": false
 }
-function closeUpload(){
-  $('#uploadFlow').classList.remove('active');$('#uploadFlow').setAttribute('aria-hidden','true');
-}
-function selectUploadType(type){
-  uploadState.type=type;$('#uploadTypeGrid').querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('selected',b.dataset.type===type));
-  $('#newCategory').value=uploadTypeCategory[type]||'top';
-  const names={top:'日常针织上衣',outer:'短款外套',bottom:'高腰直筒长裤',dress:'简约连衣裙',shoes:'日常鞋履',accessory:'日常配饰'};
-  $('#newName').value=names[type]||'新录入衣物';
-}
-$('#uploadTypeGrid').querySelectorAll('[data-type]').forEach(b=>b.addEventListener('click',()=>selectUploadType(b.dataset.type)));
-function compressUploadImage(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();reader.onerror=reject;
-    reader.onload=()=>{
-      const img=new Image();img.onerror=reject;
-      img.onload=()=>{
-        const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
-        const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-        const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL('image/jpeg',.72));
-      };img.src=reader.result;
-    };reader.readAsDataURL(file);
-  });
-}
-async function handleCapture(input){
-  const file=input.files?.[0];if(!file)return;
-  if(!file.type.startsWith('image/')){toast('请选择图片文件');return}
-  if(file.size>20*1024*1024){toast('图片请控制在 20MB 以内');input.value='';return}
-  const angle=input.dataset.angle;
-  try{
-    const data=await compressUploadImage(file);uploadState.photos[angle]=data;
-    const preview=$('#preview-'+angle);preview.innerHTML=`<img src="${data}" alt="${angle} photo"><small>已添加 · 可重新拍摄</small>`;
-    input.closest('.capture-card').classList.add('done');updateCaptureCount();
-  }catch(e){toast('图片读取失败，请重新选择')}
-}
-$$('.capture-input').forEach(input=>input.addEventListener('change',()=>handleCapture(input)));
-function updateCaptureCount(){
-  const n=Object.keys(uploadState.photos).length;$('#captureCount').textContent=n+' / 4';
-}
-function nextUploadStep(){
-  if(uploadState.step===1){uploadState.step=2;updateUploadStep();return}
-  if(uploadState.step===2){
-    if(!uploadState.photos.front||!uploadState.photos.back){toast('请先完成正面和背面两张必拍照片');return}
-    uploadState.step=3;updateUploadStep();runAssetBuild();return;
+```
+
+不能把 AI 猜测的背面当成真实商品细节。
+
+---
+
+# 五、衣物识别与图像处理服务
+
+## 5.1 不要把所有工作都交给一个大模型
+
+建议将上传处理拆成独立任务：
+
+| 模块 | 作用 | 输入 | 输出 |
+|---|---|---|---|
+| 文件检查 | 检查图片格式和安全 | 原始图片 | 合法图片 |
+| 质量检测 | 检查模糊、曝光、遮挡 | 图片 | 质量报告 |
+| 主体检测 | 找出衣服区域 | 图片 | 边界框 |
+| 图像分割 | 分离衣服和背景 | 图片 | Mask |
+| 视觉理解 | 识别衣服属性 | 图片 | 属性 JSON |
+| 多视角分类 | 判断正面、背面、侧面 | 图片 | View 标签 |
+| 多图关联 | 判断是否属于同一件衣服 | 多张图片 | 关联关系 |
+| 结构识别 | 识别领口、袖子等部位 | 图片 | 关键点与区域 |
+| 生成预处理 | 整理多图参考 | 资产 JSON | 生成输入包 |
+
+### 推荐技术能力
+
+不强制绑定某一家厂商，先建立统一接口。
+
+- 视觉理解：支持图片输入和结构化 JSON 输出。
+- 图像分割：支持衣服主体抠图和 Mask。
+- 图像生成：支持多参考图、人物一致性、服装参考。
+- 图像审核：支持用户照片和生成结果审核。
+- 向量模型：支持图片和文本 Embedding。
+
+模型供应商可以后续根据价格、效果、稳定性、数据合规性替换。
+
+## 5.2 识别置信度处理
+
+不能把模型的所有输出都当成确定事实。
+
+建议采用以下业务阈值作为初期实验参数：
+
+| 置信度 | 状态 | 处理 |
+|---|---|---|
+| 0.90–1.00 | 高置信度 | 自动填充，可直接确认 |
+| 0.75–0.89 | 中置信度 | 展示结果，允许修改 |
+| 0.50–0.74 | 低置信度 | 提示确认或补拍 |
+| 低于 0.50 | 无法可靠识别 | 不自动确定，进入人工或用户处理 |
+
+这些阈值必须通过真实服装数据集测试调整，不能直接作为已经验证的模型准确率。
+
+---
+
+# 六、AI 穿搭推荐：天气、温度、季节、场景全部纳入
+
+这是产品区别于普通图片生成工具的重要能力。
+
+用户不是每次都自己想好穿什么。
+
+系统应该能主动理解：
+
+- 今天是什么季节。
+- 当前温度是多少。
+- 体感温度是多少。
+- 是否下雨。
+- 风大不大。
+- 用户要去什么地方。
+- 用户想要什么风格。
+- 用户衣橱里有哪些适合的衣服。
+
+然后推荐衣服，并自动生成穿着效果图。
+
+## 6.1 推荐场景体系
+
+首期建议建立以下场景分类。
+
+| 场景大类 | 具体场景 | 推荐关注点 |
+|---|---|---|
+| 日常生活 | 居家、买菜、逛街 | 舒适、轻便 |
+| 社交 | 朋友聚会、咖啡厅 | 风格、拍照效果 |
+| 约会 | 午餐约会、晚餐约会 | 精致、协调 |
+| 工作 | 日常通勤、商务会议 | 正式程度、舒适 |
+| 学习 | 上课、自习、校园 | 轻松、实用 |
+| 旅行 | 城市旅游、户外旅行 | 天气、行动便利 |
+| 运动 | 跑步、健身、徒步 | 透气、活动自由 |
+| 特殊活动 | 派对、婚礼、晚宴 | 正式程度和主题 |
+| 季节主题 | 春日、夏日、秋日、冬日 | 季节氛围 |
+| 创意拍摄 | 棚拍、街拍、杂志风 | 视觉效果 |
+
+![Street style fashion photography](https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200)
+
+## 6.2 天气数据
+
+天气信息不能只保存一个“晴天”字段。
+
+建议获取：
+
+- 当前温度。
+- 体感温度。
+- 最高温度。
+- 最低温度。
+- 天气现象。
+- 降水概率。
+- 降雨量。
+- 风速。
+- 湿度。
+- 紫外线指数。
+- 日出时间。
+- 日落时间。
+- 天气数据更新时间。
+
+天气数据可以接入第三方天气 API。
+
+用户未授权定位时：
+
+- 使用用户手动选择的城市。
+- 或者不使用实时天气，只提供季节性建议。
+
+不能在没有定位授权的情况下擅自获取用户位置。
+
+## 6.3 场景和天气 JSON
+
+```json
+{
+  "context_id": "context_10001",
+  "user_id": "user_10001",
+
+  "location": {
+    "city": "上海",
+    "country": "CN",
+    "source": "user_selected",
+    "latitude": null,
+    "longitude": null
+  },
+
+  "weather": {
+    "temperature_c": 18,
+    "feels_like_c": 16,
+    "min_temperature_c": 14,
+    "max_temperature_c": 21,
+    "condition": "cloudy",
+    "precipitation_probability": 0.1,
+    "wind_speed_kmh": 12,
+    "humidity": 0.62,
+    "uv_index": 3,
+    "observed_at": "2026-11-30T08:00:00+08:00",
+    "source": "weather_api",
+    "is_stale": false
+  },
+
+  "environment": {
+    "season": "autumn",
+    "temperature_band": "mild_cool",
+    "indoor_outdoor": "outdoor",
+    "day_period": "afternoon"
+  },
+
+  "occasion": {
+    "category": "social",
+    "sub_category": "date",
+    "formality": "casual",
+    "activity_level": "low"
+  },
+
+  "style_preferences": {
+    "primary_style": "korean_soft",
+    "secondary_styles": [
+      "minimal",
+      "feminine"
+    ],
+    "avoid_styles": [
+      "overly_formal"
+    ]
+  },
+
+  "generation_preferences": {
+    "image_ratio": "3:4",
+    "image_count": 2,
+    "pose": "natural_standing",
+    "background": "autumn_city_street"
   }
-  if(uploadState.step===3){if(uploadState.processing)return;uploadState.step=4;updateUploadStep();return}
-  if(uploadState.step===4){addGarment();return}
 }
-function previousUploadStep(){if(uploadState.step>1&&uploadState.step<5){uploadState.step--;updateUploadStep()}}
-$('#uploadBack').addEventListener('click',previousUploadStep);
-$('#uploadNext').addEventListener('click',nextUploadStep);
-$('#uploadSkip').addEventListener('click',()=>{if(uploadState.photos.front&&uploadState.photos.back){uploadState.step=3;updateUploadStep();runAssetBuild()}else toast('正面与背面为必拍照片，补充完成后即可继续')});
-function runAssetBuild(){
-  uploadState.processing=true;
-  const titles=['正在校验多角度素材','正在识别衣物轮廓','正在提取纹理与结构','正在整理多视角资产'];
-  const subs=['检查照片数量、清晰度与主体完整度','分离衣物主体与拍摄背景','分析主色、面料、版型和装饰细节','整理正反面与补充角度，形成资产记录'];
-  let progress=0;const bar=$('#aiBuildBar');
-  $$('.pipeline-item').forEach(el=>{el.classList.remove('done');el.querySelector('i').textContent='待处理'});
-  $('#aiBuildTitle').textContent=titles[0];$('#aiBuildSubtitle').textContent=subs[0];bar.style.width='0%';$('#aiBuildPercent').textContent='0%';
-  const timer=setInterval(()=>{
-    progress=Math.min(100,progress+5+Math.round(Math.random()*8));
-    const stage=Math.min(3,Math.floor(progress/25));
-    $('#aiBuildTitle').textContent=titles[stage];$('#aiBuildSubtitle').textContent=subs[stage];
-    bar.style.width=progress+'%';$('#aiBuildPercent').textContent=progress+'%';
-    $$('.pipeline-item').forEach((el,i)=>{if(i<stage){el.classList.add('done');el.querySelector('i').textContent='已完成'}else if(i===stage){el.querySelector('i').textContent='处理中'}});
-    if(progress>=100){clearInterval(timer);$$('.pipeline-item').forEach(el=>{el.classList.add('done');el.querySelector('i').textContent='已完成'});$('#aiBuildTitle').textContent='数字资产整理完成';$('#aiBuildSubtitle').textContent='素材已就绪，请确认衣物属性';uploadState.processing=false;$('#uploadNext').textContent='确认识别结果　→'}
-  },170);
-}
-function prepareAssetReview(){
-  const front=uploadState.photos.front;$('#assetPreviewImage').innerHTML=front?`<img src="${front}" alt="衣物正面照片">`:'<span>✧</span>';
-  $('#assetPreviewName').textContent=$('#newName').value||'新录入衣物';
-  $('#assetPreviewCategory').textContent=($('#newCategory').selectedOptions[0]?.textContent||'上装')+' · '+Object.keys(uploadState.photos).length+' 个角度';
-}
-function addGarment(){
-  const name=$('#newName').value.trim();if(!name)return toast('请填写单品名称');
-  const cat=$('#newCategory').value;
-  const id='custom-'+Date.now();
-  const emoji=({top:'👚',outer:'🧥',bottom:'👖',dress:'👗',shoes:'👢',hat:'🎩',jewelry:'💎',bag:'👜'})[cat]||'✧';
-  const item={id,name,cat,emoji,color:$('#newColor').value,style:$('#newStyle').value||'待补充',source:'现实衣物',layer:20,slot:cat==='bottom'?'legs':cat==='shoes'?'feet':cat==='bag'?'bag':'torso',coverPhoto:uploadState.photos.front||null,capturePhotos:{...uploadState.photos},captureAngles:Object.keys(uploadState.photos),assetStatus:'demo-generated',createdAt:new Date().toISOString()};
-  items.push(item);persist();renderWardrobe();renderStudioGarments();renderProfile();
-  $('#successAsset').innerHTML=`<div class="asset-preview-image">${item.coverPhoto?`<img src="${item.coverPhoto}" alt="已录入衣物">`:emoji}</div><div><b style="font-size:11px">${name}</b><small style="display:block;color:#8b8295;font-size:9px;margin-top:5px">${categories.find(c=>c[0]===cat)?.[1]||'配饰'} · ${item.captureAngles.length} 个拍摄角度</small><small style="display:block;color:#63816a;font-size:9px;margin-top:6px">✓ 已保存到数字衣橱</small></div>`;
-  uploadState.step=5;updateUploadStep();$('#uploadFlow').classList.add('complete');
-}
+```
 
-function openPublish(){$('#publishModal').classList.add('show')}function closePublish(){$('#publishModal').classList.remove('show')}function publishCurrent(){openPublish()}
-function confirmPublish(){const av=getAv();posts.unshift({id:'p'+Date.now(),title:$('#publishTitle').value||av.name+'的今日造型',author:av.name+' · 主理人',likes:0,reuse:0,allow:$('#publishLicense').value==='reuse',recipe:{...av.wearing},hair:av.hair,skin:av.skin});closePublish();renderCommunity();persist();toast('作品已发布至灵感社区')}
-function renderCommunity(){$('#communityGrid').innerHTML=posts.map(p=>`<div class="panel post"><div class="post-art" style="background:linear-gradient(145deg,#f2edf7,#f5e8ed)"><div style="font-size:80px">👗</div><span class="stage-label" style="position:absolute;left:12px;top:12px">${p.allow?'✓ 配方可复用':'仅展示'}</span></div><div class="post-body"><b>${p.title}</b><p>${p.author}</p><div class="post-meta"><span><button onclick="likePost('${p.id}')">♡ ${p.likes}</button>　♻ ${p.reuse}</span>${p.allow?`<button class="soft" onclick="reusePost('${p.id}')">复用造型</button>`:'<span>🔒 受保护</span>'}</div></div></div>`).join('')}
-function likePost(id){const p=posts.find(x=>x.id===id);if(p)p.likes++;renderCommunity();persist()}
-function reusePost(id){const p=posts.find(x=>x.id===id);if(!p?.allow)return;getAv().history.push({...getAv().wearing});getAv().wearing={...p.recipe};p.reuse++;go('studio');updateCharacter();renderStudioGarments();persist();toast('已复用社区搭配配方')}
-function quickPrompt(t){$('#chatInput').value=t;sendPrompt()}
-function sendPrompt(){const input=$('#chatInput'),q=input.value.trim();if(!q)return;addBubble(q,'user');input.value='';const lower=q.toLowerCase();let recipe,reply;if(lower.includes('甜酷')||lower.includes('livehouse')){recipe={top:'top-leather',bottom:'bot-pleat',shoes:'sho-loafer',bag:'acc-bag'};reply='我会优先调用你的机车皮衣、百褶裙和乐福鞋。整体比例偏利落，银链包负责提亮。'}else if(lower.includes('中式')){recipe={top:'top-chinese',bottom:'bot-song',shoes:'sho-loafer'};reply='衣橱里已有盘扣真丝衫和青瓷马面裙，可以组成完整的新中式造型。'}else{recipe={top:'top-cream',bottom:'bot-denim',shoes:'sho-loafer',bag:'acc-bag'};reply='从现有衣橱挑出针织衫、微喇牛仔裤和乐福鞋，做一套温柔通勤搭配。建议补充一条细项链或轻薄风衣，完成层次。'}const missing=lower.includes('预算')?'我会按你的预算区间筛选商品。':'目前缺少一件轻薄外套或细项链，可以在右侧商品发现里查看演示推荐。';setTimeout(()=>{addBubble(reply+' '+missing,'ai');const action=document.createElement('button');action.className='soft';action.style.cssText='justify-self:start;margin-top:-5px';action.textContent='将这套搭配应用到当前角色';action.onclick=applySuggested;$('#chatMessages').append(action);$('#productRecommendations').scrollIntoView({behavior:'smooth',block:'nearest'});},250);window.lastSuggestedRecipe=recipe;window.lastSuggestedTitle='Vivi 推荐 · '+(lower.includes('甜酷')?'千禧甜酷':lower.includes('中式')?'新中式游园':'温柔通勤');}
-function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('#chatMessages').append(el);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
-function renderProducts(){const market=$('#marketSelect').value,budget=$('#budgetSelect').value;const products=market==='CN'?[{name:'轻薄雾灰羊毛短风衣',brand:'演示商品 · CN',price:'¥369',emoji:'🧥',band:'mid',why:'补足通勤叠穿层次'},{name:'珍珠细链锁骨项链',brand:'演示商品 · CN',price:'¥129',emoji:'📿',band:'low',why:'与现有针织衫适配'},{name:'设计师感廓形西装',brand:'演示商品 · CN',price:'¥899',emoji:'🧥',band:'high',why:'提升整体结构感'}]:[{name:'Soft grey cropped trench',brand:'Demo product · Global',price:'$89',emoji:'🧥',band:'mid',why:'Adds a light outer layer'},{name:'Pearl fine chain necklace',brand:'Demo product · Global',price:'$32',emoji:'📿',band:'low',why:'Complements knitwear'},{name:'Tailored oversized blazer',brand:'Demo product · Global',price:'$210',emoji:'🧥',band:'high',why:'Adds structure and polish'}];$('#productRecommendations').innerHTML=products.filter(p=>budget==='all'||p.band===budget).map(p=>`<div class="product-card"><div class="product-art" style="background:#f4eff7">${p.emoji}</div><div style="min-width:0"><b>${p.name}</b><p>${p.brand} · ${p.why}</p><div class="price">${p.price}</div><div class="product-actions"><button class="soft" onclick="toast('已收藏演示商品')">收藏</button><button class="primary" onclick="toast('当前为演示商品，未连接真实购买链接')">查看商品</button></div></div></div>`).join('')}
-$('#marketSelect').onchange=renderProducts;$('#budgetSelect').onchange=renderProducts;$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendPrompt()});
-function applySuggested(){if(!window.lastSuggestedRecipe)return;getAv().history.push({...getAv().wearing});getAv().wearing={...window.lastSuggestedRecipe};getAv().lookName=window.lastSuggestedTitle;updateCharacter();renderStudioGarments();persist();toast('AI 推荐造型已应用')}
-$('#homeRec').innerHTML=[['🧶','奶油白绞花针织衫','上装 · 现实衣物'],['👖','水洗复古微喇牛仔裤','下装 · 现实衣物'],['👞','焦糖棕厚底乐福鞋','鞋履 · 现实衣物']].map(x=>`<div class="recommend-row"><div class="swatch" style="display:grid;place-items:center;font-size:24px;background:#f4eff7">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('');
-// Three.js procedural character renderer: distinct meshes for body, hair and clothing layers.
-let studioScene,studioCamera,studioRenderer,studioControls,characterRoot,homeScene,homeCamera,homeRenderer,homeRoot,animFrame;
-function mat(color,rough=.72,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
-function mesh(geo,material,x,y,z,scale){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);if(scale)m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;return m}
-function buildCharacter(scene,small=false){const av=getAv(),root=new THREE.Group();const style=av.style;const male=(av.gender||'female')==='male';const doll=style==='doll',anime=style==='anime';const skin=mat(av.skin,.85),hair=mat(av.hair,.48),white=mat('#f7f1ed'),dark=mat('#292331'),eye=mat('#2d2535',.25);
-const s=av.scale, headS=(doll?1.0:anime?1.04:.92)*av.face;
-const torso=mesh(new THREE.CapsuleGeometry(male?.32:doll?.28:.24,.48,6,12),skin,0,1.55,0,[s*(male?1.12:1),1,1]);root.add(torso);
-const neck=mesh(new THREE.CylinderGeometry(.075,.09,.18,12),skin,0,1.96,0);root.add(neck);
-const head=mesh(new THREE.SphereGeometry(.34*headS,32,24),skin,0,2.28,0,[male?.94:doll?1.0:anime?.91:.94,male?1.04:1.08,.88]);root.add(head);
-const earGeo=new THREE.SphereGeometry(.07,12,10);root.add(mesh(earGeo,skin,-.34*headS,2.27,0),mesh(earGeo,skin,.34*headS,2.27,0));
-const eyeGeo=new THREE.SphereGeometry(anime?.035:.027,12,10);root.add(mesh(eyeGeo,eye,-.12,2.31,.292),mesh(eyeGeo,eye,.12,2.31,.292));
-root.add(mesh(new THREE.SphereGeometry(.012,8,8),white,-.13,2.325,.32),mesh(new THREE.SphereGeometry(.012,8,8),white,.11,2.325,.32));
-root.add(mesh(new THREE.SphereGeometry(.035,10,8),mat('#e8a3a8'),-.19,2.22,.28),mesh(new THREE.SphereGeometry(.035,10,8),mat('#e8a3a8'),.19,2.22,.28));
-const hairStyle=av.hairStyle;const cap=mesh(new THREE.SphereGeometry(.355,24,18,0,Math.PI*2,0,Math.PI*.58),hair,0,2.43,-.015,[1.03,1,.98]);root.add(cap);
-if(hairStyle==='long'){root.add(mesh(new THREE.CapsuleGeometry(.12,.72,5,10),hair,-.29,1.98,-.06,[1,1,.8]),mesh(new THREE.CapsuleGeometry(.12,.72,5,10),hair,.29,1.98,-.06,[1,1,.8]));}
-if(hairStyle==='bob'){root.add(mesh(new THREE.SphereGeometry(.36,20,14,0,Math.PI*2,0,Math.PI*.5),hair,0,2.28,-.02,[1.08,.75,1]));}
-if(hairStyle==='twin'){root.add(mesh(new THREE.SphereGeometry(.16,16,12),hair,-.39,2.28,0),mesh(new THREE.SphereGeometry(.16,16,12),hair,.39,2.28,0),mesh(new THREE.CapsuleGeometry(.08,.42,5,8),hair,-.43,1.99,0),mesh(new THREE.CapsuleGeometry(.08,.42,5,8),hair,.43,1.99,0));}
-const bangs=mesh(new THREE.SphereGeometry(.28,18,12,0,Math.PI*2,0,Math.PI*.42),hair,0,2.42,.19,[1.1,.55,.55]);root.add(bangs);
-// arms and legs as separate articulated primitives
-const limbGeo=new THREE.CapsuleGeometry(male?.085:.075,.55,5,10);const armX=male?.41:.36;root.add(mesh(limbGeo,skin,-armX,1.52,0,[1,1,1]),mesh(limbGeo,skin,armX,1.52,0,[1,1,1]));
-root.add(mesh(new THREE.CapsuleGeometry(.09,.65,5,10),skin,-.15,.66,0,[.82,1,1]),mesh(new THREE.CapsuleGeometry(.09,.65,5,10),skin,.15,.66,0,[.82,1,1]));
-// Base underwear/body clothing
-const wearing=av.wearing;const topItem=getItem(wearing.top)||getItem(wearing.outer)||getItem(wearing.dress);const bottomItem=getItem(wearing.bottom)||getItem(wearing.dress);const outerItem=getItem(wearing.outer);
-if(topItem){const c=mat(topItem.color,.8);root.add(mesh(new THREE.CylinderGeometry(.27,.24,.48,24,1,true),c,0,1.55,.015,[1,1,1]));}
-if(bottomItem){const c=mat(bottomItem.color,.8);if(bottomItem.cat==='dress'){root.add(mesh(new THREE.CylinderGeometry(.23,.38,.78,32,1,true),c,0,1.04,0));}else{root.add(mesh(new THREE.CylinderGeometry(.29,.32,.34,24,1,true),c,0,1.12,0));root.add(mesh(new THREE.CapsuleGeometry(.09,.45,5,10),c,-.15,.62,.01),mesh(new THREE.CapsuleGeometry(.09,.45,5,10),c,.15,.62,.01));}}
-if(outerItem){const c=mat(outerItem.color,.62);root.add(mesh(new THREE.CylinderGeometry(.30,.28,.54,24,1,true),c,0,1.57,.045));root.add(mesh(new THREE.CapsuleGeometry(.09,.48,5,10),c,-.38,1.52,.01),mesh(new THREE.CapsuleGeometry(.09,.48,5,10),c,.38,1.52,.01));}
-const shoes=getItem(wearing.shoes);if(shoes){const c=mat(shoes.color,.5);root.add(mesh(new THREE.BoxGeometry(.2,.12,.34),c,-.15,.18,.08),mesh(new THREE.BoxGeometry(.2,.12,.34),c,.15,.18,.08));}
-const bag=getItem(wearing.bag);if(bag){const c=mat(bag.color,.45,.1);root.add(mesh(new THREE.BoxGeometry(.23,.2,.12),c,.42,1.15,.08));root.add(mesh(new THREE.TorusGeometry(.16,.018,8,24,Math.PI),mat('#b6a6a9',.3,.7),.42,1.31,.08));}
-const hat=getItem(wearing.hat);if(hat){root.add(mesh(new THREE.CylinderGeometry(.23,.25,.07,24),mat(hat.color),0,2.68,0),mesh(new THREE.SphereGeometry(.22,20,12,0,Math.PI*2,0,Math.PI*.5),mat(hat.color),0,2.69,0));}
-const jewelry=getItem(wearing.jewelry);if(jewelry){root.add(mesh(new THREE.TorusGeometry(.12,.012,8,28),mat(jewelry.color,.25,.7),0,1.88,.12));}
-root.position.y=small?-.05:0;root.rotation.z=[0,-.07,.05][poseIndex]||0;return root;}
-function makeRenderer(container){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputColorSpace=THREE.SRGBColorSpace;container.appendChild(r.domElement);return r}
-function initStudio(){const host=$('#studioStage');studioScene=new THREE.Scene();studioScene.background=new THREE.Color('#f2edf8');studioScene.fog=new THREE.Fog('#e9e3ef',7,15);studioCamera=new THREE.PerspectiveCamera(32,1,.1,100);studioCamera.position.set(0,2.3,7.4);studioRenderer=makeRenderer(host);studioControls=new OrbitControls(studioCamera,studioRenderer.domElement);studioControls.target.set(0,1.45,0);studioControls.enableDamping=true;studioControls.minDistance=4;studioControls.maxDistance=10;studioControls.maxPolarAngle=Math.PI*.85;const hemi=new THREE.HemisphereLight('#fff9ff','#9b8ca7',2.2);studioScene.add(hemi);const key=new THREE.DirectionalLight('#fff4e9',3.2);key.position.set(3,5,5);key.castShadow=true;studioScene.add(key);const fill=new THREE.DirectionalLight('#c9b8e7',1.7);fill.position.set(-4,2,-3);studioScene.add(fill);const floor=mesh(new THREE.CircleGeometry(3,64),mat('#e7deec'),0,.02,0);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;studioScene.add(floor);const pedestal=mesh(new THREE.CylinderGeometry(.72,.8,.12,48),mat('#d8cbdc',.4),0,.08,0);studioScene.add(pedestal);characterRoot=buildCharacter(studioScene);studioScene.add(characterRoot);resizeStudio();studioRenderer.domElement.addEventListener('dblclick',resetCamera);animate();setLocalDemoCharacter()}
-function resizeStudio(){if(!studioRenderer)return;const el=$('#studioStage'),w=el.clientWidth,h=el.clientHeight;studioCamera.aspect=w/h;studioCamera.updateProjectionMatrix();studioRenderer.setSize(w,h,false)}
-function updateCharacter(){if(!studioScene)return;if(characterRoot)studioScene.remove(characterRoot);characterRoot=buildCharacter(studioScene);studioScene.add(characterRoot);renderAvatars();renderAppearance();renderStudioGarments();$('#homeCharacterName').textContent=getAv().name;$('#homeLook').textContent=getAv().lookName||'自定义造型';renderHomeStage()}
-function resetCamera(){if(!studioControls)return;studioCamera.position.set(0,2.3,7.4);studioControls.target.set(0,1.45,0);studioControls.update()}
-function toggleAutoRotate(){autoRotate=!autoRotate;$('#rotationState').textContent='自动旋转：'+(autoRotate?'开启':'关闭');studioControls.autoRotate=autoRotate;studioControls.autoRotateSpeed=1.2}
-function cameraZoom(v){studioCamera.position.multiplyScalar(v)}
-function animate(){animFrame=requestAnimationFrame(animate);if(studioControls)studioControls.update();if(studioRenderer)studioRenderer.render(studioScene,studioCamera);if(homeRenderer&&homeScene){homeRoot.rotation.y+=.002;homeRenderer.render(homeScene,homeCamera)}}
-function renderHomeStage(){const host=$('#homeStage');if(!host)return;if(homeRenderer){homeRenderer.dispose();host.innerHTML=''}homeScene=new THREE.Scene();homeCamera=new THREE.PerspectiveCamera(34,1,.1,100);homeCamera.position.set(0,2.2,7);homeRenderer=makeRenderer(host);homeScene.add(new THREE.HemisphereLight('#fff', '#a99bb0',2));const light=new THREE.DirectionalLight('#fff0e8',3);light.position.set(3,5,4);homeScene.add(light);homeRoot=buildCharacter(homeScene,true);homeScene.add(homeRoot);const floor=mesh(new THREE.CircleGeometry(2,40),mat('#e9e1ec'),0,0,0);floor.rotation.x=-Math.PI/2;homeScene.add(floor);const w=host.clientWidth,h=host.clientHeight;homeCamera.aspect=w/h;homeCamera.updateProjectionMatrix();homeRenderer.setSize(w,h,false)}
-function initUI(){renderFilters();renderAvatars();renderAppearance();renderWardrobe();renderStudioGarments();renderProducts();renderCommunity();$('#chatMessages').innerHTML='';addBubble('你好，我是 Vivi。告诉我你要去哪里、想要什么风格或预算。我会先使用你已有的衣橱单品，再补充真正缺少的商品。','ai');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#uploadFlow').classList.contains('active'))closeUpload()});
-window.loadLook=loadLook;window.applySuggested=applySuggested;window.wearItem=wearItem;window.tryItem=tryItem;window.switchAvatar=switchAvatar;window.switchGender=switchGender;window.setAppearance=setAppearance;window.saveLook=saveLook;window.undoLook=undoLook;window.resetCamera=resetCamera;window.toggleAutoRotate=toggleAutoRotate;window.cameraZoom=cameraZoom;window.cycleScene=cycleScene;window.openUpload=openUpload;window.closeUpload=closeUpload;window.addGarment=addGarment;window.publishCurrent=publishCurrent;window.closePublish=closePublish;window.confirmPublish=confirmPublish;window.applyHomeLook=applyHomeLook;window.quickPrompt=quickPrompt;window.sendPrompt=sendPrompt;window.likePost=likePost;window.reusePost=reusePost;window.go=go;
-restore();await apiLoad();initUI();initStudio();renderHomeStage();updateCharacter();
-window.addEventListener('resize',()=>{resizeStudio();if(homeRenderer)renderHomeStage()});
-</script>
-</body></html>
+## 6.4 季节与温度的推荐规则
+
+需要强调：衣服的适宜温度不是绝对数值。
+
+一件针织开衫在 18℃ 下可能适合单穿，也可能需要搭配打底衣，取决于材质、厚度、风速、用户体感和室内外环境。
+
+因此推荐系统应使用温度区间 + 保暖程度 + 叠穿组合来计算。
+
+| 温度区间 | 推荐方向 | 示例 |
+|---|---|---|
+| 30℃ 以上 | 轻薄、透气 | 短袖、薄裙、凉鞋 |
+| 25–30℃ | 夏季轻装 | 短袖、衬衫、薄裤 |
+| 20–25℃ | 轻薄叠穿 | 衬衫、薄针织、长裙 |
+| 15–20℃ | 春秋搭配 | 开衫、长袖、薄外套 |
+| 10–15℃ | 保暖外搭 | 风衣、针织、长裤 |
+| 5–10℃ | 冬季保暖 | 厚外套、毛衣、靴子 |
+| 0–5℃ | 强保暖 | 羽绒服、厚毛衣、围巾 |
+| 0℃ 以下 | 极寒搭配 | 厚羽绒、保暖内搭、防寒配饰 |
+
+这些温度区间是推荐规则的初始默认值，后续要根据服装材质、用户偏好和实际反馈校准。
+
+## 6.5 天气推荐规则
+
+除了温度，还需要考虑其他环境条件。
+
+| 条件 | AI 推荐策略 |
+|---|---|
+| 大风 | 减少容易被风吹起的轻薄裙装，增加外套建议 |
+| 下雨 | 推荐防水外套、耐湿鞋履，避免浅色易脏单品 |
+| 高湿度 | 优先透气面料，避免过厚叠穿 |
+| 强紫外线 | 推荐防晒外套、帽子、遮阳配饰 |
+| 低温 | 增加内搭、外套和围巾等保暖层 |
+| 昼夜温差大 | 推荐可穿脱的外搭 |
+| 室内活动 | 不应只按室外温度决定穿着 |
+| 长时间户外 | 提高防风、防水和舒适度权重 |
+
+## 6.6 自动推荐衣服的完整逻辑
+
+```mermaid
+flowchart TD
+    A[获取用户穿搭需求] --> B[读取天气和季节]
+    B --> C[读取用户衣橱]
+    C --> D[筛选可用衣物]
+    D --> E[按温度和场景过滤]
+    E --> F[按风格、颜色、材质匹配]
+    F --> G[生成多套候选搭配]
+    G --> H[检查搭配冲突]
+    H --> I[排序并输出推荐理由]
+    I --> J[用户选择方案]
+    J --> K[调用图像生成]
+    K --> L[生成试穿照片]
+```
+
+## 6.7 衣服推荐算法：先规则，后语义，再排序
+
+推荐系统不要完全依赖大模型。
+
+建议分为四层：
+
+### 第一层：硬规则过滤
+
+先排除明显不合适的衣服：
+
+- 已删除的衣服。
+- 用户禁用的衣服。
+- 不属于当前用户的私有衣服。
+- 已经失效的资产。
+- 与场景严重冲突的衣物。
+- 与温度明显不适配的衣物。
+- 存在穿搭部位冲突的衣物。
+
+### 第二层：属性匹配
+
+计算：
+
+- 温度适配度。
+- 季节适配度。
+- 场景适配度。
+- 风格适配度。
+- 颜色协调度。
+- 材质协调度。
+- 版型协调度。
+- 用户偏好匹配度。
+
+### 第三层：大模型理解
+
+理解用户的自然语言要求。
+
+例如：
+
+“我下午要去约会，想穿得温柔一点，但是不要太隆重，最好显高。”
+
+LLM 将其转成结构化需求：
+
+```json
+{
+  "occasion": "date",
+  "style": [
+    "soft",
+    "casual",
+    "feminine"
+  ],
+  "avoid": [
+    "formal",
+    "overdressed"
+  ],
+  "visual_goals": [
+    "look_taller",
+    "balanced_proportion"
+  ],
+  "priority": [
+    "comfort",
+    "style_match",
+    "weather_fit"
+  ]
+}
+```
+
+### 第四层：候选排序
+
+初期可采用规则加权评分。
+
+```text
+final_score =
+  temperature_score * 0.25
++ occasion_score * 0.20
++ style_score * 0.20
++ color_score * 0.15
++ user_preference_score * 0.15
++ material_score * 0.05
+```
+
+以上权重是初始实验配置，不是最终模型结论。
+
+系统需要根据实际用户反馈调整。
+
+---
+
+# 七、穿搭方案生成与服装组合
+
+## 7.1 用户选择一件衣服后，系统应该做什么
+
+这是一个非常重要的交互场景。
+
+例如用户进入衣橱，点击自己的奶油白针织开衫。
+
+系统不应该只展示这件衣服的详情，而是主动提供：
+
+**“这件衣服适合这样穿。”**
+
+自动推荐：
+
+- 适合的温度。
+- 适合的季节。
+- 适合的场景。
+- 可以搭配的下装。
+- 可以搭配的鞋子。
+- 可以搭配的包包。
+- 适合的发型和配饰。
+- 推荐背景和拍摄风格。
+
+### 示例：用户选中奶油白针织开衫
+
+当前天气：
+
+- 上海。
+- 18℃。
+- 多云。
+- 微风。
+
+系统自动推荐：
+
+**方案 A：韩系温柔约会**
+
+- 奶油白针织开衫。
+- 深灰百褶短裙。
+- 黑色长筒靴。
+- 棕色单肩包。
+
+背景：秋日城市街道。
+
+**方案 B：日常通勤**
+
+- 奶油白针织开衫。
+- 深蓝直筒牛仔裤。
+- 白色运动鞋。
+- 棕色通勤包。
+
+背景：城市咖啡厅。
+
+**方案 C：学院休闲**
+
+- 奶油白针织开衫。
+- 格纹短裙。
+- 中筒袜。
+- 乐福鞋。
+
+背景：校园或书店。
+
+如果衣橱没有适合的鞋子，不允许 AI 凭空生成一个衣橱中不存在的商品。
+
+可以显示：
+
+“你的衣橱中暂时没有适合的鞋子，可以先使用默认搭配建议，或者补充一双黑色乐福鞋。”
+
+## 7.2 穿搭方案 JSON
+
+```json
+{
+  "outfit_id": "outfit_10001",
+  "owner_user_id": "user_10001",
+  "person_profile_id": "person_10001",
+
+  "title": "秋日韩系温柔约会",
+
+  "context_id": "context_10001",
+
+  "style": {
+    "primary": "korean_soft",
+    "secondary": [
+      "feminine",
+      "minimal"
+    ]
+  },
+
+  "garments": [
+    {
+      "garment_id": "garment_10001",
+      "slot": "outerwear",
+      "required": true,
+      "reason": "温度适合，符合温柔风格"
+    },
+    {
+      "garment_id": "garment_10002",
+      "slot": "bottom",
+      "required": true,
+      "reason": "与上衣颜色协调"
+    },
+    {
+      "garment_id": "garment_10003",
+      "slot": "shoes",
+      "required": false,
+      "reason": "适合秋日约会"
+    },
+    {
+      "garment_id": "garment_10004",
+      "slot": "bag",
+      "required": false,
+      "reason": "整体颜色协调"
+    }
+  ],
+
+  "scene": {
+    "scene_id": "scene_autumn_city",
+    "background": "autumn_city_street",
+    "time": "afternoon",
+    "lighting": "soft_natural_light",
+    "mood": "warm_and_relaxed"
+  },
+
+  "pose": {
+    "pose_id": "natural_standing",
+    "description": "自然站立，身体微侧，手部放松"
+  },
+
+  "recommendation": {
+    "score": 0.91,
+    "reasons": [
+      "温度适配",
+      "符合用户偏好",
+      "颜色协调",
+      "适合约会场景"
+    ],
+    "warnings": []
+  },
+
+  "generation_status": "pending"
+}
+```
+
+## 7.3 搭配冲突检测
+
+需要避免这些情况：
+
+- 夏季短袖搭配厚重羽绒服。
+- 连衣裙和裤子组合出现不合理遮挡。
+- 两双鞋同时被选择。
+- 两件相互冲突的外套同时穿着。
+- 包包被重复选择。
+- 领口、围巾、项链出现不自然的视觉冲突。
+
+建议为衣物定义 `slot`：
+
+```json
+{
+  "slot": "outerwear",
+  "slot_group": "upper_body_outer",
+  "allow_multiple": false,
+  "layer_priority": 50
+}
+```
+
+常用 slot：
+
+- `inner_top`
+- `top`
+- `outerwear`
+- `dress`
+- `bottom`
+- `shoes`
+- `socks`
+- `bag`
+- `hat`
+- `scarf`
+- `necklace`
+- `earrings`
+- `other_accessory`
+
+这只是业务分类，不是 3D 模型挂点。
+
+---
+
+# 八、AI 图片生成：核心能力与提示词体系
+
+这是首期最重要的研发模块。
+
+## 8.1 生成任务的输入是什么
+
+一次虚拟试穿生成，不是只给模型一张图片和一句话。
+
+需要整理一个完整的输入包：
+
+| 输入 | 作用 | 是否必须 |
+|---|---|---|
+| 用户正面全身照 | 确定人物身份和身体比例 | 必须 |
+| 人物半身照 | 增强脸部和发型一致性 | 推荐 |
+| 服装正面图 | 确定衣服主要外观 | 必须 |
+| 服装背面图 | 补充衣服背面结构 | 可选 |
+| 服装细节图 | 保留图案和纹理 | 可选 |
+| 其他搭配衣物 | 生成完整穿搭 | 按需 |
+| 场景参考图 | 控制背景 | 可选 |
+| 姿势参考图 | 控制人物姿势 | 可选 |
+| 结构化服装 JSON | 约束生成结果 | 必须 |
+| 正向提示词 | 告诉模型要生成什么 | 必须 |
+| 负向约束 | 限制模型不应改变什么 | 必须 |
+
+## 8.2 图片生成工作流
+
+```mermaid
+flowchart TD
+    A[用户选择本人照片] --> B[加载人物参考]
+    C[用户选择穿搭方案] --> D[加载服装多视角图片]
+    D --> E[读取衣物属性JSON]
+    B --> F[组装生成请求]
+    E --> F
+    G[场景与姿势配置] --> F
+    F --> H[生成提示词]
+    H --> I[选择图像生成模型]
+    I --> J[执行图像生成]
+    J --> K[生成图片质量检查]
+    K --> L{是否符合约束}
+    L -->|通过| M[保存结果]
+    L -->|失败| N[自动修复或重新生成]
+    N --> I
+```
+
+## 8.3 生成模型必须遵守的基本要求
+
+第一优先级：人物身份。
+
+- 尽可能保留用户的面部特征。
+- 保留用户原本发型。
+- 保留肤色。
+- 保留身体比例。
+- 不要随意改变年龄感。
+- 不要擅自增加或减少人物。
+
+第二优先级：衣服外观。
+
+- 必须尽可能保留真实衣服的颜色。
+- 必须保留主要图案。
+- 必须保留领型。
+- 必须保留袖长。
+- 必须保留衣服长度。
+- 必须保留特殊设计细节。
+- 不得擅自增加 Logo。
+- 不得把衣服改成其他款式。
+
+第三优先级：穿着效果。
+
+- 衣服应自然覆盖身体。
+- 衣服应符合人体结构。
+- 袖子应位于手臂。
+- 裤子应自然穿在腿部。
+- 鞋子应穿在脚上。
+- 衣服与人体不能出现明显分离。
+- 避免穿模、悬浮和不合理遮挡。
+
+第四优先级：环境和画面。
+
+- 背景符合用户选择的场景。
+- 光线自然。
+- 人物与背景比例协调。
+- 图片清晰。
+- 不要出现多余肢体或手指。
+- 不要出现不合理的服装结构。
+
+需要明确：图像生成模型无法保证每次都精确保留服装每一个细节。因此必须增加生成后质量检查、失败重试和局部修复。
+
+## 8.4 核心提示词模板
+
+下面给出一套可直接用于图像生成服务的基础提示词模板。
+
+提示词需要由系统根据用户、服装、场景和生成要求动态组装。
+
+### 模板 A：本人穿着指定衣服
+
+```text
+你是一名专业的时尚摄影师和虚拟试穿图像生成系统。
+
+请根据输入的人物参考照片和服装参考照片，
+生成一张人物真实穿着指定服装的高质量时尚照片。
+
+【人物参考】
+以人物参考照片作为唯一的人物身份依据。
+
+尽可能保持人物原有的：
+- 面部特征
+- 发型
+- 肤色
+- 年龄感
+- 身体比例
+- 整体外观
+
+不要擅自替换人物身份。
+
+【服装参考】
+根据输入的服装图片和服装属性 JSON，
+准确还原指定服装。
+
+必须优先保留：
+- 服装原始颜色
+- 主要图案
+- 材质纹理
+- 领型
+- 袖型
+- 衣服长度
+- 纽扣、拉链、装饰等细节
+
+如果提供了多个视角：
+请综合正面、背面和局部细节图片理解同一件衣服。
+
+不能将不同衣服的细节混合。
+不能凭空设计不存在的图案。
+不能随意改变服装款式。
+
+【穿着要求】
+将指定衣服自然穿着在参考人物身上。
+
+保持合理的人体比例和衣服结构。
+确保衣服与人体自然贴合。
+避免衣服悬浮、穿模、肢体错位和不合理遮挡。
+
+【场景要求】
+场景：{{scene_description}}
+
+【天气与季节】
+季节：{{season}}
+温度：{{temperature}}
+天气：{{weather}}
+
+【人物姿势】
+{{pose_description}}
+
+【拍摄风格】
+{{photography_style}}
+
+【画面要求】
+生成一张真实、自然、清晰的时尚摄影照片。
+人物是画面主体。
+服装需要完整展示。
+背景与人物自然融合。
+
+最终结果应当看起来像真实摄影，
+而不是服装拼贴图或游戏角色截图。
+```
+
+### 模板 B：指定衣服 + 自动推荐场景
+
+```text
+根据用户选择的服装和当前环境信息，
+生成适合这套服装的穿搭场景照片。
+
+首先理解衣服的：
+品类、颜色、材质、版型、厚度、风格和穿着季节。
+
+再结合：
+天气、温度、场景、时间和用户偏好。
+
+选择最合理的环境背景。
+
+不要为了视觉效果选择明显不适合衣服的天气和场景。
+
+如果用户选择了雨天，
+应体现自然的雨天环境。
+
+如果用户选择了秋日街景，
+应体现秋季环境、自然光线和对应氛围。
+
+人物身份必须参考用户上传的人物照片。
+
+服装必须参考用户上传的真实衣服图片。
+
+不能为了配合背景改变服装的核心设计。
+```
+
+### 模板 C：只更换背景
+
+```text
+请基于当前生成结果，仅更换照片背景。
+
+必须保留：
+- 当前人物身份
+- 人物面部
+- 发型
+- 身材比例
+- 当前服装
+- 当前服装颜色和图案
+- 当前人物姿势
+
+只修改背景环境、光线和环境氛围。
+
+新背景为：{{new_background}}
+
+不要重新设计衣服。
+不要更换人物。
+不要改变人物身体比例。
+不要改变服装款式。
+```
+
+### 模板 D：只更换某一件衣服
+
+```text
+请仅替换指定服装部位。
+
+当前人物和其他服装必须保持不变。
+
+需要替换的服装：
+{{target_garment}}
+
+新服装参考：
+{{garment_reference_images}}
+
+严格按照服装参考图保留颜色、纹理、款式和结构。
+
+其他未被指定修改的衣服不得改变。
+
+人物身份、发型、脸部、背景和姿势保持一致。
+```
+
+### 模板 E：同一套穿搭生成不同姿势
+
+```text
+请生成同一人物穿着同一套服装的另一张照片。
+
+必须保持人物身份一致。
+必须保持所有服装一致。
+必须保持衣服颜色和设计一致。
+
+只改变人物姿势。
+
+新姿势：
+{{pose_description}}
+
+保持真实人体结构和自然动作。
+
+不要改变服装、发型和人物身份。
+```
+
+## 8.5 负向提示词
+
+不同图像模型对负向提示词的支持不同。
+
+如果模型支持 `negative_prompt`，则单独传入；如果不支持，则将禁止事项合并到正向提示词中的约束段落。
+
+基础负向提示词：
+
+```text
+different person,
+face replacement,
+identity change,
+different hairstyle,
+wrong clothing color,
+wrong clothing pattern,
+missing clothing details,
+invented logo,
+extra buttons,
+missing buttons,
+wrong neckline,
+wrong sleeve length,
+wrong garment length,
+incorrect fabric texture,
+floating clothes,
+clothing deformation,
+clothing penetration,
+body distortion,
+extra arms,
+extra legs,
+extra fingers,
+missing fingers,
+deformed hands,
+unrealistic anatomy,
+duplicate person,
+blurry face,
+low resolution,
+unnatural lighting,
+bad proportions,
+cartoon,
+anime,
+plastic skin,
+oversaturated,
+watermark,
+unwanted text
+```
+
+## 8.6 多参考图片的优先级
+
+当多张图片提供的信息不一致时，必须有明确优先级。
+
+建议：
+
+| 信息类型 | 主要依据 |
+|---|---|
+| 人物脸部 | 用户本人半身或面部参考图 |
+| 人物身材 | 用户本人全身参考图 |
+| 服装正面 | 衣服正面图 |
+| 服装背面 | 衣服背面图 |
+| 衣服细节 | 对应局部细节图 |
+| 场景 | 用户选择的场景或场景参考图 |
+| 姿势 | 姿势参考图或姿势文本 |
+| 光线 | 场景配置 |
+
+不应该将所有参考图不加区分地混在一起。
+
+例如：
+
+人物照片中原本穿着红色外套，但用户本次选择了白色针织开衫。
+
+此时白色针织开衫参考图对衣服外观具有最高优先级，人物照片主要提供人物身份、身体比例和姿势参考。
+
+## 8.7 生成模型适配层
+
+不要将某个图像生成供应商写死在业务逻辑里。
+
+建议建立统一适配接口：
+
+```json
+{
+  "provider": "image_generation_provider",
+  "model": "model_name",
+  "input": {
+    "person_reference_images": [
+      "person_img_001",
+      "person_img_002"
+    ],
+    "garment_reference_images": [
+      "garment_img_001",
+      "garment_img_002"
+    ],
+    "scene_reference_images": [],
+    "prompt": "完整正向提示词",
+    "negative_prompt": "完整负向提示词"
+  },
+  "parameters": {
+    "aspect_ratio": "3:4",
+    "image_count": 2,
+    "quality": "high",
+    "preserve_identity": true,
+    "preserve_clothing": true
+  }
+}
+```
+
+以上是业务层的统一输入结构。
+
+具体模型支持的字段、参考图片数量、图像尺寸、负向提示词能力、人物一致性参数和输出格式，需要在模型适配层映射，不能假设所有模型都支持同一套参数。
+
+---
+
+# 九、生成后的质量检查与自动修复
+
+不能只看模型有没有返回图片。
+
+**模型返回一张图片，不代表这张图片就可以交给用户。**
+
+需要建立独立的结果质量检查。
+
+## 9.1 检查维度
+
+| 检查项 | 检查内容 | 处理方式 |
+|---|---|---|
+| 人物一致性 | 是否仍然像用户 | 重新生成或换参考图 |
+| 服装一致性 | 是否穿着正确的衣服 | 局部修复 |
+| 颜色一致性 | 颜色是否明显偏离 | 局部修复或重试 |
+| 图案一致性 | 图案是否消失或变形 | 提示重新生成 |
+| 款式一致性 | 是否改变领口、袖长等 | 重试 |
+| 人体结构 | 是否出现多肢体或畸形 | 重新生成 |
+| 穿着合理性 | 衣服是否正确覆盖身体 | 局部修复 |
+| 场景一致性 | 背景是否符合选择 | 重新生成背景 |
+| 清晰度 | 是否模糊 | 超分或重新生成 |
+| 安全性 | 是否包含不允许的内容 | 拒绝展示 |
+
+## 9.2 质量检查分数
+
+建议建立内部质量分数：
+
+```json
+{
+  "generation_result_id": "result_10001",
+  "quality_report": {
+    "identity_score": 0.92,
+    "garment_score": 0.88,
+    "color_score": 0.94,
+    "pattern_score": 0.86,
+    "anatomy_score": 0.97,
+    "scene_score": 0.95,
+    "image_quality_score": 0.93,
+    "safety_passed": true
+  },
+  "overall_status": "passed",
+  "issues": []
+}
+```
+
+这些分数可以由视觉模型、图像质量模型和规则组合得到。
+
+不能将不同模型的分数直接当成真实概率。需要通过人工标注的测试集校准。
+
+## 9.3 自动修复策略
+
+| 问题 | 优先处理方式 |
+|---|---|
+| 背景不对 | 仅重新生成背景 |
+| 人物姿势不对 | 保持服装和人物参考，重新生成姿势 |
+| 衣服颜色偏差 | 提高服装参考权重或局部修复 |
+| 衣服图案丢失 | 重新输入细节图，限制生成区域 |
+| 人脸变化 | 增加人物半身参考图 |
+| 衣服穿着不自然 | 增加人物全身图和服装正面图 |
+| 手部异常 | 使用局部修复或重生成 |
+| 多件衣服混乱 | 拆分生成任务，逐件控制 |
+| 图片模糊 | 提高输出质量或使用超分 |
+| 生成完全失败 | 切换模型或降级为基础方案 |
+
+## 9.4 失败兜底
+
+```mermaid
+flowchart TD
+    A[提交生成任务] --> B[模型调用]
+    B --> C{是否成功返回}
+    C -->|否| D[判断错误类型]
+    D --> E{是否可重试}
+    E -->|是| F[自动重试一次]
+    E -->|否| G[切换备用模型或提示用户]
+    F --> B
+    C -->|是| H[质量检测]
+    H --> I{是否通过}
+    I -->|是| J[展示结果]
+    I -->|否| K[定位问题区域]
+    K --> L{是否支持局部修复}
+    L -->|是| M[局部修复]
+    L -->|否| N[完整重新生成]
+    M --> H
+    N --> B
+```
+
+## 9.5 失败状态定义
+
+| 状态 | 含义 | 用户端提示 |
+|---|---|---|
+| `upload_failed` | 上传失败 | 上传失败，请重试 |
+| `invalid_image` | 图片格式不支持 | 请上传 JPG、PNG 或 WebP |
+| `quality_rejected` | 图片质量不合格 | 图片不够清晰，请重新上传 |
+| `recognition_failed` | 识别失败 | 暂时无法识别这件衣服 |
+| `view_conflict` | 多视角图片冲突 | 请确认这些图片是否属于同一件衣服 |
+| `reference_insufficient` | 参考素材不足 | 请补充一张正面全身照 |
+| `generation_timeout` | 生成超时 | 生成时间较长，可以重试 |
+| `generation_failed` | 模型调用失败 | 暂时无法生成，请稍后再试 |
+| `quality_failed` | 结果质量不合格 | 生成效果不理想，正在尝试修复 |
+| `safety_rejected` | 内容审核未通过 | 当前图片无法用于生成 |
+| `quota_exceeded` | 超出额度 | 今日生成次数已用完 |
+| `storage_failed` | 结果保存失败 | 图片生成成功，但保存失败，可重新保存 |
+
+## 9.6 重试原则
+
+不要无限重试。
+
+建议：
+
+- 网络异常：最多自动重试 2 次。
+- 模型限流：按退避策略重试。
+- 模型超时：切换备用模型或提示用户。
+- 质量不通过：最多进行 1 次自动修复。
+- 用户主动点击重试：创建新任务，但保留原任务记录。
+- 安全审核拒绝：不允许自动绕过审核重试。
+- 额度不足：不发起新的生成请求。
+
+每次重试必须记录：
+
+- 原始任务 ID。
+- 新任务 ID。
+- 失败原因。
+- 使用模型。
+- 重试次数。
+- 额外成本。
+
+---
+
+# 十、向量计算：到底需不需要？
+
+需要，但不需要第一天就上复杂的向量数据库。
+
+向量的价值不是替代衣物 JSON

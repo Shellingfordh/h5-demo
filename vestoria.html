@@ -1,661 +1,403 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf8fc">
-<title>衣间星河 VESTORIA</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f4f8"><title>衣间星河 VESTORIA</title>
 <style>
-:root{
-  --ink:#30283a;--muted:#92899a;--line:#eee8f1;--paper:#faf8fc;
-  --purple:#70558e;--purple2:#9277ae;--pink:#e7bdca;--green:#718d79;
-  --soft:#f3eef7;--shadow:0 12px 36px #3824480d;
-}
-*{box-sizing:border-box}
-body{margin:0;background:#eee9f1;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a58abb;outline-offset:2px}
-.app{width:min(100%,460px);height:100dvh;min-height:650px;margin:auto;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 60px #35223d18}
-.topbar{height:65px;flex-shrink:0;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;background:#ffffffed;border-bottom:1px solid var(--line);z-index:5}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{width:36px;height:36px;border-radius:13px;background:linear-gradient(145deg,#80679d,#d8a9bc);display:grid;place-items:center;color:white;font-size:19px}
-.brand-name{font-family:Georgia,"Songti SC",serif;font-size:16px;font-weight:700;letter-spacing:1px}
-.brand-en{font-size:8px;color:#9a8ba7;letter-spacing:2px;margin-top:3px}
-.top-right{display:flex;gap:8px;align-items:center}
-.credit{font-size:10px;background:#f5f0f7;padding:8px 11px;border-radius:20px;color:#725b89}
-.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#eed4dd,#b6a5cb);display:grid;place-items:center}
-.content{flex:1;overflow-y:auto;padding:16px 15px 95px;scrollbar-width:none}
-.content::-webkit-scrollbar{display:none}
-.page{display:none;animation:fade .2s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:9px;letter-spacing:2px;color:var(--purple2);font-weight:700}
-h1,h2,h3,p{margin-top:0}
-h1{font:600 27px/1.35 Georgia,"Songti SC",serif;margin:9px 0}
-h2{font:600 21px Georgia,"Songti SC",serif;margin:5px 0}
-h3{font-size:14px;margin:0}
-p{color:var(--muted);font-size:11px;line-height:1.8}
-.small{font-size:9px;color:var(--muted)}
-.muted{color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.flex{display:flex;align-items:center;gap:8px}
-.stack{display:grid;gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);overflow:hidden}
-.pad{padding:15px}
-.section{margin-top:21px}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
-.section-title b{font-size:13px}
-.section-title button{font-size:10px;color:var(--purple);background:none}
-.btn{border-radius:12px;padding:11px 14px;font-size:11px;font-weight:700}
-.btn.primary{background:var(--purple);color:white}
-.btn.soft{background:#f3eef7;color:var(--purple)}
-.btn.white{background:white;color:var(--purple);border:1px solid var(--line)}
-.btn.full{width:100%}
-.btn.small-btn{padding:8px 10px;font-size:10px}
-.pill{border-radius:20px;padding:6px 9px;background:#f5f1f7;color:#77648c;font-size:9px;white-space:nowrap}
-.pill.green{background:#edf4ee;color:#65806c}
-.hero{min-height:330px;position:relative;border-radius:23px;overflow:hidden;background:#e9dfe9}
-.hero img{width:100%;height:330px;object-fit:cover;display:block;filter:saturate(.82)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21182a9c 0%,#21182a35 58%,transparent)}
-.hero-copy{position:absolute;z-index:1;left:20px;top:24px;width:66%;color:white}
-.hero-copy .eyebrow{color:#f3dce8}
-.hero-copy h1{font-size:27px;line-height:1.45}
-.hero-copy p{color:#fff;opacity:.88;font-size:10px}
-.hero-copy .btn{background:white;color:#604b78;margin-top:8px}
-.hero-note{position:absolute;bottom:15px;left:18px;z-index:1;color:#fff;font-size:9px;letter-spacing:1px}
-.capability-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.capability{padding:15px;border-radius:17px;min-height:130px;position:relative;overflow:hidden}
-.capability:nth-child(1){background:linear-gradient(135deg,#f2eaf5,#f8edf0)}
-.capability:nth-child(2){background:linear-gradient(135deg,#edf2ec,#f4f2e9)}
-.capability:nth-child(3){background:linear-gradient(135deg,#f7edf0,#f5e9e6)}
-.capability:nth-child(4){background:linear-gradient(135deg,#eeeaf6,#e9edf4)}
-.capability .emoji{font-size:25px}
-.capability b{display:block;font:600 14px Georgia,"Songti SC",serif;margin:10px 0 5px}
-.capability small{font-size:9px;color:#8b8193;line-height:1.6;display:block}
-.capability .arrow{position:absolute;right:13px;bottom:12px;color:#8e7b9f}
-.weather-card{padding:14px;background:linear-gradient(110deg,#f1edf7,#f7f0f0);border-radius:17px;display:flex;justify-content:space-between;align-items:center}
-.weather-temp{font-size:27px;font-weight:600;color:#59496a}
-.weather-info{font-size:10px;color:#81768b;line-height:1.8}
-.look-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.look-thumb{height:116px;border-radius:13px;overflow:hidden;position:relative;background:#eee}
-.look-thumb img{width:100%;height:100%;object-fit:cover}
-.look-thumb span{position:absolute;left:7px;bottom:7px;background:#ffffffdb;padding:5px 7px;border-radius:7px;font-size:9px}
-.nav{height:75px;position:absolute;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(20px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:10}
-.nav button{background:none;color:#a097a8;font-size:9px;display:grid;gap:4px;justify-items:center;align-content:center}
-.nav button .ico{font-size:19px}
-.nav button.active{color:var(--purple);font-weight:700}
-.nav button.active .ico{transform:translateY(-2px)}
-/* Outfit studio */
-.upload-box{border:1px dashed #c9b8d4;background:#faf7fc;border-radius:16px;padding:15px;text-align:center}
-.upload-preview{height:150px;border-radius:13px;background:#f0ebf3;overflow:hidden;display:grid;place-items:center;margin-bottom:10px}
-.upload-preview img{width:100%;height:100%;object-fit:cover}
-.upload-preview span{font-size:38px;color:#b2a3bd}
-input[type=file]{display:none}
-.file-label{display:inline-block;background:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:10px;color:var(--purple);font-weight:700}
-.field{margin:13px 0}
-.field label{display:block;font-size:10px;font-weight:700;margin-bottom:8px}
-.field input,.field select,.field textarea,.url-input{width:100%;border:1px solid var(--line);background:white;border-radius:11px;padding:11px;font-size:11px;color:var(--ink)}
-.chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{background:#f5f1f7;border:1px solid transparent;color:#81768d;border-radius:20px;padding:8px 11px;font-size:10px}
-.chip.selected{background:#f0e8f6;border-color:#a48bb9;color:#604879}
-.garment-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.garment-select{border:1px solid var(--line);background:white;border-radius:13px;padding:8px;text-align:left}
-.garment-select.selected{border:1.5px solid #9679b1;background:#faf6fc}
-.garment-img{height:80px;border-radius:9px;overflow:hidden;background:#f3eff5;margin-bottom:7px}
-.garment-img img{width:100%;height:100%;object-fit:cover}
-.garment-select b{font-size:9px;display:block}
-.garment-select small{font-size:8px;color:var(--muted)}
-.preview-result{border-radius:18px;overflow:hidden;background:#eee8ef;position:relative}
-.preview-result img{width:100%;height:310px;object-fit:cover;display:block}
-.preview-result .result-tag{position:absolute;left:12px;top:12px;background:#ffffffdf;padding:7px 9px;border-radius:20px;font-size:9px}
-.progress{height:6px;background:#eee9f2;border-radius:10px;overflow:hidden}
-.progress>div{height:100%;width:0;background:linear-gradient(90deg,#8d70a9,#d7a5ba);transition:width .3s}
-.slot-list{display:grid;gap:8px}
-.slot-row{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
-.slot-row b{font-size:10px}
-.slot-row small{font-size:9px;color:var(--muted)}
-.slot-row .slot-current{display:flex;align-items:center;gap:8px;min-width:0}
-.slot-icon{width:34px;height:34px;border-radius:10px;background:#f4eff7;display:grid;place-items:center;font-size:17px;flex-shrink:0}
-.slot-row button{font-size:9px;color:var(--purple);background:#f3eef7;padding:7px 9px;border-radius:9px}
-/* Chat */
-.chat-intro{padding:15px;border-radius:17px;background:linear-gradient(130deg,#f1ebf6,#f8eef1)}
-.chat-avatar{width:39px;height:39px;border-radius:14px;background:linear-gradient(140deg,#8c74a7,#d7a7ba);display:grid;place-items:center;color:white;font-size:19px}
-.chat-box{min-height:430px;display:flex;flex-direction:column}
-.messages{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 0;max-height:440px;overflow-y:auto}
-.bubble{max-width:88%;padding:12px 13px;border-radius:15px;font-size:10px;line-height:1.8}
-.bubble.ai{background:#f4f0f7;border:1px solid #eee8f3;align-self:flex-start}
-.bubble.user{background:var(--purple);color:white;align-self:flex-end}
-.chat-compose{display:flex;gap:7px;border-top:1px solid var(--line);padding-top:12px}
-.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:10px}
-.quick-prompts{display:flex;gap:7px;overflow:auto;padding-bottom:3px}
-.quick-prompts button{white-space:nowrap;background:#f5f0f7;color:#77648c;border-radius:20px;padding:8px 10px;font-size:9px}
-.link-result{border:1px solid #e9e1ee;border-radius:14px;background:white;padding:12px;margin-top:8px}
-.link-product{display:flex;gap:10px;align-items:center}
-.link-product img{width:76px;height:88px;object-fit:cover;border-radius:10px}
-.score{font-size:22px;font-weight:700;color:#6c5685}
-.analysis-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf3;font-size:9px}
-.analysis-line:last-child{border:0}
-.decision{padding:10px;border-radius:11px;background:#eef4ef;color:#54745b;font-size:10px;line-height:1.7;margin-top:10px}
-.decision.warn{background:#f8f1e8;color:#957044}
-/* Mall */
-.mall-hero{height:165px;border-radius:18px;overflow:hidden;position:relative;background:#eee}
-.mall-hero img{width:100%;height:100%;object-fit:cover}
-.mall-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#281b3285,transparent)}
-.mall-hero-copy{position:absolute;z-index:1;left:16px;top:20px;color:white}
-.mall-hero-copy h2{font-size:22px}
-.mall-hero-copy p{color:#fff;font-size:9px}
-.search{display:flex;gap:8px;margin:13px 0}
-.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:10px}
-.filter-row{display:flex;gap:7px;overflow:auto;margin:10px 0}
-.filter-row button{white-space:nowrap;border-radius:20px;background:#f3eef6;color:#857a90;padding:8px 11px;font-size:9px}
-.filter-row button.active{background:var(--purple);color:white}
-.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.product{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
-.product-photo{height:150px;background:#f2edf4;position:relative}
-.product-photo img{width:100%;height:100%;object-fit:cover}
-.product-photo .heart{position:absolute;right:8px;top:8px;background:#ffffffdc;border-radius:50%;width:27px;height:27px}
-.product-info{padding:10px}
-.product-info b{font-size:10px;display:block;line-height:1.5}
-.product-info p{font-size:9px;margin:5px 0}
-.product-price{font-size:12px;font-weight:700;color:#795c83}
-.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:5px}
-.product-foot button{font-size:9px;padding:7px 9px;border-radius:9px}
-.product-foot .add{background:#f1ebf6;color:#6d5486}
-.product-foot .buy{background:var(--purple);color:white}
-/* Wardrobe */
-.wardrobe-card{padding:10px;border:1px solid var(--line);border-radius:14px;background:white}
-.wardrobe-card img{width:100%;height:115px;object-fit:cover;border-radius:9px}
-.wardrobe-card b{font-size:10px;display:block;margin-top:7px}
-.wardrobe-card small{font-size:8px;color:var(--muted)}
-.wardrobe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.toast{position:absolute;z-index:30;bottom:90px;left:50%;transform:translateX(-50%);background:#352b40;color:white;border-radius:30px;padding:10px 15px;font-size:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
-.toast.show{opacity:1}
-.modal{position:absolute;inset:0;z-index:25;background:#241a2c88;display:none;align-items:flex-end}
-.modal.show{display:flex}
-.modal-sheet{background:white;border-radius:22px 22px 0 0;padding:20px 17px calc(24px + env(safe-area-inset-bottom));width:100%;max-height:82%;overflow:auto}
-.modal-sheet h3{font:600 19px Georgia,"Songti SC",serif;margin-bottom:7px}
-.modal-product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
-.modal-product{border:1px solid var(--line);border-radius:12px;padding:7px;background:white;text-align:left}
-.modal-product img{width:100%;height:80px;object-fit:cover;border-radius:8px}
-.modal-product b{display:block;font-size:9px;margin:6px 0 3px}
-.modal-product small{font-size:8px;color:var(--muted)}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:10px}
-@media(min-width:461px){.app{height:min(940px,96dvh);border-radius:28px;margin:2dvh auto}.nav{border-radius:0 0 28px 28px}}
-@media(max-width:360px){.content{padding-left:11px;padding-right:11px}.hero-copy h1{font-size:23px}.capability{padding:12px}.product-photo{height:125px}}
-</style>
-</head>
-<body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">✧</div>
-      <div><div class="brand-name">衣间星河</div><div class="brand-en">V E S T O R I A</div></div>
-    </div>
-    <div class="top-right">
-      <span class="credit">✦ AI 灵感值 28</span>
-      <div class="avatar">♡</div>
-    </div>
-  </header>
+:root{color-scheme:light;--bg:#f5f4f8;--surface:rgba(255,255,255,.82);--solid:#fff;--elevated:#fff;--text:#211f27;--muted:#777582;--subtle:#a19eaa;--line:rgba(55,48,68,.10);--tint:#7656a3;--tint2:#a98acb;--tint-bg:#f0eaf8;--pink:#ead5e2;--green:#3c8065;--green-bg:#e8f3ed;--orange:#a96d37;--orange-bg:#f8eee3;--shadow:0 12px 36px rgba(37,26,53,.08);--glass:rgba(255,255,255,.72);--nav:rgba(250,249,252,.78);--field:#f3f2f6;--hero:#e8e0ef}
+[data-theme="dark"]{color-scheme:dark;--bg:#111116;--surface:rgba(34,33,42,.84);--solid:#24232c;--elevated:#2d2b36;--text:#f5f3f8;--muted:#b4b0bd;--subtle:#8d8997;--line:rgba(255,255,255,.10);--tint:#c4a6f0;--tint2:#9878c5;--tint-bg:#342b43;--green:#8bc5a8;--green-bg:#263b32;--orange:#e4b17d;--orange-bg:#3d3025;--shadow:0 14px 38px rgba(0,0,0,.28);--glass:rgba(35,34,43,.76);--nav:rgba(29,28,36,.78);--field:#302e39;--hero:#322b3a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--tint);outline-offset:3px}.app{width:min(100%,480px);height:100dvh;min-height:620px;margin:auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 60px rgba(20,15,30,.14)}
+.topbar{height:66px;flex:none;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;background:var(--glass);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid var(--line);z-index:5}.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#70549d,#cda8c8);display:grid;place-items:center;box-shadow:0 5px 14px #7656a333}.logo svg{width:25px;height:25px}.brand-name{font:650 16px/1.1 Georgia,"Songti SC",serif;letter-spacing:1px}.brand-en{font-size:8px;color:var(--muted);letter-spacing:2.5px;margin-top:4px}.top-actions{display:flex;align-items:center;gap:9px}.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:17px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#e9d2e0,#a99acb);color:#473951;display:grid;place-items:center;font-weight:700;font-size:12px}.content{flex:1;overflow:auto;padding:16px 16px calc(108px + env(safe-area-inset-bottom));scrollbar-width:none}.content::-webkit-scrollbar{display:none}.page{display:none;animation:appear .2s ease}.page.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}h1{font:650 30px/1.3 Georgia,"Songti SC",serif;margin:9px 0}h2{font:650 23px/1.35 Georgia,"Songti SC",serif;margin:6px 0}h3{font-size:15px;margin:0}p{font-size:12px;line-height:1.7;color:var(--muted)}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--tint);font-weight:750}.small{font-size:10px;color:var(--muted);line-height:1.6}.muted{color:var(--muted)}.section{margin-top:22px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-head b{font-size:14px}.text-btn{background:none;color:var(--tint);font-size:11px;font-weight:650;padding:6px}.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}.pad{padding:16px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:12px}.btn{border-radius:14px;padding:12px 16px;font-size:12px;font-weight:700;transition:transform .15s,opacity .15s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#7758a2,#9274b8);color:#fff;box-shadow:0 7px 18px #795aa333}.secondary{background:var(--tint-bg);color:var(--tint)}.tertiary{background:var(--field);color:var(--text)}.outline{background:transparent;border:1px solid var(--line);color:var(--text)}.full{width:100%}.pill{border-radius:30px;padding:6px 10px;font-size:9px;background:var(--tint-bg);color:var(--tint);white-space:nowrap}.pill.green{background:var(--green-bg);color:var(--green)}.pill.orange{background:var(--orange-bg);color:var(--orange)}
+.nav{position:absolute;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:68px;border:1px solid rgba(255,255,255,.25);border-radius:24px;background:var(--nav);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 8px 30px rgba(24,17,37,.14),inset 0 1px rgba(255,255,255,.45);display:grid;grid-template-columns:repeat(5,1fr);padding:6px}.nav button{background:transparent;color:var(--subtle);border-radius:17px;display:grid;align-content:center;justify-items:center;gap:3px;font-size:9px}.nav button .ni{font-size:20px;line-height:1.1}.nav button.active{color:var(--tint);background:var(--tint-bg);font-weight:750}
+.hero{height:340px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(135deg,#b9a5c7,#e9d6df 55%,#c9c1d9)}.hero img{width:100%;height:100%;object-fit:cover;opacity:.78}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,17,34,.75),rgba(24,17,34,.12) 78%),linear-gradient(0deg,rgba(24,17,34,.2),transparent 45%)}.hero-copy{position:absolute;z-index:1;left:22px;top:26px;width:74%;color:white}.hero-copy .eyebrow{color:#f4dfee}.hero-copy h1{font-size:29px;line-height:1.42}.hero-copy p{color:#fff;max-width:250px}.hero-copy .btn{background:#fff;color:#5b4772;margin-top:8px}.hero-bottom{position:absolute;z-index:1;bottom:17px;left:21px;color:#fff;font-size:9px;letter-spacing:1.4px}.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.home-tile{padding:15px;text-align:left;min-height:125px;border-radius:19px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.home-tile .tile-icon{font-size:22px}.home-tile b{display:block;font-size:13px;margin:10px 0 5px}.home-tile small{font-size:10px;line-height:1.5;color:var(--muted)}.profile-progress{display:flex;align-items:center;gap:12px}.progress-ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tint) 78%,var(--field) 0);position:relative}.progress-ring:after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--solid)}.progress-ring span{position:relative;z-index:1;font-size:11px;font-weight:750}.look-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.look{height:126px;border-radius:15px;overflow:hidden;position:relative;background:var(--field)}.look img{width:100%;height:100%;object-fit:cover}.look span{position:absolute;bottom:7px;left:7px;background:#ffffffdf;color:#30283a;padding:5px 7px;border-radius:8px;font-size:9px}
+/* onboarding + login */.overlay{position:absolute;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}.overlay.show{display:flex}.onboard-slide{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 26px 20px;position:relative;overflow:hidden}.onboard-art{height:46%;min-height:240px;border-radius:30px;background:linear-gradient(145deg,#e8d9ee,#c9bfdc 55%,#e8d8df);display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:30px}.onboard-art:before,.onboard-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.6);border-radius:50%;width:230px;height:230px}.onboard-art:after{width:300px;height:300px}.art-symbol{font-size:100px;filter:drop-shadow(0 15px 20px #65547a44);z-index:1}.onboard-slide h1{font-size:31px}.onboard-slide p{max-width:340px;font-size:13px}.onboard-footer{padding:16px 25px calc(24px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}.dots{display:flex;gap:6px;margin-right:auto}.dots i{width:6px;height:6px;border-radius:8px;background:var(--line)}.dots i.on{width:20px;background:var(--tint)}.login-panel{margin:auto;width:100%;max-width:420px;padding:28px 22px 32px}.login-mark{width:60px;height:60px;border-radius:20px;background:linear-gradient(145deg,#70549d,#cda8c8);display:grid;place-items:center;margin-bottom:18px}.login-panel h2{font-size:27px}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}.input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:13px;padding:13px;font-size:12px}.field textarea{resize:vertical;min-height:70px}.demo-users{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.demo-users button{font-size:10px;background:var(--tint-bg);color:var(--tint);border-radius:20px;padding:8px 10px}
+/* forms, photos */.stepper{display:flex;gap:5px;margin:16px 0}.stepper span{height:4px;border-radius:8px;background:var(--field);flex:1}.stepper span.done{background:var(--tint)}.photo-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.guide{cursor:pointer;border:1px solid var(--line);background:var(--solid);border-radius:15px;padding:9px;text-align:center;min-width:0}.guide .silhouette{height:104px;border-radius:10px;background:linear-gradient(180deg,var(--tint-bg),var(--field));display:grid;place-items:center;font-size:40px;position:relative;overflow:hidden}.guide.done .silhouette{outline:2px solid var(--green)}.guide b{display:block;font-size:10px;margin:8px 0 3px}.guide small{font-size:9px;color:var(--muted)}.guide .check{position:absolute;right:5px;top:5px;background:var(--green);color:#fff;border-radius:50%;width:19px;height:19px;font-size:12px;display:grid;place-items:center}.photo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photo-thumb{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--field);position:relative}.photo-thumb img{width:100%;height:100%;object-fit:cover}.photo-thumb button{position:absolute;right:5px;top:5px;width:23px;height:23px;border-radius:50%;background:#211f27aa;color:white}.file-input{display:none}.upload-action{border:1px dashed var(--tint2);background:var(--tint-bg);border-radius:15px;padding:16px;text-align:center;color:var(--tint);font-size:11px;font-weight:700}.quality-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px}.quality-row:last-child{border:0}
+/* generator */.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left}.choice.selected{border:1.5px solid var(--tint);background:var(--tint-bg)}.choice img{width:100%;height:90px;object-fit:cover;border-radius:9px}.choice b{display:block;font-size:10px;margin:7px 0 3px}.choice small{font-size:9px;color:var(--muted)}.chip-row{display:flex;flex-wrap:wrap;gap:7px}.chip{border-radius:22px;background:var(--field);padding:8px 11px;font-size:10px;color:var(--muted)}.chip.selected{background:var(--tint-bg);color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint2)}.result-image{width:100%;max-height:440px;object-fit:cover;border-radius:19px;display:block;background:var(--field)}
+/* chat */.chat-head{display:flex;align-items:center;gap:11px}.stylist-avatar{width:42px;height:42px;border-radius:15px;background:linear-gradient(140deg,#8e73b1,#d7aabd);display:grid;place-items:center;color:#fff;font-size:20px}.chat-log{display:flex;flex-direction:column;gap:11px;padding:14px 0;min-height:280px;max-height:430px;overflow:auto}.bubble{max-width:88%;padding:11px 13px;border-radius:17px;font-size:11px;line-height:1.7;white-space:pre-wrap}.bubble.ai{align-self:flex-start;background:var(--field);border:1px solid var(--line);border-bottom-left-radius:5px}.bubble.user{align-self:flex-end;background:var(--tint);color:#fff;border-bottom-right-radius:5px}.chat-compose{display:flex;align-items:center;gap:7px;padding-top:11px;border-top:1px solid var(--line)}.compose-icon{width:39px;height:39px;border-radius:14px;background:var(--field);display:grid;place-items:center;font-size:18px;flex:none}.chat-compose input{flex:1;min-width:0;border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:18px;padding:12px;font-size:11px}.send{width:39px;height:39px;border-radius:50%;background:var(--tint);color:white;font-size:17px}.quick-prompts{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.quick-prompts button{white-space:nowrap;border-radius:20px;padding:8px 10px;background:var(--tint-bg);color:var(--tint);font-size:10px}.media-picker{display:none;margin-top:12px}.media-picker.show{display:block}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.media-cell{aspect-ratio:1;border-radius:13px;background:var(--field);display:grid;place-items:center;gap:3px;font-size:23px;position:relative;overflow:hidden}.media-cell small{font-size:9px;color:var(--muted)}.media-cell.camera{background:var(--tint-bg);color:var(--tint)}.chat-card{border:1px solid var(--line);background:var(--solid);border-radius:15px;padding:11px;margin-top:8px}.chat-card img{width:64px;height:75px;object-fit:cover;border-radius:10px}.decision-line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px}.decision-line:last-child{border:0}
+/* mall */.searchbox{display:flex;gap:8px;margin:14px 0}.searchbox input{flex:1;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11px;color:var(--text)}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--text);font-size:10px}.product-grid{columns:2;column-gap:10px}.product{break-inside:avoid;margin:0 0 10px;background:var(--solid);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.product-photo{position:relative;background:var(--field);overflow:hidden}.product-photo img{width:100%;height:auto;aspect-ratio:var(--ratio,3/4);object-fit:cover;display:block}.product-photo .fav{position:absolute;right:8px;top:8px;width:29px;height:29px;border-radius:50%;background:#ffffffdf;color:#5b4d65}.product-body{padding:10px}.product-body b{display:block;font-size:11px;line-height:1.45}.product-body .meta{font-size:9px;color:var(--muted);margin:5px 0}.price{font-size:13px;font-weight:800;color:var(--tint)}.product-actions{display:flex;gap:6px;margin-top:8px}.product-actions button{flex:1;padding:8px 4px;border-radius:9px;font-size:9px;font-weight:700}.product-actions .add{background:var(--tint-bg);color:var(--tint)}.product-actions .buy{background:var(--tint);color:#fff}.mall-banner{border-radius:20px;padding:18px;background:linear-gradient(120deg,#4f3d68,#8c719d 60%,#c3a3b5);color:#fff}.mall-banner p{color:#f3eaf5;margin-bottom:0}.cart-bar{position:sticky;bottom:0;margin-top:12px;padding:12px;border-radius:17px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+/* account/settings/membership */.profile-hero{display:flex;align-items:center;gap:14px;padding:18px}.profile-avatar{width:58px;height:58px;border-radius:20px;background:linear-gradient(140deg,#e6cbdc,#a99acb);display:grid;place-items:center;color:#473951;font-size:21px;font-weight:800}.menu-list{display:grid;gap:1px;background:var(--line);border-radius:17px;overflow:hidden;border:1px solid var(--line)}.menu-row{display:flex;align-items:center;gap:12px;padding:14px;background:var(--solid);font-size:12px}.menu-row .mi{width:27px;height:27px;border-radius:9px;background:var(--tint-bg);color:var(--tint);display:grid;place-items:center}.menu-row .arr{margin-left:auto;color:var(--subtle)}.theme-switch{display:flex;gap:6px;background:var(--field);padding:4px;border-radius:13px}.theme-switch button{flex:1;padding:9px;border-radius:10px;background:transparent;font-size:10px;color:var(--muted)}.theme-switch button.active{background:var(--solid);color:var(--tint);box-shadow:0 2px 7px rgba(0,0,0,.08)}.plan-grid{display:grid;gap:10px}.plan{padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--solid);position:relative}.plan.selected{border:1.5px solid var(--tint);background:var(--tint-bg)}.plan .plan-price{font-size:24px;font-weight:800;margin:7px 0}.plan small{font-size:10px;color:var(--muted)}.plan .best{position:absolute;right:12px;top:12px}.benefit{display:flex;gap:8px;align-items:flex-start;font-size:10px;padding:7px 0}.benefit i{color:var(--green);font-style:normal}.history-item{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.history-cover{width:54px;height:64px;border-radius:10px;object-fit:cover;background:var(--field)}
+/* modal */.modal{position:absolute;inset:0;z-index:35;background:rgba(10,8,15,.48);display:none;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;max-height:88%;overflow:auto;background:var(--solid);border-radius:25px 25px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 50px rgba(0,0,0,.2)}.sheet h3{font:650 20px Georgia,"Songti SC",serif;margin-bottom:7px}.toast{position:absolute;z-index:60;bottom:100px;left:50%;transform:translateX(-50%);background:#292431;color:#fff;border-radius:30px;padding:10px 15px;font-size:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
 
-  <main class="content">
-    <!-- 首页 -->
-    <section class="page active" id="page-home">
-      <div class="hero">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="时尚穿搭照片">
-        <div class="hero-copy">
-          <div class="eyebrow">YOUR STYLE, YOUR UNIVERSE</div>
-          <h1>把你的灵感<br>穿在身上</h1>
-          <p>上传本人照片和衣服，让 AI 为你生成真实穿搭照片。也可以让 AI 帮你挑选值得买的单品。</p>
-          <button class="btn" onclick="go('create')">开始生成穿搭　→</button>
-        </div>
-        <div class="hero-note">AI OUTFIT STUDIO · PERSONAL STYLE</div>
-      </div>
 
-      <div class="section">
-        <div class="section-title"><b>探索 VESTORIA 的能力</b><span class="small">不只是一个衣橱</span></div>
-        <div class="capability-grid">
-          <button class="capability" onclick="go('create')" style="text-align:left">
-            <span class="emoji">📸</span><b>AI 穿搭写真</b><small>上传本人照片，选择衣服、场景和风格，生成上身效果图</small><span class="arrow">↗</span>
-          </button>
-          <button class="capability" onclick="go('chat')" style="text-align:left">
-            <span class="emoji">✦</span><b>AI 搭配师</b><small>发商品链接、说预算和需求，分析商品是否值得买</small><span class="arrow">↗</span>
-          </button>
-          <button class="capability" onclick="go('mall')" style="text-align:left">
-            <span class="emoji">🛍</span><b>灵感商城</b><small>从精选商品中挑选衣服、鞋包和配饰，补齐整套造型</small><span class="arrow">↗</span>
-          </button>
-          <button class="capability" onclick="go('wardrobe')" style="text-align:left">
-            <span class="emoji">🧥</span><b>我的衣橱</b><small>管理自己的衣服，让 AI 先用已有单品，再推荐需要购买的商品</small><span class="arrow">↗</span>
-          </button>
-        </div>
-      </div>
+.chat-bottom-btn{position:sticky;display:block;margin:-48px 10px 8px auto;z-index:4;border-radius:22px;padding:8px 12px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--tint);font-size:10px;font-weight:700}
+.chat-history-tools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 2px}
+.chat-log{max-height:min(54vh,520px);min-height:300px;scroll-behavior:smooth;overscroll-behavior:contain}
+.chat-compose{position:sticky;bottom:0;background:var(--surface);backdrop-filter:blur(18px);padding:10px 0 calc(5px + env(safe-area-inset-bottom))}
+.chat-compose input{font-size:16px;min-height:42px}
+.camera-compose{border-radius:50%;width:42px;height:42px;background:var(--tint-bg);color:var(--tint)}
+.divider-line{height:1px;background:var(--line);margin:13px 0}
+.address-card{padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--solid)}
+.address-card.default{border-color:var(--tint)}.address-card p{margin:5px 0 0}
+.payment-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.payment-options label{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--field);font-size:12px}
+.order-card{padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--solid)}
+.order-line{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.order-line img{width:54px;height:64px;object-fit:cover;border-radius:9px}
+.order-status{font-size:10px;color:var(--tint);background:var(--tint-bg);padding:5px 8px;border-radius:20px}
+.audit-pass{color:var(--green)}.audit-warn{color:var(--orange)}
 
-      <div class="section">
-        <div class="section-title"><b>今日天气与穿搭灵感</b><button onclick="go('create')">用这个场景生成 →</button></div>
-        <div class="weather-card">
-          <div><div class="weather-temp">18°</div><div class="weather-info">多云 · 微风<br>适合针织衫与轻薄外套</div></div>
-          <div style="font-size:35px">🌥️</div>
-          <div class="pill">秋日通勤</div>
-        </div>
-      </div>
+/* order detail + tracking */
+#trackingModal .sheet,#orderDetailModal .sheet{max-height:88%;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.tracking-carrier{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--field);margin:12px 0}
+.tracking-timeline{position:relative;padding:5px 0 5px 22px}
+.tracking-event{position:relative;padding:0 0 18px 14px;border-left:1px solid var(--line);font-size:11px;line-height:1.6}
+.tracking-event:before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--subtle);box-shadow:0 0 0 4px var(--solid)}
+.tracking-event.latest:before{background:var(--green);box-shadow:0 0 0 4px var(--green-bg)}
+.tracking-event:last-child{border-left-color:transparent;padding-bottom:3px}
+.tracking-event time{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.detail-section{padding:14px 0;border-bottom:1px solid var(--line)}
+.detail-section:last-child{border-bottom:0}
+.detail-label{font-size:10px;color:var(--muted);margin-bottom:8px}
+.detail-total{display:flex;justify-content:space-between;font-size:12px;padding:5px 0}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.order-card .order-line{border-bottom:0}
+.order-card .order-line img{width:58px;height:70px}
+/* chat layout: history scrolls, keyboard docks to the phone bottom */
+#page-chat.active{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;padding-bottom:96px;box-sizing:border-box}
+#content:has(#page-chat.active){overflow:hidden;padding:12px 14px 0;min-height:0}
+#page-chat.active > .eyebrow,#page-chat.active > h2,#page-chat.active > p{flex:none}
+#page-chat.active > h2{font-size:20px;margin:2px 0 4px}
+#page-chat.active > p{margin-bottom:8px}
+#page-chat.active > .card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+#page-chat.active .chat-head{order:1;flex:none}
+#page-chat.active .quick-prompts{order:2;flex:none}
+#page-chat.active .chat-history-tools{order:3;flex:none}
+#page-chat.active .chat-log{order:4;position:relative;top:auto;right:auto;bottom:auto;left:auto;flex:1;max-height:none;min-height:0;overflow-y:auto;padding:4px 0 12px;overscroll-behavior:contain;scrollbar-width:thin}
+#page-chat.active .chat-bottom-btn{position:absolute;right:10px;bottom:72px;margin:0}
+#page-chat.active .media-picker{order:5;position:relative;left:auto;right:auto;bottom:auto;flex:none;z-index:9;margin:0 0 8px;padding:12px;border-radius:20px;background:var(--solid);border:1px solid var(--line);box-shadow:var(--shadow)}
+#page-chat.active .chat-compose{order:6;position:relative;left:auto;right:auto;bottom:auto;flex:none;z-index:8;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 2px;gap:8px;box-shadow:none;backdrop-filter:none}
+#page-chat.active .chat-compose input{border:0;background:var(--field);border-radius:19px;min-height:44px;padding:11px 14px;font-size:16px;outline:none}
+#page-chat.active .compose-icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+#page-chat.active .mic-compose{background:var(--tint-bg);color:var(--tint);touch-action:none;user-select:none;-webkit-user-select:none}
+#page-chat.active .mic-compose.recording{background:var(--tint);color:#fff;transform:scale(1.06)}
+#page-chat.active .voice-hint,#page-chat.active .voice-hint.recording{bottom:78px}
+.bubble div{white-space:pre-wrap}
+.bubble .chat-image-preview{width:min(210px,64vw);max-height:230px;margin:0 0 8px}
+.bubble.user .chat-image-preview{border:1px solid rgba(255,255,255,.28)}
+.chat-card{align-self:stretch}
+.app{--demo-kb:300px}
+.app.kb-open #page-chat.active{padding-bottom:var(--demo-kb)}
+.app.kb-open .nav{opacity:0;pointer-events:none}
+.app.kb-open #page-chat.active > .card{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:0}
+.app.kb-open #page-chat.active .chat-compose{padding-bottom:8px}
+.app.native-kb #page-chat.active{padding-bottom:calc(8px + var(--kb-inset,0px))}
+.app.native-kb .nav{opacity:0;pointer-events:none}
+.keyboard-demo{display:none;position:absolute;left:0;right:0;bottom:0;z-index:28;height:var(--demo-kb);box-sizing:border-box;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#d5d8df;border-radius:18px 18px 0 0;box-shadow:0 -10px 28px rgba(20,16,30,.18);color:#1c1c1e}
+.keyboard-demo.show{display:flex;flex-direction:column;gap:6px}
+.keyboard-demo .keyboard-toolbar{display:flex;justify-content:space-between;align-items:center;padding:0 6px 2px;font-size:12px;color:#555b68;flex:none}
+.keyboard-demo .keyboard-toolbar button{height:auto;background:transparent;box-shadow:none;color:#6d548f;font-size:14px;font-weight:750;padding:4px 2px}
+.kb-suggest{display:flex;gap:6px;overflow:auto;flex:none;padding:0 2px}
+.kb-suggest button{height:30px;width:auto;flex:none;padding:0 10px;border-radius:15px;background:#fff;box-shadow:none;font-size:11px;color:#2a2a30;white-space:nowrap}
+.keyboard-keys{display:flex;flex-direction:column;justify-content:space-between;gap:6px;flex:1;min-height:0}
+.keyboard-demo .nums{display:none}
+.keyboard-demo.num-mode .letters{display:none}
+.keyboard-demo.num-mode .nums{display:flex}
+.kb-row{display:flex;gap:5px;justify-content:center}
+.keyboard-demo .kb-row button{flex:1;max-width:46px;height:40px;border-radius:6px;background:#fff;box-shadow:0 1px 0 #8b8d96;font-size:15px;font-weight:600;color:#1d1e27}
+.keyboard-demo .kb-row .kb-wide{max-width:68px;font-size:16px}
+.keyboard-demo .keyboard-bottom{display:grid;grid-template-columns:1.15fr 4.4fr 1.35fr;gap:6px;flex:none}
+.keyboard-demo .keyboard-bottom button{height:42px;border-radius:6px;background:#c5c8d0;box-shadow:none;font-size:14px;color:#1d1e27}
+.keyboard-demo .kb-send{background:#7656a3;color:#fff;font-weight:750}
+[data-theme="dark"] .keyboard-demo{background:#2b2b30;color:#f2f2f7}
+[data-theme="dark"] .keyboard-demo .kb-row button,[data-theme="dark"] .kb-suggest button{background:#5c5c62;color:#fff;box-shadow:none}
+[data-theme="dark"] .keyboard-demo .keyboard-bottom button{background:#45454b;color:#fff}
+[data-theme="dark"] .keyboard-demo .kb-send{background:#c4a6f0;color:#241933}
+[data-theme="dark"] .keyboard-toolbar button{color:#c4a6f0}
+@media(pointer:coarse){.keyboard-demo{display:none!important}}
+@media(max-height:720px){.app{--demo-kb:268px}.keyboard-demo .kb-row button{height:34px}#page-chat.active > p{display:none}}
 
-      <div class="section">
-        <div class="section-title"><b>最近的穿搭灵感</b><button onclick="go('create')">创建新作品 →</button></div>
-        <div class="look-strip">
-          <div class="look-thumb"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80"><span>城市漫步</span></div>
-          <div class="look-thumb"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80"><span>温柔约会</span></div>
-          <div class="look-thumb"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80"><span>周末出游</span></div>
-        </div>
-      </div>
-    </section>
+@media(min-width:481px){.app{height:min(940px,96dvh);margin:2dvh auto;border-radius:30px}.nav{bottom:12px}.overlay{border-radius:30px}.keyboard-demo{border-bottom-left-radius:30px;border-bottom-right-radius:30px;border-top-left-radius:16px;border-top-right-radius:16px}}@media(max-width:360px){.content{padding-left:12px;padding-right:12px}.hero{height:310px}.hero-copy h1{font-size:25px}.home-tile{padding:12px}.product-body{padding:8px}.product-actions button{font-size:8px}}
+</style></head>
+<body><div class="app" id="app">
+<header class="topbar"><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="1.7"><path d="M16 2.8 19.2 12.8 29.2 16 19.2 19.2 16 29.2 12.8 19.2 2.8 16 12.8 12.8Z"/><circle cx="16" cy="16" r="3" fill="white" stroke="none"/></svg></div><div><div class="brand-name">衣间星河</div><div class="brand-en">V E S T O R I A</div></div></div><div class="top-actions"><button class="icon-btn" onclick="go('membership')" aria-label="会员">✧</button><button class="avatar" onclick="go('profile')" aria-label="个人中心">L</button></div></header>
+<main class="content" id="content">
+<section class="page active" id="page-home"><div class="hero"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=85" alt="时尚穿搭灵感"><div class="hero-copy"><div class="eyebrow">YOUR STYLE, YOUR UNIVERSE</div><h1>让每一次出门<br>都有自己的风格</h1><p>建立专属形象档案，让 AI 认识你，再把灵感变成真实穿搭。</p><button class="btn" onclick="go('generator')">开始生成穿搭　→</button></div><div class="hero-bottom">PERSONAL STYLE · AI OUTFIT STUDIO</div></div>
+<div class="section card pad"><div class="profile-progress"><div class="progress-ring"><span>78%</span></div><div style="flex:1"><b style="font-size:13px">你的个人形象档案</b><p style="margin:4px 0">已完成基础建档，补充侧面与细节照片可提升参考完整度。</p><button class="text-btn" onclick="go('profile-setup')">查看与完善档案 →</button></div></div></div>
+<div class="section"><div class="section-head"><b>探索 VESTORIA</b><span class="small">为你的日常而设计</span></div><div class="home-grid"><button class="home-tile" onclick="go('generator')"><span class="tile-icon">✧</span><b>穿搭生成</b><small>选照片、衣物与场景，生成专属穿搭写真</small></button><button class="home-tile" onclick="go('chat')"><span class="tile-icon">◌</span><b>AI 搭配顾问</b><small>发图片、说需求、分析商品，帮你做决定</small></button><button class="home-tile" onclick="go('mall')"><span class="tile-icon">⌑</span><b>灵感商城</b><small>发现适合你衣橱的服装与配饰</small></button><button class="home-tile" onclick="go('wardrobe')"><span class="tile-icon">▤</span><b>我的衣橱</b><small>整理已有单品，减少重复购买</small></button></div></div>
+<div class="section"><div class="section-head"><b>最近的灵感作品</b><button class="text-btn" onclick="go('history')">查看全部</button></div><div class="look-row"><div class="look"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80"><span>城市漫步</span></div><div class="look"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=400&q=80"><span>温柔约会</span></div><div class="look"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80"><span>周末出游</span></div></div></div>
+<div class="section mall-banner"><div class="eyebrow" style="color:#f4dcef">VESTORIA SELECT</div><h2 style="color:white">为你的衣橱<br>找到刚刚好的下一件</h2><p>先看已有单品，再推荐真正能搭配的新选择。</p><button class="btn" style="margin-top:10px;background:white;color:#59446e" onclick="go('mall')">逛逛精选商城</button></div></section>
 
-    <!-- 独立穿搭生成 -->
-    <section class="page" id="page-create">
-      <div class="eyebrow">AI OUTFIT GENERATOR</div>
-      <h2>生成我的穿搭</h2>
-      <p>选择本人照片、衣橱单品和想去的场景。AI 会围绕你选定的衣服生成上身效果。</p>
+<section class="page" id="page-profile-setup"><div class="eyebrow">PERSONAL IDENTITY PROFILE</div><h2>建立你的形象档案</h2><p>首次建档建议上传 7 张标准照片：面部近景 2 张、半身 2 张、全身 3 张。照片按视角分层保存，生成时按任务选择参考图；不是为每位用户单独训练模型。</p><div class="card pad" style="margin-top:12px"><b style="font-size:12px">形象库如何参与生成</b><p style="margin:7px 0 0">照片按 face_front / face_45 / half_front / half_side / full_front / full_side / full_back 标签保存。生成时不把 7 张原图无差别全部塞进每次请求：先按任务选 1 张主参考（通常正面半身或正面全身），再选 1–3 张补充视角；商品/衣物图作为独立参考输入。服务端使用阿里云视觉理解能力生成照片描述与质量标签，再调用支持图像编辑/多图参考的图像生成模型。对象存储使用私有桶和短时签名 URL，API Key 仅放服务端。</p><p class="small" style="margin:7px 0 0">此原型仅做浏览器本地质检与流程展示，未接入阿里云模型或云端照片库。</p></div>
+<div class="stepper"><span class="done"></span><span class="done"></span><span></span></div><div class="card pad"><div class="row"><b style="font-size:13px">标准采集清单</b><span class="pill">建议 7 张</span></div><p style="margin:6px 0 13px">建议构成：面部近景 2 张（正面、45°）；半身 2 张（正面、侧面）；全身 3 张（正面、侧面、背面）。自然光、纯色背景、单人入镜、无遮挡；全身照需露出头顶至鞋底。每张建议长边 ≥1024px，JPG/PNG/WEBP，单张不超过 15MB。</p><div class="photo-guide" id="profileGuides"></div><div class="row" style="margin-top:13px"><span class="small" id="profileCount">已上传 0 / 7</span><button class="text-btn" onclick="document.getElementById('profileFiles').click()">批量上传照片 →</button></div><input class="file-input" id="profileFiles" type="file" accept="image/*" multiple onchange="handleProfileFiles(this)"><input class="file-input" id="profileSingleInput" type="file" accept="image/*" onchange="handleSingleProfileFile(this)"><div class="photo-list" id="profilePhotoList" style="margin-top:10px"></div>
+<div class="section" style="margin-top:14px"><div class="row"><b style="font-size:12px">基础照片检查</b><span class="pill">本地非 AI 检查</span></div><div id="photoAudit" class="small" style="margin-top:8px">上传后自动检查格式、分辨率、文件大小、画面亮度与粗略对比度；不会判断人物身份、姿态或是否多人入镜。</div></div>
+<div class="small" style="margin-top:10px">照片用于建立私有形象参考库。演示版仅在当前页面暂存，不会上传云端。</div></div><div class="section card pad"><b style="font-size:13px">补充基础信息（可跳过）</b><div class="field"><label>常用穿衣尺码</label><select class="input" id="sizeSelect"><option>暂不填写</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div><div class="field"><label>偏好的照片呈现</label><div class="chip-row" id="photoStyle"><button class="chip selected">自然真实</button><button class="chip">杂志质感</button><button class="chip">街拍氛围</button></div></div></div><button class="btn primary full section" onclick="completeProfile()">完成建档并生成档案</button><button class="btn tertiary full" style="margin-top:8px" onclick="go('home')">稍后再说</button></section>
 
-      <div class="card pad">
-        <div class="section-title"><b>01 · 选择本人照片</b><span class="pill green">人物照片参考</span></div>
-        <div class="upload-box">
-          <div class="upload-preview" id="personPreview"><span>＋</span></div>
-          <label class="file-label" for="personFile">上传本人照片</label>
-          <input id="personFile" type="file" accept="image/*" onchange="previewFile(this,'personPreview')">
-          <p style="margin:9px 0 0">建议使用清晰的正面全身照。Demo 中可上传本地图片预览。</p>
-        </div>
-      </div>
+<section class="page" id="page-generator"><div class="eyebrow">AI OUTFIT STUDIO</div><h2>生成我的穿搭</h2><p>生成时会从你的形象档案中选取合适参考照片，再叠加本次指定的衣物、场景和风格。</p><div class="card pad"><div class="section-head"><b>01 · 本人形象参考</b><button class="text-btn" onclick="go('profile-setup')">管理档案</button></div><div class="row"><div style="display:flex;align-items:center;gap:10px"><div class="avatar">L</div><div><b style="font-size:11px">我的形象档案</b><div class="small" id="generatorProfileCount">已上传 0 / 7 张参考照片</div></div></div><span class="pill green">本地档案</span></div><div class="upload-action" style="margin-top:12px" onclick="go('profile-setup')">＋ 上传 / 补充本人照片<br><small style="font-weight:400">按面部、半身、全身视角逐张采集，支持预览和替换</small></div><div class="field"><label>本次使用的照片视角</label><select class="input" id="referenceMode"><option>智能选择（推荐）</option><option>正面全身优先</option><option>半身与面部优先</option><option>全部参考照片</option></select></div></div>
+<div class="section card pad"><div class="section-head"><b>02 · 选择衣橱单品</b><button class="text-btn" onclick="go('wardrobe')">管理衣橱</button></div><div class="choice-grid" id="generatorChoices"></div><p class="small" style="margin:10px 0 0">可以多选。未选择的身体部位不会被默认替换，生成后可从商城补齐配饰或外搭。</p></div>
+<div class="section card pad"><b style="font-size:13px">03 · 场景与风格</b><div class="field"><label>穿搭场景</label><div class="chip-row" id="sceneChips"><button class="chip selected">城市通勤</button><button class="chip">咖啡约会</button><button class="chip">周末出游</button><button class="chip">海边度假</button><button class="chip">校园日常</button><button class="chip">室内写真</button></div></div><div class="field"><label>风格方向</label><div class="chip-row" id="styleChips"><button class="chip selected">韩系温柔</button><button class="chip">极简通勤</button><button class="chip">轻法式</button><button class="chip">复古休闲</button><button class="chip">甜酷街头</button></div></div><div class="field"><label>天气 / 温度</label><select class="input" id="weather"><option>多云 · 18℃</option><option>晴朗 · 26℃</option><option>小雨 · 14℃</option><option>寒冷 · 3℃</option><option>室内 · 不限温度</option></select></div><div class="field"><label>补充要求</label><textarea class="input" id="genPrompt" placeholder="例如：保留本人面部特征，画面自然，显高一点，不要过度磨皮"></textarea></div></div><button class="btn primary full section" onclick="generateLook()">✧ 生成穿搭写真</button><div class="section card pad" id="genProgress" style="display:none"><div class="row"><b style="font-size:12px" id="genStatus">正在整理参考素材</b><span class="small" id="genPct">0%</span></div><div style="height:6px;background:var(--field);border-radius:8px;overflow:hidden;margin-top:12px"><div id="genBar" style="height:100%;width:0;background:var(--tint);transition:width .3s"></div></div><p id="genDetail" style="margin:9px 0 0">正在选择合适的人物参考照片……</p></div><div class="section" id="genResult" style="display:none"><div class="section-head"><b>生成结果</b><span class="pill green">演示结果</span></div><img class="result-image" id="generatedImage" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="演示穿搭效果"><p class="small">此处为演示素材，不代表已经真实调用阿里云图像生成 API。</p><div class="card pad"><div class="section-head"><b>补齐尚未选择的部位</b><span class="pill">商城商品</span></div><div id="outfitSlots" class="stack"></div><button class="btn secondary full" style="margin-top:12px" onclick="toast('演示：已将商品参考加入下一次图像编辑任务')">应用商品并重新生成</button></div></div></section>
 
-      <div class="section">
-        <div class="section-title"><b>02 · 选择要穿的衣服</b><button onclick="go('wardrobe')">管理衣橱</button></div>
-        <div class="garment-select-grid" id="outfitGarments"></div>
-        <p class="small">可以选择多件衣服。未选择的部位不会被自动替换，配饰可在生成后补充。</p>
-      </div>
+<section class="page" id="page-chat"><div class="eyebrow">YOUR PERSONAL AI STYLIST</div><h2>AI 搭配顾问</h2><p>这里负责理解需求、分析商品和给出决策。想精确控制衣物与场景，请进入独立的穿搭生成。</p><div class="card pad"><div class="chat-head"><div class="stylist-avatar">✧</div><div style="flex:1"><b style="font-size:13px">Vivi · 你的私人搭配师</b><div class="small">已连接你的衣橱与个人形象档案</div></div><span class="pill green">在线演示</span></div><div class="quick-prompts" style="margin-top:13px"><button onclick="quickChat('根据我现有衣橱，搭一套周末约会穿搭')">帮我搭配约会</button><button onclick="quickChat('这件商品适合我吗？帮我做购买决策')">商品购买决策</button><button onclick="quickChat('看看我衣橱里缺少哪些基础单品')">分析衣橱缺口</button><button onclick="quickChat('我拍了店里的一件衣服，帮我做搭配和购买决策')">看图做购买决策</button></div><div class="chat-history-tools"><span class="small" id="chatHistoryCount">历史对话 · 向上翻看</span><button class="text-btn" onclick="scrollChatTop()">↑ 更早的对话</button></div><div class="chat-log" id="chatLog"></div><button class="chat-bottom-btn" onclick="scrollChatBottom()">↓ 回到底部</button><div class="chat-compose"><button class="compose-icon mic-compose" id="micButton" title="长按录音" onpointerdown="startVoicePress(event)" onpointerup="endVoicePress(event)" onpointerleave="endVoicePress(event)" onpointercancel="endVoicePress(event)" onclick="voiceTap(event)">🎙</button><input id="chatInput" autocomplete="off" enterkeyhint="send" placeholder="点击输入文字…" onfocus="onChatInputFocus()" onblur="onChatInputBlur()" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}"><button class="compose-icon camera-compose" onclick="toggleMedia()" title="拍照或相册"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div><div class="media-picker" id="mediaPicker"><div class="row" style="margin-bottom:8px"><b style="font-size:11px">添加照片</b><button class="text-btn" onclick="toggleMedia()">收起</button></div><div class="media-grid"><button class="media-cell camera" onclick="document.getElementById('cameraInput').click()">◎<small>拍照</small></button><button class="media-cell" onclick="document.getElementById('albumInput').click()">▧<small>从相册选择</small></button><button class="media-cell" onclick="attachDemo('衣橱单品')">▤<small>我的衣橱</small></button><button class="media-cell" onclick="attachDemo('商品截图')">◇<small>商品截图</small></button><button class="media-cell" onclick="attachDemo('穿搭灵感')">✧<small>穿搭灵感</small></button><button class="media-cell" onclick="attachDemo('尺码参考')">⌁<small>尺码参考</small></button></div><input class="file-input" id="cameraInput" type="file" accept="image/*" capture="environment" onchange="attachFile(this)"><input class="file-input" id="albumInput" type="file" accept="image/*" multiple onchange="attachFile(this)"></div><div id="voiceHint" class="voice-hint">长按录音，说话后松开发送</div></div></section>
 
-      <div class="section card pad">
-        <div class="section-title"><b>03 · 选择场景与天气</b><span class="pill">AI 自动建议</span></div>
-        <div class="field">
-          <label>场景</label>
-          <div class="chips" id="sceneChips">
-            <button class="chip selected" data-value="秋日城市街头">🍂 城市街头</button>
-            <button class="chip" data-value="咖啡馆">☕ 咖啡馆</button>
-            <button class="chip" data-value="校园">🎓 校园</button>
-            <button class="chip" data-value="海边">🌊 海边</button>
-            <button class="chip" data-value="办公室">🏢 办公室</button>
-            <button class="chip" data-value="室内摄影棚">📷 摄影棚</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>天气与温度</label>
-          <div class="row">
-            <select id="weatherSelect" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:10px">
-              <option>多云 · 18℃</option><option>晴朗 · 26℃</option><option>小雨 · 14℃</option><option>寒冷 · 3℃</option><option>室内 · 不限温度</option>
-            </select>
-            <button class="btn soft small-btn" onclick="autoWeather()">AI 推荐</button>
-          </div>
-          <p id="weatherAdvice" class="small">根据针织开衫和当前温度，推荐轻薄叠穿。</p>
-        </div>
-        <div class="field">
-          <label>穿搭风格</label>
-          <div class="chips" id="styleChips">
-            <button class="chip selected">韩系温柔</button><button class="chip">极简通勤</button><button class="chip">复古休闲</button><button class="chip">甜酷街头</button><button class="chip">轻法式</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>额外要求（可选）</label>
-          <input id="extraPrompt" placeholder="例如：显高一点、自然抓拍、不要太正式">
-        </div>
-      </div>
+<section class="page" id="page-mall"><div class="eyebrow">VESTORIA SELECT</div><h2>灵感商城</h2><p>先筛选再检索：季节、品类、价格与库存走结构化条件，语义向量只负责理解风格和搭配意图。</p><div class="mall-banner"><div class="eyebrow" style="color:#f3dff0">CURATED FOR YOUR WARDROBE</div><h2 style="color:white">发现适合你的<br>下一件单品</h2><p>AI 根据你的风格与现有衣橱排序</p></div><div class="searchbox"><input id="mallSearch" placeholder="搜索单品、品牌或风格…" oninput="renderMall()"><button class="btn secondary" onclick="go('chat')">问 AI</button></div><div class="filters"><select id="seasonFilter" onchange="renderMall()"><option value="all">全部季节</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option><option value="allseason">四季</option></select><select id="typeFilter" onchange="renderMall()"><option value="all">全部品类</option><option value="top">上衣</option><option value="bottom">下装</option><option value="outer">外套</option><option value="dress">连衣裙</option><option value="bag">包包</option><option value="shoes">鞋履</option><option value="jewelry">首饰配饰</option></select></div><div class="section-head" style="margin-top:17px"><b>为你推荐</b><span class="small" id="mallCount">精选商品</span></div><div class="product-grid" id="mallProducts"></div><div class="cart-bar"><div><b style="font-size:12px">购物袋 <span id="cartCount">0</span></b><div class="small">可保存多件商品，稍后统一比较</div></div><button class="btn primary" onclick="openCart()">查看购物袋 →</button></div></section>
 
-      <button class="btn primary full" onclick="generateOutfit()">✦ 生成我的穿搭照片</button>
-      <div class="card pad section" id="generationPanel" style="display:none">
-        <div class="row"><b style="font-size:11px" id="generationTitle">正在整理穿搭参考</b><span class="small" id="generationPercent">0%</span></div>
-        <p id="generationDesc">分析人物照片与衣物细节……</p>
-        <div class="progress"><div id="generationBar"></div></div>
-      </div>
+<section class="page" id="page-wardrobe"><div class="eyebrow">MY DIGITAL WARDROBE</div><h2>我的衣橱</h2><p>管理已有单品，让 AI 优先使用你拥有的衣服，再推荐真正缺少的部分。</p><div class="row" style="margin:15px 0"><div><b style="font-size:23px">12</b><span class="small"> 件衣橱单品</span></div><button class="btn secondary" onclick="toast('演示：打开衣物录入与多角度拍摄流程')">＋ 添加衣服</button></div><div class="choice-grid" id="wardrobeGrid"></div><div class="section card pad"><b style="font-size:13px">衣橱智能整理</b><p>商品入库后提取类别、颜色、材质、季节、适用场景和穿搭标签。后续可结合向量检索寻找相似风格与互补单品。</p><button class="btn secondary full" onclick="go('generator')">用衣橱生成穿搭</button></div></section>
 
-      <div class="section" id="resultSection" style="display:none">
-        <div class="section-title"><b>生成结果预览</b><span class="pill green">演示结果</span></div>
-        <div class="preview-result">
-          <img id="resultImage" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85" alt="穿搭生成演示图">
-          <span class="result-tag">AI 穿搭写真 · Demo 示例图</span>
-        </div>
-        <p class="small">当前为前端流程演示，展示图使用示例素材，不代表已经调用真实图像生成模型。</p>
-        <div class="card pad">
-          <div class="section-title"><b>04 · 还可以补充这些部位</b><span class="pill">商城素材库</span></div>
-          <p>你已经选好了服装主体。下面这些部位尚未指定单品，可以从商城挑选商品加入穿搭，再重新生成。</p>
-          <div class="slot-list" id="slotList"></div>
-          <button class="btn primary full" style="margin-top:12px" onclick="regenerateWithAccessories()">应用配饰并重新生成</button>
-        </div>
-      </div>
-    </section>
+<section class="page" id="page-membership"><div class="eyebrow">VESTORIA MEMBERSHIP</div><h2>让灵感成为日常</h2><p>订阅制提供持续使用体验，不按每张图片扣点。不同会员档位主要区分生成速度、画质、历史保存与高级风格功能；具体额度与成本上线前需按模型价格压测。</p><div class="card pad" style="background:linear-gradient(135deg,#49375e,#9275a8);color:white"><div class="eyebrow" style="color:#f1dced">VESTORIA PLUS</div><h2 style="color:white">你的专属风格空间</h2><p style="color:#eee4f2">不限灵感探索，持续整理你的个人衣橱。</p><div class="row"><span style="font-size:11px">当前状态：免费体验</span><span class="pill" style="background:#ffffff25;color:white">升级会员</span></div></div><div class="section-head" style="margin-top:18px"><b>选择订阅方案</b><span class="small">演示价格</span></div><div class="plan-grid" id="plans"><button class="plan" onclick="selectPlan(this,'周卡',12)"><span class="pill">轻量体验</span><div class="plan-price">¥12 <small>/ 7天</small></div><small>适合短期体验与偶尔生成</small></button><button class="plan selected" onclick="selectPlan(this,'月卡',35)"><span class="pill best">最受欢迎</span><span class="pill">日常使用</span><div class="plan-price">¥35 <small>/ 月</small></div><small>完整衣橱管理、日常生成与历史保存</small></button><button class="plan" onclick="selectPlan(this,'季卡',88)"><span class="pill">长期使用</span><div class="plan-price">¥88 <small>/ 季度</small></div><small>更优惠的长期订阅，含高级风格与优先队列</small></button></div><div class="section card pad"><b style="font-size:13px">会员权益</b><div class="benefit"><i>✓</i><span>穿搭生成：按合理使用政策提供持续使用，不按张数逐张扣费</span></div><div class="benefit"><i>✓</i><span>个人形象档案与衣橱长期保存</span></div><div class="benefit"><i>✓</i><span>高级风格模板、高清导出与优先生成队列</span></div><div class="benefit"><i>✓</i><span>AI 搭配顾问、商品分析与购买建议</span></div><p class="small">注意：正式订阅需明确自动续费、取消路径、退款规则、合理使用边界及生成服务可用性。此处为产品演示价，不代表已配置真实支付。</p></div><button class="btn primary full section" onclick="confirmPlan()">订阅所选方案</button></section>
 
-    <!-- 独立 AI 对话 -->
-    <section class="page" id="page-chat">
-      <div class="eyebrow">YOUR PERSONAL AI STYLIST</div>
-      <h2>AI 搭配师</h2>
-      <p>不只是推荐衣服。你可以把商品链接发给我，让我帮你判断是否适合、是否值得买。</p>
-      <div class="chat-intro">
-        <div class="flex"><div class="chat-avatar">✦</div><div><b style="font-size:12px">Vivi · 你的私人搭配师</b><div class="small">懂你的衣橱，也帮你理性购物</div></div></div>
-        <p style="margin:10px 0 0">我会优先检查你已有的衣服，再判断新商品能否补齐搭配、是否重复、价格是否合理。</p>
-      </div>
-      <div class="section quick-prompts">
-        <button onclick="quickChat('帮我搭一套18度的秋日通勤穿搭')">18℃秋日通勤</button>
-        <button onclick="quickChat('这件衣服值得买吗？https://demo-shop.com/products/coat-001')">判断商品值不值得买</button>
-        <button onclick="quickChat('我想买一条适合现有衣橱的项链')">推荐一条项链</button>
-      </div>
-      <div class="card pad chat-box">
-        <div class="row"><b style="font-size:11px">对话</b><span class="pill green">演示模式</span></div>
-        <div class="messages" id="messages">
-          <div class="bubble ai">你好，我是 Vivi。你可以直接发商品链接，也可以告诉我预算、场景和喜欢的风格。我会结合你的衣橱做购买建议。</div>
-        </div>
-        <div class="chat-compose">
-          <input id="chatInput" placeholder="粘贴商品链接，或描述你的穿搭需求…" onkeydown="if(event.key==='Enter')sendChat()">
-          <button class="btn primary" onclick="sendChat()">发送</button>
-        </div>
-        <p class="small" style="margin:8px 0 0">链接解析为本地预置案例演示。正式版需接入商品页面抓取、平台授权 API 或用户分享的商品信息。</p>
-      </div>
-    </section>
+<section class="page" id="page-profile"><div class="eyebrow">MY VESTORIA</div><h2>我的</h2><div class="card profile-hero"><div class="profile-avatar">L</div><div style="flex:1"><b style="font-size:15px">林间来信</b><div class="small">demo_user_001 · 普通会员</div><button class="text-btn" style="padding-left:0" onclick="go('membership')">升级 VESTORIA PLUS →</button></div><span class="pill">免费版</span></div><div class="section menu-list"><button class="menu-row" onclick="go('profile-setup')"><span class="mi">◎</span>个人形象档案<span class="arr">›</span></button><button class="menu-row" onclick="go('wardrobe')"><span class="mi">▤</span>我的衣橱<span class="arr">›</span></button><button class="menu-row" onclick="go('history')"><span class="mi">◷</span>生成与对话历史<span class="arr">›</span></button><button class="menu-row" onclick="go('membership')"><span class="mi">✧</span>会员订阅与权益<span class="arr">›</span></button><button class="menu-row" onclick="go('orders')"><span class="mi">▣</span>历史订单<span class="arr">›</span></button><button class="menu-row" onclick="go('addresses')"><span class="mi">⌖</span>收货地址管理<span class="arr">›</span></button><button class="menu-row" onclick="openCart()"><span class="mi">⌑</span>我的购物袋<span class="arr">›</span></button><button class="menu-row" onclick="go('policy')"><span class="mi">ⓘ</span>退换货政策<span class="arr">›</span></button></div><div class="section menu-list"><button class="menu-row" onclick="go('settings')"><span class="mi">⚙</span>设置与外观<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：隐私与个人数据管理')"><span class="mi">♧</span>隐私与数据管理<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：帮助与客服')"><span class="mi">?</span>帮助与客服<span class="arr">›</span></button></div><button class="btn outline full section" onclick="logout()">退出登录</button></section>
 
-    <!-- 独立商城 -->
-    <section class="page" id="page-mall">
-      <div class="eyebrow">VESTORIA SELECT</div>
-      <h2>灵感商城</h2>
-      <p>不只是商品列表。每件商品都可以进入你的穿搭方案，补齐尚未选择的部位。</p>
-      <div class="mall-hero">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80" alt="精选穿搭">
-        <div class="mall-hero-copy"><div class="eyebrow" style="color:#f6e5ee">CURATED FOR YOUR STYLE</div><h2>找到最后一件<br>刚刚好的单品</h2><p>从灵感到搭配，一步完成</p></div>
-      </div>
-      <div class="search">
-        <input id="mallSearch" placeholder="搜索商品、品牌、风格…" oninput="renderMall()">
-        <button class="btn soft" onclick="go('chat')">问 AI</button>
-      </div>
-      <div class="filter-row" id="mallFilters">
-        <button class="active" data-cat="all">全部</button><button data-cat="outer">外套</button><button data-cat="bag">包包</button><button data-cat="jewelry">首饰</button><button data-cat="hat">帽子</button><button data-cat="shoes">鞋履</button>
-      </div>
-      <div class="section-title"><b>为你的衣橱精选</b><span class="small">商品库 · 演示数据</span></div>
-      <div class="product-grid" id="mallProducts"></div>
-    </section>
+<section class="page" id="page-settings"><div class="eyebrow">PREFERENCES</div><h2>设置</h2><p>外观设置会立即应用到所有页面，并保存在当前浏览器中。</p><div class="card pad"><div class="section-head"><b>外观模式</b><span class="pill">实时预览</span></div><div class="theme-switch"><button id="themeLight" onclick="setTheme('light')">☼ 浅色</button><button id="themeDark" onclick="setTheme('dark')">☾ 深色</button><button id="themeAuto" onclick="setTheme('auto')">◐ 跟随系统</button></div><p class="small" style="margin:10px 0 0">深色模式会同步调整页面底色、卡片、输入框、边框、次级文字和底部玻璃导航的透明度，避免文字与背景对比不足。</p></div><div class="section menu-list"><button class="menu-row" onclick="go('profile-setup')"><span class="mi">◎</span>管理个人形象档案<span class="arr">›</span></button><button class="menu-row" onclick="replayOnboarding()"><span class="mi">✧</span>重新查看首次使用引导<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：通知设置')"><span class="mi">♧</span>通知与隐私<span class="arr">›</span></button><button class="menu-row" onclick="toast('VESTORIA Demo 2.0')"><span class="mi">ⓘ</span>关于 VESTORIA<span class="arr">2.0</span></button></div></section>
 
-    <!-- 我的衣橱 -->
-    <section class="page" id="page-wardrobe">
-      <div class="eyebrow">MY DIGITAL WARDROBE</div>
-      <h2>我的衣橱</h2>
-      <p>管理你真实拥有的衣服。AI 会识别衣物类别、颜色、风格和适用季节，作为穿搭推荐依据。</p>
-      <div class="row" style="margin:15px 0">
-        <div><b style="font-size:20px">12</b><span class="small"> 件已整理单品</span></div>
-        <button class="btn primary small-btn" onclick="toast('演示：打开衣物拍摄与多视角上传流程')">＋ 上传衣服</button>
-      </div>
-      <div class="wardrobe-grid" id="wardrobeGrid"></div>
-      <div class="section card pad">
-        <b style="font-size:11px">AI 衣橱识别能力</b>
-        <p>每件衣服可关联正面、背面、侧面和细节图。系统记录视角、衣物主体位置、颜色、材质、领口、袖口、下摆等信息，生成时优先引用真实上传图片。</p>
-        <button class="btn soft full" onclick="go('create')">用衣橱单品生成穿搭</button>
-      </div>
-    </section>
-  </main>
+<section class="page" id="page-history"><div class="eyebrow">YOUR CREATIVE JOURNEY</div><h2>历史记录</h2><p>穿搭生成和 AI 对话分别归档，支持从历史记录继续编辑或重新讨论。</p><div class="section-head"><b>最近生成</b><span class="pill">穿搭作品</span></div><div class="card pad"><div class="history-item"><img class="history-cover" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=250&q=80"><div style="flex:1"><b style="font-size:11px">秋日城市通勤</b><div class="small">韩系温柔 · 多云 18℃</div><button class="text-btn" onclick="go('generator')">继续编辑 →</button></div></div><div class="history-item"><img class="history-cover" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=250&q=80"><div style="flex:1"><b style="font-size:11px">周末约会灵感</b><div class="small">轻法式 · 2天前</div><button class="text-btn" onclick="go('generator')">重新生成 →</button></div></div></div><div class="section-head" style="margin-top:20px"><b>AI 对话历史</b><span class="pill">搭配咨询</span></div><div class="card pad"><div id="chatArchiveList"></div></div></section>
+<section class="page" id="page-addresses"><div class="eyebrow">DELIVERY ADDRESS</div><h2>收货地址管理</h2><p>演示地址可用于订单确认。默认地址会自动带入结算页。</p><div id="addressList" class="stack"></div><button class="btn primary full section" onclick="openAddressEditor()">＋ 新增收货地址</button></section>
+<section class="page" id="page-orders"><div class="eyebrow">ORDER CENTER</div><h2>历史订单</h2><p>查看订单状态、物流进度，或对符合条件的订单发起退货申请。</p><div id="orderList" class="stack"></div></section>
+<section class="page" id="page-policy"><div class="eyebrow">AFTER-SALES POLICY</div><h2>退换货政策</h2><div class="card pad"><h3>七天无理由退货（演示规则）</h3><p>商品签收次日起 7 天内可申请；商品须保持完好、吊牌及配件齐全，不影响二次销售。贴身衣物、饰品耳针、定制商品及明确标注不支持无理由退货的商品除外。</p><div class="divider-line"></div><h3>质量问题与错发漏发</h3><p>请在签收后 48 小时内提交照片或视频凭证。审核通过后按页面指引寄回，商家承担符合条件的退货运费。</p><div class="divider-line"></div><h3>退款时效</h3><p>退货验收通过后发起原支付渠道退款；实际到账时间以支付宝、微信支付及银行处理为准。</p><p class="small">以上为原型演示政策。上线前需由商家依据实际类目、平台规则及所在地消费者保护法规审核。</p></div><button class="btn secondary full section" onclick="go('orders')">查看我的订单</button></section>
+</main>
+<nav class="nav" id="bottomNav"><button class="active" data-page="home" onclick="go('home')"><span class="ni">⌂</span><span>首页</span></button><button data-page="generator" onclick="go('generator')"><span class="ni">✧</span><span>生成</span></button><button data-page="chat" onclick="go('chat')"><span class="ni">◌</span><span>AI 对话</span></button><button data-page="mall" onclick="go('mall')"><span class="ni">⌑</span><span>商城</span></button><button data-page="profile" onclick="go('profile')"><span class="ni">○</span><span>我的</span></button></nav>
 
-  <nav class="nav">
-    <button class="active" data-page="home" onclick="go('home')"><span class="ico">⌂</span><span>首页</span></button>
-    <button data-page="create" onclick="go('create')"><span class="ico">✧</span><span>穿搭生成</span></button>
-    <button data-page="chat" onclick="go('chat')"><span class="ico">☷</span><span>AI 对话</span></button>
-    <button data-page="mall" onclick="go('mall')"><span class="ico">▣</span><span>商城</span></button>
-    <button data-page="wardrobe" onclick="go('wardrobe')"><span class="ico">▤</span><span>衣橱</span></button>
-  </nav>
-
-  <!-- 从商城挑选商品并加入未选部位 -->
-  <div class="modal" id="slotModal" onclick="if(event.target===this)closeSlotModal()">
-    <div class="modal-sheet">
-      <div class="row"><div><h3 id="slotModalTitle">为这个部位挑选商品</h3><p id="slotModalDesc">从商城素材库中选择</p></div><button class="btn soft" onclick="closeSlotModal()">关闭</button></div>
-      <div class="modal-product-grid" id="slotModalProducts"></div>
-    </div>
-  </div>
-  <div class="toast" id="toast"></div>
-</div>
-
+<div class="overlay" id="onboarding"><div class="onboard-slide"><div class="eyebrow">WELCOME TO VESTORIA</div><div class="onboard-art"><div class="art-symbol">✧</div></div><h1 id="onTitle">让 AI 先认识你</h1><p id="onDesc">建立专属个人形象档案，后续每一次穿搭生成，都能调用你的参考照片与风格偏好。</p></div><div class="onboard-footer"><div class="dots" id="onDots"><i class="on"></i><i></i><i></i></div><button class="text-btn" onclick="skipOnboarding()">跳过</button><button class="text-btn" id="onExit" style="display:none" onclick="confirmExitOnboarding()">退出引导</button><button class="btn primary" onclick="nextOnboarding()" id="onNext">继续</button></div></div>
+<div class="overlay" id="loginOverlay"><div class="login-panel"><div class="login-mark"><svg viewBox="0 0 32 32" width="35" fill="none" stroke="white" stroke-width="1.6"><path d="M16 2.8 19.2 12.8 29.2 16 19.2 19.2 16 29.2 12.8 19.2 2.8 16 12.8 12.8Z"/></svg></div><div class="eyebrow">YOUR STYLE, YOUR UNIVERSE</div><h2>欢迎来到衣间星河</h2><p>登录后保存你的形象档案、衣橱与穿搭灵感。</p><div class="field"><label>手机号 / 用户名</label><input class="input" id="loginUser" value="demo" placeholder="输入手机号或用户名"></div><div class="field"><label>密码</label><input class="input" id="loginPass" type="password" value="123456" placeholder="输入密码"></div><button class="btn primary full" onclick="login()">登录 / 创建体验账号</button><div class="small" style="margin-top:12px">演示账号可直接登录，数据保存在本地演示环境。</div><div class="demo-users"><button onclick="fillLogin('demo','123456')">普通用户</button><button onclick="fillLogin('vip','123456')">会员用户</button><button onclick="fillLogin('newuser','123456')">新用户</button></div><div class="small" style="text-align:center;margin-top:14px">继续即表示同意《用户协议》与《隐私政策》</div></div></div>
+<div class="modal" id="exitOnboardingModal" onclick="if(event.target===this)closeExitOnboarding()"><div class="sheet"><h3>要退出新手引导吗？</h3><p>退出后仍可从首页和设置中重新查看功能介绍。</p><div class="row"><button class="btn tertiary" onclick="closeExitOnboarding()">继续了解</button><button class="btn primary" onclick="exitOnboardingNow()">退出并登录</button></div></div></div>
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="sheet"><div class="row"><div><h3>我的购物袋</h3><p>先收藏比较，再决定是否购买。</p></div><button class="btn tertiary" onclick="closeCart()">关闭</button></div><div id="cartItems"></div><div class="row" style="margin-top:15px"><b id="cartTotal">合计 ¥0</b><button class="btn primary" onclick="checkoutDemo()">模拟结算</button></div></div></div>
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()"><div class="sheet"><div class="row"><div><h3>确认订单</h3><p>核对商品、地址与支付方式</p></div><button class="btn tertiary" onclick="closeCheckout()">关闭</button></div><div id="checkoutSummary"></div><div class="section"><div class="section-head"><b>收货地址</b><button class="text-btn" onclick="chooseCheckoutAddress()">切换地址</button></div><div id="checkoutAddress" class="card pad"></div><select id="checkoutAddressSelect" class="input" style="margin-top:8px" onchange="checkoutAddressId=this.value;renderCheckout()"></select></div><div class="section"><b style="font-size:12px">支付方式</b><div class="payment-options"><label><input type="radio" name="payMethod" value="支付宝" checked> 🔵 支付宝</label><label><input type="radio" name="payMethod" value="微信支付"> 🟢 微信支付</label></div><div class="small">仅模拟支付流程，不会跳转真实支付渠道或扣款。</div></div><div class="section"><div class="row"><b>实付款</b><b id="checkoutTotal" class="price">¥0</b></div><button class="btn primary full" style="margin-top:12px" onclick="submitDemoOrder()">提交订单并模拟支付</button><button class="btn outline full" style="margin-top:8px" onclick="simulatePaymentFailure()">模拟支付失败</button></div></div></div>
+<div class="modal" id="addressModal" onclick="if(event.target===this)closeAddressEditor()"><div class="sheet"><div class="row"><h3 id="addressModalTitle">新增收货地址</h3><button class="btn tertiary" onclick="closeAddressEditor()">关闭</button></div><div class="field"><label>收货人</label><input class="input" id="addrName" placeholder="姓名"></div><div class="field"><label>联系电话</label><input class="input" id="addrPhone" placeholder="手机号"></div><div class="field"><label>所在地区</label><input class="input" id="addrRegion" placeholder="省 / 市 / 区"></div><div class="field"><label>详细地址</label><input class="input" id="addrDetail" placeholder="街道、门牌号"></div><label class="small"><input type="checkbox" id="addrDefault"> 设为默认地址</label><button class="btn primary full section" onclick="saveAddress()">保存地址</button></div></div>
+<div class="modal" id="trackingModal" onclick="if(event.target===this)closeTracking()"><div class="sheet"><div class="row"><div><h3>物流信息</h3><p id="trackingOrderNo">运单详情</p></div><button class="btn tertiary" onclick="closeTracking()">关闭</button></div><div id="trackingContent"></div></div></div>
+<div class="modal" id="orderDetailModal" onclick="if(event.target===this)closeOrderDetail()"><div class="sheet"><div class="row"><div><h3>订单详情</h3><p id="detailOrderNo"></p></div><button class="btn tertiary" onclick="closeOrderDetail()">关闭</button></div><div id="orderDetailContent"></div></div></div>
+<div class="modal" id="paymentResultModal" onclick="if(event.target===this)closePaymentResult()"><div class="sheet"><div style="text-align:center;padding:12px"><div id="paymentResultIcon" style="font-size:42px">✓</div><h3 id="paymentResultTitle">支付成功</h3><p id="paymentResultText">订单已创建。</p><button class="btn primary full" onclick="closePaymentResult()">完成</button><button class="btn secondary full" style="margin-top:8px" onclick="closePaymentResult();go('orders')">查看订单</button></div></div></div>
+<div class="modal" id="returnModal" onclick="if(event.target===this)closeReturnModal()"><div class="sheet"><div class="row"><h3>申请退货</h3><button class="btn tertiary" onclick="closeReturnModal()">关闭</button></div><p id="returnOrderText"></p><div class="field"><label>退货原因</label><select class="input" id="returnReason"><option>尺码不合适</option><option>与预期不符</option><option>商品质量问题</option><option>错发 / 漏发</option><option>其他原因</option></select></div><div class="field"><label>问题说明</label><textarea class="input" id="returnNote" placeholder="请补充说明（可选）"></textarea></div><button class="btn primary full" onclick="submitReturn()">提交退货申请</button></div></div>
+<div class="keyboard-demo" id="keyboardDemo" aria-label="模拟键盘" onmousedown="event.preventDefault()"><div class="keyboard-toolbar"><span>输入</span><button type="button" onclick="hideKeyboardDemo()">完成</button></div><div class="kb-suggest"><button type="button" onclick="typeDemoKey('帮我搭配一套')">帮我搭配一套</button><button type="button" onclick="typeDemoKey('这件值得买吗')">这件值得买吗</button><button type="button" onclick="typeDemoKey('用我衣橱里的')">用我衣橱里的</button><button type="button" onclick="typeDemoKey('预算 300 以内')">预算 300 以内</button></div><div class="keyboard-keys letters"><div class="kb-row"><button type="button" onclick="typeDemoKey('q')">Q</button><button type="button" onclick="typeDemoKey('w')">W</button><button type="button" onclick="typeDemoKey('e')">E</button><button type="button" onclick="typeDemoKey('r')">R</button><button type="button" onclick="typeDemoKey('t')">T</button><button type="button" onclick="typeDemoKey('y')">Y</button><button type="button" onclick="typeDemoKey('u')">U</button><button type="button" onclick="typeDemoKey('i')">I</button><button type="button" onclick="typeDemoKey('o')">O</button><button type="button" onclick="typeDemoKey('p')">P</button></div><div class="kb-row"><button type="button" onclick="typeDemoKey('a')">A</button><button type="button" onclick="typeDemoKey('s')">S</button><button type="button" onclick="typeDemoKey('d')">D</button><button type="button" onclick="typeDemoKey('f')">F</button><button type="button" onclick="typeDemoKey('g')">G</button><button type="button" onclick="typeDemoKey('h')">H</button><button type="button" onclick="typeDemoKey('j')">J</button><button type="button" onclick="typeDemoKey('k')">K</button><button type="button" onclick="typeDemoKey('l')">L</button></div><div class="kb-row"><button type="button" class="kb-wide" onclick="typeDemoKey(null)">⌫</button><button type="button" onclick="typeDemoKey('z')">Z</button><button type="button" onclick="typeDemoKey('x')">X</button><button type="button" onclick="typeDemoKey('c')">C</button><button type="button" onclick="typeDemoKey('v')">V</button><button type="button" onclick="typeDemoKey('b')">B</button><button type="button" onclick="typeDemoKey('n')">N</button><button type="button" onclick="typeDemoKey('m')">M</button><button type="button" class="kb-wide" onclick="typeDemoKey('，')">，</button></div></div><div class="keyboard-keys nums"><div class="kb-row"><button type="button" onclick="typeDemoKey('1')">1</button><button type="button" onclick="typeDemoKey('2')">2</button><button type="button" onclick="typeDemoKey('3')">3</button><button type="button" onclick="typeDemoKey('4')">4</button><button type="button" onclick="typeDemoKey('5')">5</button><button type="button" onclick="typeDemoKey('6')">6</button><button type="button" onclick="typeDemoKey('7')">7</button><button type="button" onclick="typeDemoKey('8')">8</button><button type="button" onclick="typeDemoKey('9')">9</button><button type="button" onclick="typeDemoKey('0')">0</button></div><div class="kb-row"><button type="button" onclick="typeDemoKey('-')">-</button><button type="button" onclick="typeDemoKey('/')">/</button><button type="button" onclick="typeDemoKey(':')">:</button><button type="button" onclick="typeDemoKey('；')">；</button><button type="button" onclick="typeDemoKey('（')">（</button><button type="button" onclick="typeDemoKey('）')">）</button><button type="button" onclick="typeDemoKey('¥')">¥</button><button type="button" onclick="typeDemoKey('@')">@</button><button type="button" onclick="typeDemoKey('「')">「</button><button type="button" onclick="typeDemoKey('」')">」</button></div><div class="kb-row"><button type="button" class="kb-wide" onclick="typeDemoKey(null)">⌫</button><button type="button" onclick="typeDemoKey('。')">。</button><button type="button" onclick="typeDemoKey('，')">，</button><button type="button" onclick="typeDemoKey('、')">、</button><button type="button" onclick="typeDemoKey('？')">？</button><button type="button" onclick="typeDemoKey('！')">！</button><button type="button" onclick="typeDemoKey('～')">～</button><button type="button" class="kb-wide" onclick="typeDemoKey('.')">.</button></div></div><div class="keyboard-bottom"><button type="button" class="kb-mode" onclick="toggleKeyboardMode()">123</button><button type="button" onclick="typeDemoKey(' ')">空格</button><button type="button" class="kb-send" onclick="sendChat()">发送</button></div></div>
+<div class="toast" id="toast"></div></div>
 <script>
-/* =========================================================
-   VESTORIA 前端演示数据
-   - 不依赖 3D、人物模型、捏脸或骨骼系统
-   - 不调用真实商品抓取与图像生成服务
-   ========================================================= */
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
-
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const wardrobe=[
- {id:'w1',name:'奶油白针织开衫',cat:'top',slot:'top',emoji:'🧶',color:'#eee3d7',temp:'12–22℃',style:'温柔·韩系',img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=500&q=80'},
- {id:'w2',name:'深灰百褶短裙',cat:'bottom',slot:'bottom',emoji:'👗',color:'#77727c',temp:'15–24℃',style:'学院·复古',img:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80'},
- {id:'w3',name:'黑色长筒靴',cat:'shoes',slot:'shoes',emoji:'👢',color:'#29262b',temp:'秋冬',style:'利落·街头',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80'},
- {id:'w4',name:'棕色单肩包',cat:'bag',slot:'bag',emoji:'👜',color:'#a47a5b',temp:'四季',style:'通勤·复古',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80'},
- {id:'w5',name:'浅蓝直筒牛仔裤',cat:'bottom',slot:'bottom',emoji:'👖',color:'#9eb6c9',temp:'四季',style:'日常·休闲',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80'},
- {id:'w6',name:'灰色宽松西装',cat:'outer',slot:'outer',emoji:'🧥',color:'#aaa6a4',temp:'10–20℃',style:'通勤·极简',img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80'}
-];
-
+{id:'w1',name:'奶油白针织开衫',slot:'top',style:'温柔·韩系',season:'autumn',img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=500&q=80'},
+{id:'w2',name:'深灰百褶短裙',slot:'bottom',style:'学院·复古',season:'autumn',img:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80'},
+{id:'w3',name:'黑色长筒靴',slot:'shoes',style:'利落·街头',season:'winter',img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80'},
+{id:'w4',name:'棕色单肩包',slot:'bag',style:'通勤·复古',season:'allseason',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80'},
+{id:'w5',name:'浅蓝直筒牛仔裤',slot:'bottom',style:'日常·休闲',season:'allseason',img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=500&q=80'},
+{id:'w6',name:'灰色宽松西装',slot:'outer',style:'通勤·极简',season:'spring',img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80'}];
 const products=[
- {id:'p1',name:'珍珠细链锁骨项链',brand:'LUMI STUDIO',price:129,cat:'jewelry',slot:'neck',emoji:'📿',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=500&q=80',style:'温柔·简约',why:'适合针织开衫的 V 领区域，补充颈部细节。',quality:'925银针镀金 · 淡水珍珠',score:94},
- {id:'p2',name:'银色小圈耳饰',brand:'MIST ACCESSORY',price:89,cat:'jewelry',slot:'ears',emoji:'💎',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80',style:'简约·日常',why:'体积小，不抢衣服主体，适合日常与通勤。',quality:'合金 · 轻量耳针',score:91},
- {id:'p3',name:'复古棕色腋下包',brand:'MUSE BAGS',price:239,cat:'bag',slot:'bag',emoji:'👜',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80',style:'复古·通勤',why:'和奶油白、深灰形成温暖的中性色搭配。',quality:'仿皮 · 可调节肩带',score:89},
- {id:'p4',name:'奶油色贝雷帽',brand:'CLOUD ATELIER',price:99,cat:'hat',slot:'head',emoji:'🎩',img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=500&q=80',style:'法式·复古',why:'强化秋日法式氛围，颜色与上衣协调。',quality:'羊毛混纺',score:88},
- {id:'p5',name:'雾灰短款风衣',brand:'NORTH ROOM',price:369,cat:'outer',slot:'outer',emoji:'🧥',img:'https://images.unsplash.com/photo-1548624149-f2c1e8c8f6c1?auto=format&fit=crop&w=500&q=80',style:'通勤·极简',why:'18℃可作为外层，改善温度适配和层次。',quality:'棉涤混纺 · 短款',score:92},
- {id:'p6',name:'黑色简约乐福鞋',brand:'MORNING WALK',price:199,cat:'shoes',slot:'shoes',emoji:'👞',img:'https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=500&q=80',style:'学院·通勤',why:'与短裙和长袜形成协调的学院风比例。',quality:'合成革 · 软底',score:90},
- {id:'p7',name:'细款银色手链',brand:'MIST ACCESSORY',price:69,cat:'jewelry',slot:'wrist',emoji:'✨',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80',style:'简约·轻奢',why:'手腕部位的轻量点缀，不改变主体服装。',quality:'不锈钢',score:87},
- {id:'p8',name:'黑色皮革腰带',brand:'FORM OBJECT',price:109,cat:'accessory',slot:'waist',emoji:'〰️',img:'https://images.unsplash.com/photo-1624222247344-550fb8f1e6b7?auto=format&fit=crop&w=500&q=80',style:'简约·利落',why:'适合需要强调腰线的搭配。',quality:'合成皮革',score:86}
+{id:'p1',name:'珍珠细链锁骨项链',brand:'LUMI STUDIO',price:129,cat:'jewelry',slot:'neck',season:'allseason',style:'温柔·简约',img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p2',name:'银色小圈耳饰',brand:'MIST ACCESSORY',price:89,cat:'jewelry',slot:'ears',season:'allseason',style:'简约·日常',img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',ratio:'4/3'},
+{id:'p3',name:'复古棕色腋下包',brand:'MUSE BAGS',price:239,cat:'bag',slot:'bag',season:'allseason',style:'复古·通勤',img:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p4',name:'奶油色贝雷帽',brand:'CLOUD ATELIER',price:99,cat:'accessory',slot:'head',season:'autumn',style:'法式·复古',img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=600&q=80',ratio:'4/3'},
+{id:'p5',name:'雾灰短款风衣',brand:'NORTH ROOM',price:369,cat:'outer',slot:'outer',season:'spring',style:'通勤·极简',img:'https://images.unsplash.com/photo-1548624149-f2c1e8c8f6c1?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p6',name:'黑色简约乐福鞋',brand:'MORNING WALK',price:199,cat:'shoes',slot:'shoes',season:'autumn',style:'学院·通勤',img:'https://images.unsplash.com/photo-1531310197839-ccf54634509e?auto=format&fit=crop&w=600&q=80',ratio:'4/3'},
+{id:'p7',name:'细款银色手链',brand:'MIST ACCESSORY',price:69,cat:'jewelry',slot:'wrist',season:'allseason',style:'简约·轻奢',img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p8',name:'黑色皮革腰带',brand:'FORM OBJECT',price:109,cat:'accessory',slot:'waist',season:'allseason',style:'简约·利落',img:'https://images.unsplash.com/photo-1624222247344-550fb8f1e6b7?auto=format&fit=crop&w=600&q=80',ratio:'4/3'},
+{id:'p9',name:'奶油色短款针织',brand:'SOFT DAYS',price:189,cat:'top',slot:'top',season:'spring',style:'温柔·日常',img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p10',name:'垂感西装阔腿裤',brand:'FORM OBJECT',price:229,cat:'bottom',slot:'bottom',season:'autumn',style:'极简·通勤',img:'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=600&q=80',ratio:'4/3'},
+{id:'p11',name:'法式碎花连衣裙',brand:'CLOUD ATELIER',price:259,cat:'dress',slot:'dress',season:'summer',style:'轻法式·约会',img:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=80',ratio:'3/4'},
+{id:'p12',name:'轻量短款防晒外套',brand:'NORTH ROOM',price:199,cat:'outer',slot:'outer',season:'summer',style:'清爽·户外',img:'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80',ratio:'4/3'}];
+const slotNames={head:'头部 / 帽子',ears:'耳部 / 耳饰',neck:'颈部 / 项链',outer:'外搭 / 外套',waist:'腰部 / 腰带',wrist:'手腕 / 手链',bag:'手持 / 包包',shoes:'脚部 / 鞋履'};
+let selectedGarments=['w1','w2','w3'],addedProducts={},cart=[],profilePhotos=[],onStep=0,selectedPlan='月卡',themeMode='auto',pendingAttachment=null;
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>e.classList.remove('show'),2200)}
+function go(page){if(page!=='chat')hideKeyboardDemo();$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#content').scrollTop=0;if(page==='mall')renderMall();if(page==='generator')renderGeneratorChoices();if(page==='wardrobe')renderWardrobe();if(page==='addresses')renderAddresses();if(page==='orders')renderOrders();if(page==='chat')setTimeout(()=>{if(window.__chatJump){const el=document.getElementById(window.__chatJump);window.__chatJump='';if(el){el.scrollIntoView({block:'start',behavior:'smooth'});return}}scrollChatBottom()},70);if(page==='generator'&&$('#generatorProfileCount'))$('#generatorProfileCount').textContent='已上传 '+profilePhotos.filter(Boolean).length+' / 7 张参考照片'}
+function setTheme(mode){themeMode=mode;let dark=mode==='dark'||(mode==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';['Light','Dark','Auto'].forEach(x=>$('#theme'+x).classList.toggle('active',mode===x.toLowerCase()));try{localStorage.setItem('vestoria-theme',mode)}catch(e){}}
+function initTheme(){let saved='auto';try{saved=localStorage.getItem('vestoria-theme')||'auto'}catch(e){}setTheme(saved);if(window.matchMedia){let mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(themeMode==='auto')setTheme('auto')})}}
+function fillLogin(u,p){$('#loginUser').value=u;$('#loginPass').value=p}
+const demoUsers={demo:{password:'123456',name:'林间来信',member:'免费版',avatar:'L',wardrobeCount:12},vip:{password:'123456',name:'星河会员',member:'PLUS 会员',avatar:'V',wardrobeCount:26},newuser:{password:'123456',name:'新朋友',member:'免费版',avatar:'N',wardrobeCount:0}};
+function login(){let u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(!u||!p)return toast('请输入账号和密码');let user=demoUsers[u];if(!user){if(p.length<6)return toast('演示账号密码至少 6 位');user=demoUsers[u]={password:p,name:'新用户',member:'免费版',avatar:(u[0]||'U').toUpperCase(),wardrobeCount:0};toast('已创建本地演示账号')}else if(user.password!==p)return toast('账号或密码不正确');$('.profile-hero b').textContent=user.name;$('.profile-avatar').textContent=user.avatar;$('.profile-hero .pill').textContent=user.member;$('.profile-hero .small').textContent=u+' · '+user.member;$('#loginOverlay').classList.remove('show');toast('欢迎回来，'+user.name)}
+function logout(){$('#loginOverlay').classList.add('show')}
+function showOnboarding(){if(!sessionStorage.getItem('vestoria-onboarded'))$('#onboarding').classList.add('show');else $('#loginOverlay').classList.add('show')}
+const onboard=[['让 AI 先认识你','建立专属个人形象档案，后续每一次穿搭生成，都能调用你的参考照片与风格偏好。','✧'],['把衣橱变成灵感库','整理你已有的衣服，AI 会优先组合现有单品，再推荐真正值得添置的商品。','◇'],['从灵感到真实穿搭','独立生成、AI 对话与精选商城各司其职，让每一次搭配都有清晰的下一步。','⌑']];
+function paintOnboard(){let d=onboard[onStep];$('#onTitle').textContent=d[0];$('#onDesc').textContent=d[1];$('.art-symbol').textContent=d[2];$('#onDots').innerHTML=onboard.map((_,i)=>`<i class="${i===onStep?'on':''}"></i>`).join('');$('#onNext').textContent=onStep===2?'开始体验':'继续';$('#onExit').style.display=onStep===2?'inline-block':'none'}
+function nextOnboarding(){if(onStep<2){onStep++;paintOnboard()}else{ $('#onboarding').classList.remove('show');sessionStorage.setItem('vestoria-onboarded','1');$('#loginOverlay').classList.add('show')}}
+function skipOnboarding(){onStep=2;paintOnboard()}
+function confirmExitOnboarding(){$('#exitOnboardingModal').classList.add('show')}
+function closeExitOnboarding(){$('#exitOnboardingModal').classList.remove('show')}
+function exitOnboardingNow(){$('#exitOnboardingModal').classList.remove('show');$('#onboarding').classList.remove('show');sessionStorage.setItem('vestoria-onboarded','1');$('#loginOverlay').classList.add('show')}
+const photoSlots=[
+{key:'faceFront',name:'面部正面近景',hint:'肩部以上，正视镜头'},
+{key:'face45',name:'面部 45°近景',hint:'头部轻转 45°，五官清晰'},
+{key:'halfFront',name:'正面半身',hint:'头顶至腰部，双臂自然'},
+{key:'halfSide',name:'侧面半身',hint:'身体侧转，展示肩腰轮廓'},
+{key:'fullFront',name:'正面全身',hint:'头顶至鞋底完整入镜'},
+{key:'fullSide',name:'侧面全身',hint:'自然站立，不刻意凹姿势'},
+{key:'fullBack',name:'背面全身',hint:'展示发型、背部与整体比例'}
 ];
+function handleProfileFiles(input){let files=[...(input.files||[])].filter(f=>f.type.startsWith('image/'));let next=0;files.forEach(f=>{while(next<7&&profilePhotos[next])next++;if(next<7){profilePhotos[next]={name:f.name,file:f,url:URL.createObjectURL(f)};next++}});renderProfilePhotos();input.value='';runPhotoAudit()}
+let activePhotoIndex=0;function pickProfilePhoto(i){activePhotoIndex=i;$('#profileSingleInput').click()}
+function handleSingleProfileFile(input){let f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('请选择图片文件');if(f.size>15*1024*1024)return toast('单张照片不能超过 15MB');profilePhotos[activePhotoIndex]={name:f.name,file:f,url:URL.createObjectURL(f)};renderProfilePhotos();input.value='';runPhotoAudit()}
+function renderProfilePhotos(){let names=photoSlots.map(x=>x.name);$('#profileGuides').innerHTML=names.map((n,i)=>`<button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" style="width:100%;height:100%;object-fit:cover">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${n}</b><small>${profilePhotos[i]?'已上传 · 点击更换':photoSlots[i].hint}</small></button>`).join('');$('#profileCount').textContent=`已上传 ${profilePhotos.filter(Boolean).length} / 7（面部 ${profilePhotos.slice(0,2).filter(Boolean).length}/2 · 半身 ${profilePhotos.slice(2,4).filter(Boolean).length}/2 · 全身 ${profilePhotos.slice(4,7).filter(Boolean).length}/3）`;$('#profilePhotoList').innerHTML='';let gc=$('#generatorProfileCount');if(gc)gc.textContent='已上传 '+profilePhotos.filter(Boolean).length+' / 7 张参考照片'}
+function removeProfilePhoto(i){profilePhotos[i]=undefined;renderProfilePhotos();runPhotoAudit()}
+async function runPhotoAudit(){const reports=[];for(let i=0;i<profilePhotos.length;i++){let p=profilePhotos[i];if(!p)continue;let f=p.file,issues=[];if(!f){reports.push(photoSlots[i].name+'：文件信息不可用');continue}if(f.size>15*1024*1024)issues.push('超过 15MB');if(!['image/jpeg','image/png','image/webp'].includes(f.type))issues.push('格式建议 JPG/PNG/WEBP');try{let im=new Image();im.src=p.url;await im.decode();let w=im.naturalWidth,h=im.naturalHeight;if(Math.max(w,h)<1024)issues.push(`分辨率偏低 ${w}×${h}`);if(w<480||h<480)issues.push('短边不足 480px');let c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});c.width=64;c.height=64;ctx.drawImage(im,0,0,64,64);let d=ctx.getImageData(0,0,64,64).data,sum=0,sum2=0,n=0;for(let k=0;k<d.length;k+=4){let y=.2126*d[k]+.7152*d[k+1]+.0722*d[k+2];sum+=y;sum2+=y*y;n++}let mean=sum/n,sd=Math.sqrt(Math.max(0,sum2/n-mean*mean));if(mean<38)issues.push('画面可能偏暗');if(mean>225)issues.push('画面可能过曝');if(sd<18)issues.push('对比度偏低/可能模糊')}catch(e){issues.push('图片无法解码')}reports.push(photoSlots[i].name+'：'+(issues.length?issues.join('、'):'文件与基础画质检查通过'))}let missing=photoSlots.filter((x,i)=>!profilePhotos[i]).map(x=>x.name);$('#photoAudit').innerHTML=`<div class="${reports.some(x=>!x.includes('通过'))?'audit-warn':'audit-pass'}">${reports.length?reports.map(x=>`<div style="padding:3px 0">• ${x}</div>`).join(''):'尚未上传照片'}</div><div style="margin-top:7px">未上传：${missing.length?missing.join('、'):'无'}</div><div style="margin-top:5px">本地检查仅覆盖格式、大小、像素尺寸、亮度和粗略对比度；无法可靠判断是否单人、姿态正确性、遮挡程度或身份一致性。正式版需服务端视觉质检复核。</div>`}
+function completeProfile(){let count=profilePhotos.filter(Boolean).length;if(count<5){toast('至少上传 5 张，建议按 2 面部 + 2 半身 + 3 全身完成 7 张建档');return}toast('演示：本地形象档案已建立；正式版需加密上传私有对象存储并保存视角标签');go('home')}
+function renderGeneratorChoices(){$('#generatorChoices').innerHTML=wardrobe.map(g=>`<button class="choice ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')"><img src="${g.img}"><b>${selectedGarments.includes(g.id)?'✓ ':''}${g.name}</b><small>${g.style}</small></button>`).join('')}
+function toggleGarment(id){selectedGarments=selectedGarments.includes(id)?selectedGarments.filter(x=>x!==id):[...selectedGarments,id];renderGeneratorChoices()}
+function renderSlots(){let chosen=wardrobe.filter(g=>selectedGarments.includes(g.id)).map(g=>g.slot);let slots=['head','ears','neck','outer','waist','wrist','bag','shoes'].filter(s=>!chosen.includes(s));$('#outfitSlots').innerHTML=slots.map(s=>{let p=addedProducts[s];return `<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:10px">${slotNames[s]}</b><div class="small">${p?p.name:'尚未选择'}</div></div><button class="btn secondary" style="padding:8px 10px" onclick="addSlotProduct('${s}')">${p?'更换':'从商城选择'}</button></div>`}).join('')||'<div class="small">已选择主要服装部位。</div>'}
+function addSlotProduct(slot){let p=products.find(x=>x.slot===slot)||products.find(x=>x.cat==='jewelry');if(!p)return;addedProducts[slot]=p;renderSlots();toast('已添加 '+p.name)}
+function generateLook(){if(!selectedGarments.length)return toast('请至少选择一件衣橱单品');$('#genProgress').style.display='block';$('#genResult').style.display='none';let steps=['筛选人物参考照片','识别服装与细节属性','组合场景、风格与生成指令','提交图像生成任务'];let i=0;let timer=setInterval(()=>{let pct=++i*25;$('#genBar').style.width=pct+'%';$('#genPct').textContent=pct+'%';$('#genStatus').textContent=steps[i-1];$('#genDetail').textContent=['优先使用清晰全身参考与正面半身参考','读取衣物颜色、轮廓、材质和部位信息','确保人物身份与已选衣物作为主要约束','演示任务完成，展示占位结果'][i-1];if(i===4){clearInterval(timer);$('#genResult').style.display='block';renderSlots();$('#genResult').scrollIntoView({behavior:'smooth'});toast('演示生成完成')}} ,420)}
+function renderWardrobe(){$('#wardrobeGrid').innerHTML=wardrobe.map(g=>`<button class="choice"><img src="${g.img}"><b>${g.name}</b><small>${g.style}</small></button>`).join('')}
+function renderMall(){let q=($('#mallSearch')?.value||'').toLowerCase().trim(),s=$('#seasonFilter')?.value||'all',c=$('#typeFilter')?.value||'all';let list=products.filter(p=>(!q||(p.name+p.brand+p.style).toLowerCase().includes(q))&&(s==='all'||p.season===s||p.season==='allseason')&&(c==='all'||p.cat===c));$('#mallCount').textContent=`${list.length} 件精选`;$('#mallProducts').innerHTML=list.map(p=>`<article class="product"><div class="product-photo"><img src="${p.img}" style="--ratio:${p.ratio}" alt="${p.name}"><button class="fav" onclick="toast('已收藏 ${p.name}')">♡</button></div><div class="product-body"><b>${p.name}</b><div class="meta">${p.brand} · ${p.style}</div><div class="row"><span class="price">¥${p.price}</span><span class="small">${seasonName(p.season)}</span></div><div class="product-actions"><button class="add" onclick="addCart('${p.id}')">加入购物袋</button><button class="buy" onclick="addOutfit('${p.id}')">加入穿搭</button></div></div></article>`).join('')||'<div class="small">没有匹配商品，试试调整筛选条件。</div>';updateCartCount()}
+function seasonName(s){return ({spring:'春季',summer:'夏季',autumn:'秋季',winter:'冬季',allseason:'四季'})[s]||''}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCartCount();toast('已加入购物袋')}
+function addOutfit(id){let p=products.find(x=>x.id===id);if(!p)return;addedProducts[p.slot]=p;toast('已加入当前穿搭方案');go('generator')}
+function updateCartCount(){$('#cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function openCart(){$('#cartModal').classList.add('show');$('#cartItems').innerHTML=cart.length?cart.map(p=>`<div class="history-item"><img class="history-cover" src="${p.img}"><div style="flex:1"><b style="font-size:11px">${p.name}</b><div class="small">¥${p.price} × ${p.qty}</div></div><button class="text-btn" onclick="removeCart('${p.id}')">移除</button></div>`).join(''):'<div class="small" style="padding:22px;text-align:center">购物袋还是空的，去商城看看吧。</div>';$('#cartTotal').textContent='合计 ¥'+cart.reduce((a,b)=>a+b.price*b.qty,0)}
+function closeCart(){$('#cartModal').classList.remove('show')}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);openCart();updateCartCount()}
+function checkoutDemo(){if(!cart.length)return toast('购物袋为空');closeCart();openCheckout()}
+function addBubble(t,type='ai',extra){if(!t&&!(extra&&extra.image))return null;let d=document.createElement('div');d.className='bubble '+type;if(extra&&extra.image){let img=document.createElement('img');img.className='chat-image-preview';img.src=extra.image;img.alt=extra.alt||'对话中的图片';d.appendChild(img)}if(t){let s=document.createElement('div');s.textContent=t;d.appendChild(s)}($('#chatLog')).appendChild(d);const log=$('#chatLog');if(log)log.scrollTop=log.scrollHeight;return d}
+function addChatCard(html){let b=document.createElement('div');b.className='chat-card';b.innerHTML=html;($('#chatLog')).appendChild(b);const log=$('#chatLog');if(log)log.scrollTop=log.scrollHeight;return b}
+function quickChat(t){$('#chatInput').value=t;sendChat()}
+let pendingCard='';
+function replyFor(q){pendingCard='';let r='我会先从你的衣橱里找能直接穿的单品，再按场景、天气和预算决定要不要新买。你也可以补一张商品图或全身照，我按图往下说。';if(/值得买|购买|要不要买|值不值|下单|风衣|连衣裙|商品/.test(q)){r='购买判断先看三件事：和衣橱是否重复、未来两周能不能穿到两次以上、尺码和退货是否稳妥。以你现在的衣橱，灰色外搭已经有「灰色宽松西装」，再买同色短外套要确认版型差得够不够。面料成分、肩线和实拍评价过关再下单。';pendingCard='<b style="font-size:11px">购买决策卡</b><div class="decision-line"><span>和现有衣橱</span><b>灰色外搭已有 1 件</b></div><div class="decision-line"><span>建议</span><b>先对比，不急着买</b></div><div class="decision-line"><span>若要买，先核对</span><b>成分 / 尺码 / 退货</b></div><button class="btn secondary" onclick="go(\'mall\')">去商城看类似单品</button>'}else if(/约会|搭|穿搭|出门/.test(q)){r='周六约会可以不新买。上身用衣橱里的奶油白针织开衫，下身深灰百褶短裙，鞋用黑色长筒靴，包换棕色单肩包。整体是温柔学院，不是甜妹。22℃ 不用再加厚外套；要是店里空调低，把灰色宽松西装搭在肩上。';pendingCard='<b style="font-size:11px">已整理一套可直接穿的搭配</b><p>奶油白针织开衫 + 深灰百褶短裙 + 黑色长筒靴。全部来自你的衣橱。</p><button class="btn secondary" onclick="go(\'generator\')">去生成上身效果</button>'}else if(/缺少|缺口|缺口|衣柜/.test(q)){r='你已经有针织、短裙、牛仔裤、西装、靴子和单肩包。真正缺的是：一件能防小雨的轻外套，一双不用换靴也能通勤的鞋。配饰先别成套买，珍珠项链比再买一只包更补得上。';pendingCard='<b style="font-size:11px">衣橱缺口 · 按使用频率</b><div class="decision-line"><span>优先</span><b>防雨薄外套、通勤鞋</b></div><div class="decision-line"><span>可以等等</span><b>第二只包、亮色连衣裙</b></div><button class="btn secondary" onclick="go(\'wardrobe\')">回衣橱核对</button>'}else if(/旅行|成都|行李|出差/.test(q)){r='4 天旅行用胶囊就够：2 件上装、2 件下装、1 件外套、1 双好走的鞋。牛仔裤和短裙互换，针织和衬衫互换，外套只带灰色宽松西装或一件防雨壳。鞋子别带长筒靴当主力，车站和雨天会累。'}else if(/婚礼|宾客|正式/.test(q)){r='室内酒店婚礼走低饱和：避免纯白、大亮片和比主角更亮的颜色。你可以穿垂感长裤配奶油色短款针织，或一条长度过膝的裙子。首饰只留一条细项链。'}else if(/显高|腿|比例|紧身/.test(q)){r='不想穿紧身也可以显比例。优先高腰下装，上衣塞进前摆一点，外套长度停在胯骨附近，别盖住臀线。鞋用裸感或深色，裤脚盖住鞋面一点。生成时可以写「自然显高，不改变真实体型」。'}return r}
+function sendChat(){let q=$('#chatInput').value.trim();let file=pendingAttachment instanceof File?pendingAttachment:null;let label=file?null:pendingAttachment;if(!q&&!file&&!label)return;if(file){addBubble(q||'请帮我看这张图：怎么搭，以及值不值得买。','user',{image:URL.createObjectURL(file),alt:file.name||'用户上传的图片'})}else if(label){addBubble((q?q+'\n':'')+'附图：'+label,'user')}else addBubble(q,'user');$('#chatInput').value='';pendingAttachment=null;$('#mediaPicker')?.classList.remove('show');setTimeout(()=>{if(file||label||/图|照片|实拍|截图/.test(q)){addBubble('图我按演示识别来看：主体是一件可外穿的单品。我先对你衣橱里的奶油白针织、深灰短裙、浅蓝牛仔裤、灰色宽松西装和黑色长筒靴做搭配，再决定要不要买。同色外搭你已经有西装，只有版型、面料或使用场景明显不同才值得下单。下单前核对成分、尺码表和 7 天退货。','ai');addChatCard('<b style="font-size:11px">看图决策 · 演示</b><div class="decision-line"><span>搭配</span><b>可与针织 / 牛仔裤 / 短裙复用</b></div><div class="decision-line"><span>重复度</span><b>灰色外搭已有西装</b></div><div class="decision-line"><span>结论</span><b>能搭，但先别急着买</b></div><button class="btn secondary" onclick="go(\'mall\')">去商城核对同款</button>');return}addBubble(replyFor(q),'ai');if(pendingCard){addChatCard(pendingCard);pendingCard=''}},380)}
+function toggleMedia(){$('#mediaPicker').classList.toggle('show')}
+let voicePressTimer=null,voiceRecording=false,voiceDidHold=false;
+function voiceTap(e){if(voiceDidHold){voiceDidHold=false;return}let h=$('#voiceHint');h.style.display='block';h.textContent='长按录音，说话后松开发送';clearTimeout(window.__voiceHintTimer);window.__voiceHintTimer=setTimeout(()=>h.style.display='none',2600)}
+function startVoicePress(e){e.preventDefault();voiceDidHold=false;voicePressTimer=setTimeout(()=>{voiceDidHold=true;voiceRecording=true;$('#micButton').classList.add('recording');$('#voiceHint').style.display='block';$('#voiceHint').classList.add('recording');$('#voiceHint').innerHTML='<span>正在录音</span><span class="voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>松开发送</span>';if(navigator.vibrate)navigator.vibrate(25)},260)}
+function endVoicePress(e){if(voicePressTimer){clearTimeout(voicePressTimer);voicePressTimer=null}if(voiceRecording){voiceRecording=false;$('#micButton').classList.remove('recording');$('#voiceHint').classList.remove('recording');$('#voiceHint').textContent='语音已发送（演示）';addBubble('🎙 语音消息（演示录音）','user');addBubble('已收到语音消息。正式版将在松开后上传音频并调用语音识别，再将识别文本交给搭配顾问。','ai');clearTimeout(window.__voiceHintTimer);window.__voiceHintTimer=setTimeout(()=>$('#voiceHint').style.display='none',1800)}}
+function hideVoiceHint(){if(!voiceRecording)$('#voiceHint').style.display='none'}
 
-const slotMeta={
- head:{name:'头部 / 帽子',emoji:'🎩',cats:['hat']},
- ears:{name:'耳部 / 耳饰',emoji:'💎',cats:['jewelry']},
- neck:{name:'颈部 / 项链',emoji:'📿',cats:['jewelry']},
- outer:{name:'外搭 / 外套',emoji:'🧥',cats:['outer']},
- waist:{name:'腰部 / 腰带',emoji:'〰️',cats:['accessory']},
- wrist:{name:'手腕 / 手链',emoji:'✨',cats:['jewelry']},
- bag:{name:'手持 / 包包',emoji:'👜',cats:['bag']},
- shoes:{name:'脚部 / 鞋履',emoji:'👞',cats:['shoes']}
-};
+function showKeyboardDemo(){if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)return;$('#app').classList.add('kb-open');$('#keyboardDemo')?.classList.add('show');$('#voiceHint').style.display='none';setTimeout(scrollChatBottom,40)}
+function hideKeyboardDemo(){$('#app')?.classList.remove('kb-open','native-kb');$('#keyboardDemo')?.classList.remove('show');$('#keyboardDemo')?.classList.remove('num-mode')}
+function typeDemoKey(key){let input=$('#chatInput');if(!input)return;if(key==null)input.value=input.value.slice(0,-1);else input.value+=key;input.focus();try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}}
+function toggleKeyboardMode(){let k=$('#keyboardDemo');if(!k)return;k.classList.toggle('num-mode');let b=k.querySelector('.kb-mode');if(b)b.textContent=k.classList.contains('num-mode')?'ABC':'123'}
+function onChatInputFocus(){hideVoiceHint();if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches){$('#app').classList.add('native-kb');syncNativeKeyboard&&syncNativeKeyboard()}else showKeyboardDemo()}
+function onChatInputBlur(){if(!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches))return;setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='chatInput')return;$('#app').classList.remove('native-kb')},120)}
+function syncNativeKeyboard(){const vv=window.visualViewport;if(!vv)return;const inset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);$('#app').style.setProperty('--kb-inset',inset+'px');if(window.matchMedia('(pointer:coarse)').matches&&document.activeElement&&document.activeElement.id==='chatInput'&&inset>40){$('#app').classList.add('native-kb');setTimeout(scrollChatBottom,30)}}
+function bindNativeKeyboard(){if(!window.visualViewport)return;window.visualViewport.addEventListener('resize',syncNativeKeyboard);window.visualViewport.addEventListener('scroll',syncNativeKeyboard);document.addEventListener('pointerdown',e=>{if(!$('#app').classList.contains('kb-open'))return;if(e.target.closest&&e.target.closest('#keyboardDemo,.chat-compose,#mediaPicker'))return;hideKeyboardDemo()})}
+function attachDemo(label){pendingAttachment=null;$('#mediaPicker').classList.remove('show');const samples={
+'衣橱单品':{text:'这是我衣橱里的奶油色流苏罩衫，领口是 V，下摆有穗。周末还能怎么搭？',image:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=640&q=80',alt:'衣橱单品 · 奶油色流苏罩衫',reply:'照片里是宽松的奶油色罩衫，不是贴身开衫。穗子决定了它更适合周末：里面穿一件简单内搭，下身用浅蓝直筒牛仔裤，把穗子留在大腿前侧。深灰短裙也能压，但靴筒别和穗子打架。它已经在衣橱里，不用再买第二件奶油针织。'},
+'商品截图':{text:'我截了一件焦糖色拉链夹克，短款，袖口是罗纹。帮我做搭配，并判断要不要买。',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=640&q=80',alt:'商品截图 · 焦糖色飞行员夹克',reply:'截图是一件焦糖色短款飞行员夹克：拉链、罗纹袖口、长度大概到胯上。它和灰色宽松西装不重复，一个是正装轮廓，一个是周末。最好的搭配是浅蓝牛仔裤加一件浅色内搭，棕色单肩包能把焦糖色接住。深灰百褶裙会和这件夹克抢，不建议同穿。369 如果只为了周末，先别买，通勤鞋更缺。'},
+'穿搭灵感':{text:'我想参考这身的比例：短上衣配长裤，但不要买一套亮黄色。',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=640&q=80',alt:'穿搭灵感 · 短上衣与长裤',reply:'这张图真正能学的是比例：上衣在腰上结束，裤子从腰线垂下去，颜色整身只有一个。你不必买黄色卫衣。用奶油色罩衫或针织做短上装，下身浅蓝直筒牛仔裤，鞋保持深色。一套亮黄会非常挑场合，不进你的补货清单。'},
+'尺码参考':{text:'我卡在 S 和 M 之间，这种版型怎么选？',image:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=640&q=80',alt:'尺码参考 · 连衣裙',reply:'肩线和胸围优先。修身裙选能扣上、抬手不绷的那一档；外套可以留一点叠穿余量。演示建议：贴身裙选平时尺码，外搭选大一号。不确定就选支持 7 天退货的渠道。'}
+};const s=samples[label]||{text:'已选择：'+label,reply:'素材已加入。告诉我你更在意搭配、尺码还是要不要买。'};addBubble(s.text,'user',s.image?{image:s.image,alt:s.alt}:null);setTimeout(()=>{addBubble(s.reply,'ai');if(label==='商品截图')addChatCard('<b style="font-size:11px">购买决策 · 焦糖色夹克</b><div class="decision-line"><span>搭配</span><b>牛仔裤 + 浅色内搭 + 棕色包</b></div><div class="decision-line"><span>和灰色西装</span><b>不重复，场景不同</b></div><div class="decision-line"><span>结论</span><b>能搭，但排在通勤鞋后面</b></div><button class="btn secondary" onclick="go(\'mall\')">去商城核对预算</button>')},360)}
+function attachFile(input){let fs=[...(input.files||[])];if(!fs.length)return;pendingAttachment=fs[0];$('#mediaPicker').classList.remove('show');$('#chatInput').focus();toast('图片已附上，补一句需求后发送')}
+function selectPlan(el,name,price){$$('.plan').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selectedPlan=name}
+function confirmPlan(){toast('已选择'+selectedPlan+'（演示），尚未接入真实支付')}
 
-let selectedGarments=['w1','w2','w3'];
-let addedProducts={};
-let activeSlot='neck';
-let mallCategory='all';
-let lastLinkProduct=null;
-let currentPage='home';
+let addresses=[
+{id:'a1',name:'林间来信',phone:'138****2688',region:'上海市 / 徐汇区',detail:'漕溪北路 88 号 12 栋 502',isDefault:true},
+{id:'a2',name:'林女士',phone:'139****5102',region:'浙江省 / 杭州市 / 西湖区',detail:'文三路 188 号 2 单元 901',isDefault:false}
+];
+let orders=[
+{id:'VT20261201001',status:'已签收',date:'2026-12-01 14:32',deliveredAt:'2026-12-03T13:42:00',carrier:'顺丰速运',items:[{...products[4],qty:1}],total:369,pay:'支付宝',tracking:'SF1234567890',steps:['商家已发货 · 12月01日 16:20','快件到达上海转运中心 · 12月02日 03:10','派送中 · 12月03日 09:15','已签收 · 12月03日 13:42'],address:{...addresses[0]},paidAmount:369,shipping:0,paidAt:'2026-12-01 14:32',trackingEvents:[{status:'已签收',text:'已签收，感谢使用顺丰速运',location:'上海市徐汇区',time:'2026-12-03 13:42',description:'快件已由本人签收，如有疑问请联系派件员'},{status:'派送中',text:'派送中，快递员正在为您派件',location:'上海市徐汇区',time:'2026-12-03 09:15',description:'快件已到达派送网点，正在安排派送'},{status:'运输中',text:'快件到达上海转运中心',location:'上海市',time:'2026-12-02 03:10',description:'快件已完成分拣，发往下一站'},{status:'已揽收',text:'商家已发货，等待揽收',location:'杭州市',time:'2026-12-01 16:20',description:'快递员已揽收包裹'}]},
+{id:'VT20261128008',status:'运输中',date:'2026-11-28 10:05',carrier:'圆通速递',items:[{...products[0],qty:1},{...products[2],qty:1}],total:368,pay:'微信支付',tracking:'YT9876543210',address:{...addresses[1]},paidAmount:368,shipping:0,paidAt:'2026-11-28 10:05',steps:['商家已发货 · 11月28日 15:20','到达杭州分拨中心 · 11月29日 02:15','运输中，预计明日送达 · 12月03日 08:30'],trackingEvents:[{status:'运输中',text:'快件运输中，预计近期送达',location:'浙江省杭州市',time:'2026-12-03 08:30',description:'包裹正在发往目的地网点'},{status:'运输中',text:'到达杭州分拨中心',location:'浙江省杭州市',time:'2026-11-29 02:15',description:'快件已到达分拨中心，等待下一程转运'},{status:'已揽收',text:'商家已发货，快递员已揽收',location:'浙江省杭州市',time:'2026-11-28 15:20',description:'包裹已揽收，正在发往分拨中心'}]}
+];
+let checkoutAddressId='a1',editingAddressId=null,activeReturnOrderId=null,activeDetailOrderId=null;
+function renderAddresses(){let el=$('#addressList');if(!el)return;el.innerHTML=addresses.map(a=>`<div class="address-card ${a.isDefault?'default':''}"><div class="row"><b>${a.name}　${a.phone}</b>${a.isDefault?'<span class="pill green">默认地址</span>':''}</div><p>${a.region} ${a.detail}</p><div class="row" style="margin-top:10px"><button class="text-btn" onclick="editAddress('${a.id}')">编辑</button><button class="text-btn" onclick="setDefaultAddress('${a.id}')">设为默认</button><button class="text-btn" onclick="deleteAddress('${a.id}')">删除</button></div></div>`).join('')||'<div class="card pad small">暂无地址，请新增收货地址。</div>'}
+function openAddressEditor(){editingAddressId=null;$('#addressModalTitle').textContent='新增收货地址';['addrName','addrPhone','addrRegion','addrDetail'].forEach(id=>$('#'+id).value='');$('#addrDefault').checked=false;$('#addressModal').classList.add('show')}
+function editAddress(id){let a=addresses.find(x=>x.id===id);if(!a)return;editingAddressId=id;$('#addressModalTitle').textContent='编辑收货地址';$('#addrName').value=a.name;$('#addrPhone').value=a.phone;$('#addrRegion').value=a.region;$('#addrDetail').value=a.detail;$('#addrDefault').checked=a.isDefault;$('#addressModal').classList.add('show')}
+function closeAddressEditor(){$('#addressModal').classList.remove('show')}
+function saveAddress(){let name=$('#addrName').value.trim(),phone=$('#addrPhone').value.trim(),region=$('#addrRegion').value.trim(),detail=$('#addrDetail').value.trim();if(!name||!phone||!region||!detail)return toast('请完整填写收货信息');let obj={id:editingAddressId||'a'+Date.now(),name,phone,region,detail,isDefault:$('#addrDefault').checked};if(obj.isDefault)addresses.forEach(a=>a.isDefault=false);if(editingAddressId)addresses=addresses.map(a=>a.id===editingAddressId?obj:a);else addresses.push(obj);if(!addresses.some(a=>a.isDefault))addresses[0].isDefault=true;renderAddresses();closeAddressEditor();toast('地址已保存（本地演示）')}
+function setDefaultAddress(id){addresses.forEach(a=>a.isDefault=a.id===id);renderAddresses();toast('默认地址已更新')}
+function deleteAddress(id){if(addresses.length===1)return toast('至少保留一个收货地址');addresses=addresses.filter(a=>a.id!==id);if(!addresses.some(a=>a.isDefault))addresses[0].isDefault=true;renderAddresses()}
+function openCheckout(){checkoutAddressId=(addresses.find(a=>a.isDefault)||addresses[0]).id;renderCheckout();$('#checkoutModal').classList.add('show')}
+function renderCheckout(){let total=cart.reduce((a,b)=>a+b.price*b.qty,0);$('#checkoutSummary').innerHTML=cart.map(p=>`<div class="order-line"><img src="${p.img}"><div style="flex:1"><b style="font-size:11px">${p.name}</b><div class="small">¥${p.price} × ${p.qty}</div></div><b class="small">¥${p.price*p.qty}</b></div>`).join('');let a=addresses.find(x=>x.id===checkoutAddressId)||addresses[0];$('#checkoutAddress').innerHTML=a?`<b>${a.name}　${a.phone}</b><p>${a.region} ${a.detail}</p>`:'暂无地址，请先新增';$('#checkoutAddressSelect').innerHTML=addresses.map(x=>`<option value="${x.id}" ${x.id===checkoutAddressId?'selected':''}>${x.name} · ${x.phone} · ${x.region} ${x.detail}</option>`).join('');$('#checkoutTotal').textContent='¥'+total}
+function chooseCheckoutAddress(){document.getElementById('checkoutAddressSelect').focus()}
+function closeCheckout(){$('#checkoutModal').classList.remove('show')}
+function submitDemoOrder(){if(!cart.length)return toast('购物袋为空');let pay=document.querySelector('input[name="payMethod"]:checked')?.value||'支付宝';let order={id:'VT'+Date.now(),status:'待发货',date:new Date().toLocaleString('zh-CN'),items:cart.map(x=>({...x})),total:cart.reduce((a,b)=>a+b.price*b.qty,0),pay,paidAmount:cart.reduce((a,b)=>a+b.price*b.qty,0),shipping:0,paidAt:new Date().toLocaleString('zh-CN'),tracking:'暂无',carrier:'待商家发货',steps:['订单已支付，等待商家发货'],address:addresses.find(a=>a.id===checkoutAddressId)};orders.unshift(order);cart=[];updateCartCount();closeCheckout();showPaymentResult(true,order)}
+function simulatePaymentFailure(){closeCheckout();showPaymentResult(false,null)}
+function showPaymentResult(ok,order){$('#paymentResultIcon').textContent=ok?'✓':'!';$('#paymentResultTitle').textContent=ok?'支付成功':'支付失败';$('#paymentResultText').textContent=ok?`订单 ${order.id} 已创建，支付方式：${order.pay}。演示环境未发生真实扣款。`:'模拟支付未完成，订单未创建，购物袋商品已保留。你可以重新发起结算。';$('#paymentResultModal').classList.add('show');if(ok)renderOrders()}
+function closePaymentResult(){$('#paymentResultModal').classList.remove('show')}
+function renderOrders(){let el=$('#orderList');if(!el)return;el.innerHTML=orders.map(o=>`<div class="order-card"><div class="row"><b style="font-size:11px">订单号 ${o.id}</b><span class="order-status">${o.status}</span></div><div class="small" style="margin:5px 0 8px">${o.date} · ${o.pay}</div>${o.items.map(p=>`<div class="order-line"><img src="${p.img}"><div style="flex:1"><b style="font-size:11px">${p.name}</b><div class="small">¥${p.price} × ${p.qty}</div></div></div>`).join('')}<div class="row" style="padding-top:10px"><b class="price">实付 ¥${o.total}</b><span class="small">${o.tracking==='暂无'?'待揽收':'物流单号 '+o.tracking}</span></div><div class="row" style="margin-top:10px"><button class="btn secondary" onclick="showOrderDetail('${o.id}')">订单详情</button><button class="btn outline" onclick="showTracking('${o.id}')">查看物流</button></div>${o.returnStatus?`<div class="small" style="margin-top:8px;color:var(--orange)">售后状态：${o.returnStatus}</div>`:''}</div>`).join('')}
+function showTracking(id){let o=orders.find(x=>x.id===id);if(!o)return;$('#trackingOrderNo').textContent='订单 '+id;let carrier=o.carrier||'承运商信息待更新';let track=o.tracking==='暂无'?'暂未生成运单号':(o.tracking||'暂未生成运单号');let events=o.trackingEvents?o.trackingEvents.slice():o.steps.map(x=>({text:x,time:'',location:'',description:''})).reverse();let latest=events[0];$('#trackingContent').innerHTML=`<div class="tracking-carrier"><div style="font-size:25px">🚚</div><div style="flex:1;min-width:0"><b style="font-size:12px">${carrier}</b><div class="small">运单号：${track}</div><div class="small">${latest?.status||o.status} · ${latest?.time||'等待物流更新'}</div></div><button class="text-btn" onclick="copyTracking('${o.tracking||''}')">复制</button></div><div class="card pad" style="box-shadow:none;margin-bottom:13px"><div class="row"><b style="font-size:11px">最新物流状态</b><span class="pill ${o.status==='已签收'?'green':''}">${o.status}</span></div><div style="font-size:12px;font-weight:700;margin-top:7px">${latest?.text||'暂无物流节点'}</div><div class="small" style="margin-top:4px">${latest?.location||'物流服务商暂未返回地点信息'}</div></div><div class="row"><b style="font-size:12px">物流历史轨迹</b><span class="small">共 ${events.length} 条更新</span></div><div class="tracking-timeline">${events.map((e,i)=>`<div class="tracking-event ${i===0?'latest':''}"><b>${e.text||e.status||'物流状态更新'}</b>${e.location?`<div class="small">${e.location}</div>`:''}${e.description?`<div class="small">${e.description}</div>`:''}${e.time?`<time>${e.time}</time>`:''}</div>`).join('')||'<p>暂无物流轨迹，商家发货后将更新。</p>'}</div><p class="small">以上为原型内置模拟数据，非真实快递接口回传。正式接入后应按服务商原始响应展示节点状态、时间、地点、描述及异常信息。</p>`;$('#trackingModal').classList.add('show')}
+function copyTracking(value){if(value&&value!=='暂无'&&navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('运单号已复制')).catch(()=>toast('请手动复制运单号'))}else toast('暂无可复制的运单号')}
+function closeTracking(){$('#trackingModal').classList.remove('show')}
+function canApplyReturn(o){if(!o||o.status!=='已签收'||o.returnStatus)return false;let d=o.deliveredAt?new Date(o.deliveredAt):new Date(o.date);if(Number.isNaN(d.getTime()))return false;let elapsed=Date.now()-d.getTime();return elapsed>=0&&elapsed<=7*24*60*60*1000}
+function showOrderDetail(id){let o=orders.find(x=>x.id===id);if(!o)return;activeDetailOrderId=id;let a=o.address||addresses.find(x=>x.id===o.addressId)||null;let eligible=canApplyReturn(o);$('#detailOrderNo').textContent='订单号 '+o.id;$('#orderDetailContent').innerHTML=`<div class="row"><b style="font-size:13px">订单状态</b><span class="order-status">${o.status}</span></div><div class="detail-section"><div class="detail-label">商品信息</div>${o.items.map(p=>`<div class="order-line"><img src="${p.img}"><div style="flex:1"><b style="font-size:11px">${p.name}</b><div class="small">¥${p.price} × ${p.qty}</div></div><b class="small">¥${p.price*p.qty}</b></div>`).join('')}</div><div class="detail-section"><div class="detail-label">支付信息</div><div class="detail-total"><span>商品金额</span><b>¥${o.total}</b></div><div class="detail-total"><span>运费</span><b>¥${o.shipping||0}</b></div><div class="detail-total"><span>实付款</span><b class="price">¥${o.paidAmount??o.total}</b></div><div class="detail-total"><span>支付方式</span><b>${o.pay||'未支付'}</b></div><div class="detail-total"><span>支付时间</span><b>${o.paidAt||o.date}</b></div></div><div class="detail-section"><div class="detail-label">收货地址</div>${a?`<b style="font-size:11px">${a.name}　${a.phone}</b><p style="margin:5px 0 0">${a.region} ${a.detail}</p>`:'<p>暂无收货地址记录</p>'}</div><div class="detail-section"><div class="row"><div><div class="detail-label">物流信息</div><b style="font-size:11px">${o.carrier||'物流信息待更新'} · ${o.tracking||'待生成运单'}</b></div><button class="text-btn" onclick="closeOrderDetail();showTracking('${o.id}')">查看完整物流 ›</button></div><p style="margin:6px 0 0">${o.steps?.[o.steps.length-1]||'等待物流更新'}</p></div><div class="detail-section"><div class="detail-label">售后服务</div>${o.returnStatus?`<p style="color:var(--orange);margin:0">${o.returnStatus}</p>`:eligible?'<p style="margin:0">当前订单符合演示退货条件，可在此发起申请。</p>':'<p style="margin:0">当前订单暂不支持申请退货：仅已签收且在签收后 7 天内、未发起售后的订单可申请。</p>'}<div class="detail-actions"><button class="btn secondary" onclick="closeOrderDetail();showTracking('${o.id}')">查看物流</button><button class="btn ${eligible?'primary':'tertiary'}" ${eligible?'':'disabled'} onclick="openReturn('${o.id}')">${o.returnStatus?'售后处理中':'申请退货'}</button></div></div>`;$('#orderDetailModal').classList.add('show')}
+function closeOrderDetail(){$('#orderDetailModal').classList.remove('show')}
+function openReturn(id){let o=orders.find(x=>x.id===id);if(!o)return;if(!canApplyReturn(o))return toast('当前订单不符合退货条件');activeReturnOrderId=id;$('#returnOrderText').textContent='订单 '+id+' · 已签收且在 7 天申请期内。提交后将进入售后审核（演示）。';$('#orderDetailModal').classList.remove('show');$('#returnModal').classList.add('show')}
+function closeReturnModal(){$('#returnModal').classList.remove('show')}
+function submitReturn(){let o=orders.find(x=>x.id===activeReturnOrderId);if(!o)return;if(!canApplyReturn(o))return toast('订单状态已变化，当前不可申请退货');o.returnReason=$('#returnReason').value;o.returnNote=$('#returnNote').value.trim();o.returnStatus='已提交申请：'+o.returnReason;o.status='售后处理中';renderOrders();closeReturnModal();toast('退货申请已提交（演示）');if(activeDetailOrderId===o.id)showOrderDetail(o.id)}
+function replayOnboarding(){onStep=0;paintOnboard();$('#onboarding').classList.add('show')}
+function scrollChatBottom(){const log=$('#chatLog');if(log)log.scrollTo({top:log.scrollHeight,behavior:'smooth'})}
+function scrollChatTop(){const log=$('#chatLog');if(log)log.scrollTo({top:0,behavior:'smooth'})}
+function openChatSession(id){window.__chatJump=id;go('chat')}
+const CHAT_ARCHIVE=[
+{title:'周末约会怎么穿',meta:'昨天 16:24 · 约会 · 预算 300 内',turns:[
+{role:'user',text:'周六下午约在梧桐区的咖啡店，大概 22℃，想温柔一点但不要太甜。预算 300 以内，最好用我已经有的衣服。'},
+{role:'ai',text:'不用新买。上身直接穿衣橱里的奶油白针织开衫，下身深灰百褶短裙，鞋用黑色长筒靴，包背棕色单肩包。颜色只有奶油、深灰和黑，温柔但不是甜妹。22℃ 把开衫当外层就够，灰色宽松西装留在家里。'},
+{role:'user',text:'短裙会不会太学生气？我想看起来像约了会，不是去上课。'},
+{role:'ai',text:'把学生气拿掉的是鞋和配饰，不是换掉短裙。长筒靴把小腿线条收住，包换成棕色而不是帆布。头发别发卡，项链如果要戴，只留一条细的。口红用豆沙，不要粉色。'},
+{role:'user',text:'那要是店里空调很冷呢？我想把方案固定下来，最好能看到上身效果。'},
+{role:'ai',text:'冷的话不要再套一件厚针织，把灰色宽松西装披在肩上，进门再脱。这样裙长还是露得出来。我按这套给你整理好了，可以直接去生成。',card:'<b style="font-size:11px">约会方案 · 全部来自衣橱</b><div class="decision-line"><span>上装</span><b>奶油白针织开衫</b></div><div class="decision-line"><span>下装 / 鞋</span><b>深灰百褶短裙 · 黑色长筒靴</b></div><div class="decision-line"><span>新购买</span><b>¥0，不必下单</b></div><p>空调冷时把灰色宽松西装披肩，不扣扣子。</p><button class="btn secondary" onclick="go(\'generator\')">去生成这套穿搭</button>'}
+]},
+{title:'店内实拍：短外套怎么搭、要不要买',meta:'昨天 19:06 · 看图搭配 · 购买决策',turns:[
+{role:'user',text:'我在店里看中这件焦糖色飞行员夹克，拉链、罗纹袖口，长度到胯上，标价 369。帮我看看和衣柜里的衣服怎么搭，到底值不值得买。',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=720&q=80',alt:'用户在店里拍摄的焦糖色飞行员夹克'},
+{role:'ai',text:'照片里是焦糖色短款飞行员夹克，不是风衣：金属拉链、罗纹袖口和下摆，衣长停在胯上，手臂是微微蓬起的。和你衣橱可以这样搭：\n1. 夹克 + 浅色内搭 + 浅蓝直筒牛仔裤，这是最顺的一套，棕色单肩包颜色刚好接上。\n2. 夹克单穿，里面少一层，周末逛街。\n3. 不要配深灰百褶短裙。裙摆和罗纹下摆会挤在同一截，比例发堵。\n它和灰色宽松西装不重复：西装是通勤轮廓，这件是周末。所以不是“已经有一件灰的就别买”，而是“外搭名额还要不要再给周末留一件”。'},
+{role:'user',text:'店员说今天减 40。我周末多，会不会比西装更好穿？裙子那天也能套上吗？'},
+{role:'ai',text:'周末确实比西装好穿，因为你可以拉链半开，里面一件浅色就够，不用披着。裙子那天不要硬套：这件下摆是收口的罗纹，压在短裙上会把腰线吃掉。减 40 之后大约 329，仍然高于你说的 300。它解决的是“周末想要一件有颜色的短外套”，不是没衣服。\n今天先不买。先确认面料是不是会响的涂层尼龙、能不能擦洗、肩线会不会顶。你真正每周都缺的是能走路的鞋，不是第三件外套。'},
+{role:'user',text:'如果以后买，尺码我选平时的 M 还是加大？我不要紧。'},
+{role:'ai',text:'外套按你平时的 M 买即可，不要为了“松”直接跳到 L，短外套一大，肩线会掉下去，搭配短裙会显矮。你要的松量来自里面少穿一件厚毛衣，不是来自买大一号。能退就保留吊牌，回家叠一次针织试试抬手。',card:'<b style="font-size:11px">购买决策 · 焦糖色飞行员夹克 ¥369</b><div class="decision-line"><span>最好的搭配</span><b>浅色内搭 + 牛仔裤 + 棕色包</b></div><div class="decision-line"><span>不要这样搭</span><b>深灰短裙、长筒靴同场</b></div><div class="decision-line"><span>和灰色西装</span><b>不重复</b></div><div class="decision-line"><span>今天</span><b>先不买，钱留给鞋</b></div><button class="btn secondary" onclick="go(\'mall\')">去商城看更该买的单品</button>'}
+]},
+{title:'商品截图：碎花裙适不适合下单',meta:'前天 21:18 · 商品图 · 购买决策',turns:[
+{role:'user',text:'这是商城里的法式碎花连衣裙，259。图上是白底红花、裹身、侧边有开衩，长度到小腿。我约会想有一条裙子，会不会和深灰短裙重复？',image:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=720&q=80',alt:'用户发来的白底碎花裹身裙截图'},
+{role:'ai',text:'不重复。深灰百褶短裙是日常，这条是白底红花的裹身裙，一件就能出门。开衩在侧面，坐下和上台阶要注意，不适合见客户，适合约会和度假。热的时候单穿，凉的时候外面加你的奶油色罩衫或针织，不要再买图里那种草编圆包，用你的棕色单肩包把花色收回来。'},
+{role:'user',text:'我上半身普通、腿不算长。碎花会不会显胖，又显矮？'},
+{role:'ai',text:'这张图的花是散在白底上的，比大块印花安全。裹身有腰线，但不等于紧身衣。开衩会露出一截腿，配细高跟会更长，也更挑场合；你现有的靴子会把这股度假感压掉。鞋用浅色或裸色中跟，包只用棕色。不要把图里的草编包一起买。'},
+{role:'user',text:'那买不买？我这个月还想留钱给通勤鞋。'},
+{role:'ai',text:'先买通勤鞋，裙子排队。这条白底裹身裙适合约会和拍照，一个月大概两次；鞋一周能穿五次。259 可以等你确认开衩不会过高、腰封不勒，再下单。现在买会挤掉更缺的鞋。',card:'<b style="font-size:11px">购买决策 · 白底碎花裹身裙 ¥259</b><div class="decision-line"><span>和短裙</span><b>不重复，一个日常一个约会</b></div><div class="decision-line"><span>搭配</span><b>棕色包，不要草编包；外加罩衫</b></div><div class="decision-line"><span>注意</span><b>侧开衩，不适合见客户</b></div><div class="decision-line"><span>结论</span><b>适合你，但排在鞋后面</b></div><button class="btn secondary" onclick="go(\'mall\')">先去看鞋，再看这条裙子</button>'}
+]},
+{title:'全身照：这套亮黄要不要买',meta:'前天 08:42 · 全身照 · 购买决策',turns:[
+{role:'user',text:'试衣间拍的。短款亮黄连帽卫衣，同色束脚裤，白尖头靴。周末出去玩想要这种精神，要不要成套买？',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=720&q=80',alt:'用户在试衣间拍摄的亮黄卫衣套装'},
+{role:'ai',text:'照片里是一整套饱和的亮黄：上衣在腰上截断，裤子从腰线落到鞋面，白靴把下半身切出来。比例是好看的，颜色非常挑人和场合。见朋友、拍照、晴天户外可以；通勤、见客户、室内婚礼都不行。\n和你衣橱几乎对不上。奶油色罩衫、灰色西装、深灰短裙放在这套旁边都会被黄吃掉。能留下的只有“短上衣 + 长裤”这个比例，不是这个颜色。'},
+{role:'user',text:'如果只买上衣，下面配我的牛仔裤呢？白靴我没有。'},
+{role:'ai',text:'只买上衣会变成一件很难搭配的亮黄卫衣：你的牛仔裤是浅蓝，肩上再没有第二件能压住它的外套。白靴是这张图的提亮，没有白靴，黄裤子会一直拖到地上。两件一起买更贵，也更不常用。'},
+{role:'user',text:'那我怎么得到类似的精神，又不买黄色？'},
+{role:'ai',text:'用你已经有的：浅色短上衣塞进或不塞进浅蓝牛仔裤，腰线露出来一点点，鞋用干净的深色而不是白靴。精神来自腰线和高饱和只留在小地方，比如包或口红，不来自一整套黄。这套今天的结论是不买。',card:'<b style="font-size:11px">购买决策 · 亮黄卫衣套装</b><div class="decision-line"><span>照片里</span><b>短款卫衣 + 束脚裤 + 白靴</b></div><div class="decision-line"><span>能学的</span><b>腰线以上截断，裤子拉长</b></div><div class="decision-line"><span>结论</span><b>不买，颜色和衣橱不合</b></div><button class="btn secondary" onclick="go(\'generator\')">用现有衣服生成近似比例</button>'}
+]},
+{title:'成都四天，箱子怎么收',meta:'3 天前 · 旅行胶囊衣橱',turns:[
+{role:'user',text:'下周三去成都 4 天，白天 16 到 22℃，预报有一场雨。我不想拎很大的箱子，尽量用现有的衣服搭出能换的三套。'},
+{role:'ai',text:'带这些就够，别再加：\n上装：奶油白针织开衫，再加一件你平时的基础 T 或衬衫（若只有开衫，就让它和西装内搭轮流）。\n下装：浅蓝直筒牛仔裤、深灰百褶短裙。\n外搭：灰色宽松西装。下雨另塞一把伞，不值得为这一场雨新买大衣。\n鞋：一双能走的。长筒靴占箱子还磨脚，除非你晚上有饭局再另装鞋袋。\n包：棕色单肩包当随身，箱子里不要再带第二只。'},
+{role:'user',text:'帮我排成每天穿什么，我怕到了又觉得没衣服。'},
+{role:'ai',text:'Day1 抵达：针织 + 牛仔裤 + 西装披肩，走路最多。\nDay2 城区：同一条牛仔裤，内搭换掉，西装正式穿上，像换了一套。\nDay3 若下雨：牛仔裤留下，针织外面西装扣上，裙装改天。\nDay4 返程或拍照：短裙 + 针织 + 长筒靴（如果它跟了你），这是唯一偏造型的一天。\n三套的差别来自下装和西装穿不穿，不是来自四件新衣服。'},
+{role:'user',text:'短裙在飞机上会不会不方便？'},
+{role:'ai',text:'飞机上穿牛仔裤，短裙放箱子。它是到达以后的第二套，不是旅途装。这样你也少一件“必须当天洗”的压力。'}
+]},
+{title:'衣橱缺口：先补哪一件',meta:'3 天前 · 衣橱盘点',turns:[
+{role:'user',text:'通勤和周末逛街都要兼顾。你帮我看现在这柜，哪些是真的缺，哪些是我想买而已。'},
+{role:'ai',text:'现在有的：奶油白针织、深灰短裙、黑色长筒靴、棕色单肩包、浅蓝牛仔裤、灰色宽松西装。结构是齐的，缺的是“脏一点的天气”和“脚”。\n真缺口只有两件：一件稍能防小雨的薄外套，一双不用换靴也能走一天的鞋。\n想买但不是缺口：第二条碎花裙、第二只腋下包、再一件奶油针织。这些都和现有角色重叠。'},
+{role:'user',text:'预算如果只够一件，买外套还是买鞋？'},
+{role:'ai',text:'买鞋。外套你还有西装顶着，下雨用伞就能过这个季节；鞋每周都在受罪的话，搭配建议都会落空。鞋选黑色、低跟、能配牛仔裤也能配短裙的乐福或类似款，别选只能配裙子的细跟。'},
+{role:'user',text:'配饰呢？空的时候总觉得少一块。'},
+{role:'ai',text:'空是因为你全身已经是中性色，缺一个小亮点，不是缺衣服。一条珍珠细链就够，耳饰如果买，选小圈，不要再买套装。手链和腰带先不动，它们解决不了你现在的缺口。',card:'<b style="font-size:11px">补货顺序</b><div class="decision-line"><span>第一件</span><b>黑色简约乐福鞋 · 约 ¥199</b></div><div class="decision-line"><span>第二件</span><b>防小雨薄外套</b></div><div class="decision-line"><span>可以等</span><b>碎花裙、第二只包</b></div><button class="btn secondary" onclick="go(\'mall\')">按这个顺序去商城</button>'}
+]},
+{title:'朋友的室内婚礼怎么穿',meta:'上周 · 宾客穿搭',turns:[
+{role:'user',text:'周六晚上市区酒店的婚礼，请柬写了 semi-formal。我不想穿成伴娘，也不想黑西装一站就是去上班。'},
+{role:'ai',text:'酒店室内、晚上、有灯光。避开三样：纯白、大面积亮片、比新娘更亮的印花。你的灰色宽松西装可以穿，但不要配牛仔裤。下身用垂感一点的深色，若只有短裙，就选深灰百褶，长度至少到大腿中段，再配长筒靴会偏夜店，靴换成低跟更像宾客。'},
+{role:'user',text:'我没有真正的礼服裤。短裙会不会不尊重？'},
+{role:'ai',text:'尊重看整洁和颜色，不看是不是礼服。短裙可以，但要把上身收干净：奶油白针织如果领口太软，就当内搭，外面一定有西装。首饰一条细项链，包用棕色但把闲置的挂件拿掉。口红比平时深半度就停。'},
+{role:'user',text:'对方父母会在。颜色上灰色是不是太丧？'},
+{role:'ai',text:'灰色在晚上是稳，不是丧。丧的是全黑加脏运动鞋。你这套有奶油白内搭，脸上会亮。如果还是担心，胸前只加那条珍珠项链，别再加彩色围巾。'}
+]},
+{title:'想显高，但不要紧身衣',meta:'上周 · 版型',turns:[
+{role:'user',text:'我不太穿紧身的。拍照总觉得腿短。有没有不勒、但看起来长一点的办法？用我有的衣服举例。'},
+{role:'ai',text:'用你的浅蓝直筒牛仔裤举例：腰线要到肚脐附近，不是垮在胯上。奶油白针织只把前摆塞进去一点，后摆可以放出来，这样既不紧，腰也有一条线。灰色西装长度如果盖过臀部最宽处，就披着不要穿袖，让腿从裙或裤的腰开始算。'},
+{role:'user',text:'短裙配长筒靴，是显高还是把腿切掉？'},
+{role:'ai',text:'靴和裙之间如果露出一截腿，又没有袜子衔接，就会切。要么裙摆接近靴筒，中间只留很短的肤色；要么裤脚盖住靴筒。你的深灰短裙若是大腿中部，配长筒靴要看靴有多高。宁可用牛仔裤把靴筒盖住，也不要留一截空白。'},
+{role:'user',text:'生成照片时我怕被拉腿、磨皮。'},
+{role:'ai',text:'可以写进要求：保留本人脸和体型，只调整服装和光线，不要拉长腿、不要细腰。显高交给衣服的腰线和颜色，不交给修图。'}
+]},
+{title:'店里这双高跟鞋要不要买',meta:'上周 · 看图 · 购买决策',turns:[
+{role:'user',text:'店里这双宝蓝色碎花缎面细高跟，尖头，我拍了正面和鞋底。好看，但我已经有靴子。要不要买？',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=720&q=80',alt:'用户拍摄的宝蓝色碎花缎面高跟鞋'},
+{role:'ai',text:'照片是一双宝蓝色缎面细高跟，鞋面有粉和红的碎花，尖头，跟很高。它不是靴子的替代，也填不上你通勤缺的那双走路鞋。能穿它的场合很窄：晚上、短时间、而且衣服必须让它当主角。你的深灰短裙、灰色西装、牛仔裤都会和这块蓝打架。唯一稍微能靠的是白底碎花裙，但两处碎花叠在一起会吵。'},
+{role:'user',text:'如果只在婚礼或生日穿一次呢？缎面会不会很难养？'},
+{role:'ai',text:'穿一次的鞋不值得现在买。缎面怕水和摩擦，下雨天、草地、酒店地毯边缘都不友好。婚礼宾客我们之前说了要低饱和，这双会比主角更抢。生日如果是你自己的，可以再考虑，但不是这个月。'},
+{role:'user',text:'那我脚上的缺口还是那双乐福？'},
+{role:'ai',text:'对。这双留下照片就好，不要下单。下一双鞋买黑色、低跟、能配牛仔裤和短裙的乐福。靴子继续留给出门想有一点高度的时候。',card:'<b style="font-size:11px">购买决策 · 宝蓝碎花高跟</b><div class="decision-line"><span>和衣橱</span><b>几乎没有能压住它的衣服</b></div><div class="decision-line"><span>使用次数</span><b>一年可能一两次</b></div><div class="decision-line"><span>结论</span><b>不买</b></div><div class="decision-line"><span>该买的鞋</span><b>黑色低跟乐福</b></div><button class="btn secondary" onclick="go(\'mall\')">去看黑色简约乐福鞋</button>'}
+]},
+{title:'配饰只想加一点点',meta:'5 天前 · 项链和耳饰',turns:[
+{role:'user',text:'衣服先不买了。商城里珍珠项链 129、小圈耳饰 89、银手链 69。我平时是针织和西装，戴哪一个最不容易错？'},
+{role:'ai',text:'珍珠细链。它刚好补在奶油白针织的领口，西装扣上时也能看见一截。小圈耳饰是第二选择，适合你把头发扎起来的日子。手链最容易被袖口挡住，69 也不急。'},
+{role:'user',text:'三条一起买会不会更完整？'},
+{role:'ai',text:'不完整，是同时在说话。你的衣服已经是安静的，配饰再叠三件，照片上只剩闪。先戴两周项链，如果仍然觉得耳侧空，再加小圈。手链等你有露手腕的七分袖再考虑。'},
+{role:'user',text:'项链会不会显脸圆？'},
+{role:'ai',text:'贴着锁骨的细链不会。要躲开的是长到胸口以下的大吊坠，那才会把视线拉到脸的最宽处下面。129 这条如果是细链，可以买。'}
+]},
+{title:'羊毛针织和西装怎么收',meta:'上周 · 换季护理',turns:[
+{role:'user',text:'要换季了。奶油白针织是羊毛混纺，灰色西装穿过一个春天。怎么收才不会下次拿出来肩塌了、还有味道？'},
+{role:'ai',text:'针织不要用衣架挂，会肩被拉长。折好平放，中间可以垫一层没有印刷的棉布。西装用宽肩衣架，扣子解开，放在通风处晾一晚再进罩袋。两边都不要和樟脑丸直接贴着面料。'},
+{role:'user',text:'针织领口已经有一点松。'},
+{role:'ai',text:'松了就别再挂，也别频繁拉领口。洗的时候平铺晾，不要吊着滴水。如果只是领口，下次穿用一条细项链把视线从领口移开，比急着买一件新的奶油针织划算。'},
+{role:'user',text:'西装肘部有一点包。'},
+{role:'ai',text:'挂起来让它自己回一点，不要水洗。下个季节它仍然是你的主力外搭，包了也不影响我们之前说的“见客户那套”。等它真的起亮、或者肩塌了再换，不要因为换季情绪买新西装。'}
+]},
+{title:'买回来不合适，怎么退、换什么',meta:'上上周 · 售后和替代',turns:[
+{role:'user',text:'我之前冲动买过一件很像的灰外套，肩线顶着，吊牌还在，签收第四天。规则里好像 7 天能退。退完我是不是就不要再买外套了？'},
+{role:'ai',text:'肩线顶着就退，别改成“将就当oversized”。签收第四天还在 7 天里，吊牌在、没下水，按演示规则可以申请退货。退的原因选尺码不合适即可。'},
+{role:'user',text:'退完空窗，下雨怎么办？'},
+{role:'ai',text:'空窗用你的灰色宽松西装加伞。你不是没有外套，是那件新的不合肩。下一件如果还想试短外套，换品牌也要先看肩宽数据，而不是看模特。在那之前，预算回到乐福鞋。'},
+{role:'user',text:'帮我把这段记成结论，我怕又在店里动摇。'},
+{role:'ai',text:'结论就三句：不合肩的灰外套退掉；现有西装继续当外搭；下一笔钱给鞋，不给“看起来差不多的另一件灰外套”。',card:'<b style="font-size:11px">售后之后的购买结论</b><div class="decision-line"><span>这件</span><b>退货，原因是肩线</b></div><div class="decision-line"><span>替代</span><b>继续穿灰色宽松西装</b></div><div class="decision-line"><span>下一笔</span><b>通勤鞋，不是第二件外套</b></div><button class="btn secondary" onclick="go(\'orders\')">去订单里看退货入口</button>'}
+]}
+];
+function renderChatArchiveList(){const host=$('#chatArchiveList');if(!host)return;host.innerHTML=CHAT_ARCHIVE.map((s,i)=>`<div class="history-item"><div class="stylist-avatar">${s.turns.some(t=>t.image)?'▣':'✧'}</div><div style="flex:1"><b style="font-size:11px">${s.title}</b><div class="small">${s.meta}</div><button class="text-btn" onclick="openChatSession('chat-session-${i}')">回看这段对话 →</button></div></div>`).join('');const n=$('#chatHistoryCount');if(n)n.textContent='历史对话 · '+CHAT_ARCHIVE.length+' 段，向上翻'}
+function seedChatHistory(){if($('#chatLog').dataset.seeded)return;$('#chatLog').dataset.seeded='1';CHAT_ARCHIVE.forEach((s,i)=>{let h=document.createElement('div');h.className='chat-history-label';h.id='chat-session-'+i;h.textContent=s.meta+' · '+s.title;$('#chatLog').appendChild(h);s.turns.forEach(turn=>{addBubble(turn.text,turn.role==='user'?'user':'ai',turn.image?{image:turn.image,alt:turn.alt||s.title}:null);if(turn.card)addChatCard(turn.card)})});let now=document.createElement('div');now.className='chat-history-label';now.id='chat-session-now';now.textContent='现在 · 可以接着问';$('#chatLog').appendChild(now);addBubble('上面是你和我已经聊过的记录，往上翻就能看到。里面有周末约会、店里那件焦糖色夹克要不要买、白底碎花裙和宝蓝高跟鞋的取舍，也有亮黄套装、旅行、婚礼和退货。\n这一轮你可以直接打字，点相机发商品图或全身照，我按搭配和买不买一起回你。','ai');renderChatArchiveList();scrollChatBottom()}
 
-function toast(message){
- const el=$('#toast');el.textContent=message;el.classList.add('show');
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
-}
-function go(page){
- currentPage=page;
- $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
- $$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- $('.content').scrollTop=0;
- if(page==='mall')renderMall();
- if(page==='wardrobe')renderWardrobe();
- if(page==='create')renderOutfitGarments();
-}
-function previewFile(input,target){
- const file=input.files&&input.files[0];if(!file)return;
- if(!file.type.startsWith('image/'))return toast('请选择图片文件');
- if(file.size>12*1024*1024)return toast('图片不能超过12MB');
- const reader=new FileReader();
- reader.onload=e=>{$('#'+target).innerHTML=`<img src="${e.target.result}" alt="本人照片预览">`};
- reader.readAsDataURL(file);
-}
-function renderOutfitGarments(){
- $('#outfitGarments').innerHTML=wardrobe.map(g=>`
- <button class="garment-select ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')">
-  <div class="garment-img"><img src="${g.img}" alt="${g.name}"></div>
-  <b>${selectedGarments.includes(g.id)?'✓ ':''}${g.name}</b><small>${g.style}</small>
- </button>`).join('');
-}
-function toggleGarment(id){
- selectedGarments=selectedGarments.includes(id)?selectedGarments.filter(x=>x!==id):[...selectedGarments,id];
- renderOutfitGarments();updateWeatherAdvice();
-}
-function selectedSlotKeys(){
- const chosen=wardrobe.filter(g=>selectedGarments.includes(g.id)).map(g=>g.slot);
- return Object.keys(slotMeta).filter(s=>!chosen.includes(s)&&!addedProducts[s]);
-}
-function updateWeatherAdvice(){
- const selected=wardrobe.filter(g=>selectedGarments.includes(g.id));
- const temp=$('#weatherSelect').value;
- let advice='当前衣服与场景整体协调。';
- if(temp.includes('26'))advice='温度偏高，建议减少厚外套，优先轻薄上衣和透气材质。';
- if(temp.includes('3℃'))advice='温度较低，建议增加保暖外套、围巾等单品。';
- if(temp.includes('14℃'))advice='有雨且温度偏低，建议增加防风外套，避免浅色鞋履。';
- if(selected.some(g=>g.cat==='outer'))advice+=' 已选择外套，注意避免重复叠穿。';
- $('#weatherAdvice').textContent=advice;
-}
-function autoWeather(){
- const selected=wardrobe.filter(g=>selectedGarments.includes(g.id));
- const hasOuter=selected.some(g=>g.cat==='outer');
- $('#weatherSelect').value=hasOuter?'多云 · 18℃':'多云 · 18℃';
- updateWeatherAdvice();toast('已根据所选衣物推荐：18℃多云，轻薄叠穿');
-}
-$('#weatherSelect').addEventListener('change',updateWeatherAdvice);
-$$('#sceneChips .chip').forEach(b=>b.addEventListener('click',()=>{$$('#sceneChips .chip').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
-$$('#styleChips .chip').forEach(b=>b.addEventListener('click',()=>{$$('#styleChips .chip').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
-function generateOutfit(){
- if(!selectedGarments.length)return toast('请至少选择一件衣服');
- const panel=$('#generationPanel');panel.style.display='block';$('#resultSection').style.display='none';
- const steps=['正在读取本人照片与衣物参考','正在识别衣服颜色、款式和细节','正在匹配场景、天气与穿搭风格','正在整理生成任务'];
- const desc=['检查人物照片质量与主体完整度','融合已选衣服的正面、背面和细节信息','根据场景和温度调整搭配建议','演示任务已完成，正在展示示例结果'];
- let n=0;const bar=$('#generationBar');
- $('#generationTitle').textContent=steps[0];$('#generationDesc').textContent=desc[0];$('#generationPercent').textContent='0%';bar.style.width='0%';
- const timer=setInterval(()=>{
-   n++;const pct=Math.min(100,n*25);bar.style.width=pct+'%';$('#generationPercent').textContent=pct+'%';
-   const idx=Math.min(3,n-1);$('#generationTitle').textContent=steps[idx];$('#generationDesc').textContent=desc[idx];
-   if(n>=4){clearInterval(timer);$('#resultSection').style.display='block';renderSlots();$('#resultSection').scrollIntoView({behavior:'smooth',block:'start'});toast('穿搭方案已生成（演示）')}
- },430);
-}
-function renderSlots(){
- const available=selectedSlotKeys();
- const slots=['head','ears','neck','outer','waist','wrist','bag','shoes'];
- $('#slotList').innerHTML=slots.map(s=>{
-   const meta=slotMeta[s],item=addedProducts[s]||null;
-   const already=wardrobe.some(g=>selectedGarments.includes(g.id)&&g.slot===s);
-   return `<div class="slot-row">
-    <div class="slot-current"><div class="slot-icon">${item?'<img src="'+item.img+'" style="width:100%;height:100%;object-fit:cover;border-radius:9px">':meta.emoji}</div>
-    <div><b>${meta.name}</b><small style="display:block">${already?'已由衣橱单品覆盖':item?item.name:'尚未选择 · 可从商城补充'}</small></div></div>
-    ${already?'<span class="pill green">已选择</span>':item?`<button onclick="removeSlotItem('${s}')">更换</button>`:`<button onclick="openSlotModal('${s}')">从商城添加</button>`}
-   </div>`;
- }).join('');
-}
-function openSlotModal(slot){
- activeSlot=slot;const meta=slotMeta[slot];
- $('#slotModalTitle').textContent='选择'+meta.name;
- $('#slotModalDesc').textContent='只展示适合该部位的商品。选中后会加入当前穿搭方案。';
- const list=products.filter(p=>meta.cats.includes(p.cat));
- $('#slotModalProducts').innerHTML=list.map(p=>`
-  <button class="modal-product" onclick="chooseSlotProduct('${p.id}')">
-   <img src="${p.img}" alt="${p.name}"><b>${p.name}</b><small>¥${p.price}</small>
-  </button>`).join('');
- $('#slotModal').classList.add('show');
-}
-function closeSlotModal(){$('#slotModal').classList.remove('show')}
-function chooseSlotProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- addedProducts[activeSlot]=p;closeSlotModal();renderSlots();
- toast('已将「'+p.name+'」加入'+slotMeta[activeSlot].name);
-}
-function removeSlotItem(slot){delete addedProducts[slot];renderSlots()}
-function regenerateWithAccessories(){
- const count=Object.keys(addedProducts).length;
- if(!count)return toast('还没有添加新的配饰');
- toast('已将'+count+'件商城单品加入生成参考（演示）');
- $('#generationTitle').textContent='正在重新整理穿搭';
- $('#generationDesc').textContent='保持原有衣服不变，新增部位商品作为额外参考。';
- $('#generationBar').style.width='100%';$('#generationPercent').textContent='100%';
-}
-function renderWardrobe(){
- $('#wardrobeGrid').innerHTML=wardrobe.map(g=>`
- <div class="wardrobe-card"><img src="${g.img}" alt="${g.name}"><b>${g.name}</b><small>${g.style} · ${g.temp}</small></div>`).join('');
-}
-function renderMall(){
- const q=($('#mallSearch')?.value||'').trim().toLowerCase();
- const list=products.filter(p=>(mallCategory==='all'||p.cat===mallCategory)&&(!q||(p.name+p.brand+p.style).toLowerCase().includes(q)));
- $('#mallProducts').innerHTML=list.length?list.map(p=>`
-  <div class="product">
-   <div class="product-photo"><img src="${p.img}" alt="${p.name}"><button class="heart" onclick="toast('已收藏：${p.name}')">♡</button></div>
-   <div class="product-info"><b>${p.name}</b><p>${p.brand} · ${p.style}</p><div class="product-price">¥${p.price}</div>
-    <div class="product-foot"><button class="add" onclick="addMallProduct('${p.id}')">＋ 加入穿搭</button><button class="buy" onclick="productDetail('${p.id}')">详情</button></div>
-   </div>
-  </div>`).join(''):'<div class="empty">没有找到相关商品，试试其他关键词。</div>';
-}
-$$('#mallFilters button').forEach(b=>b.addEventListener('click',()=>{
- $$('#mallFilters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mallCategory=b.dataset.cat;renderMall();
-}));
-function addMallProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- const possible=Object.keys(slotMeta).filter(s=>slotMeta[s].cats.includes(p.cat));
- if(possible.length===1){addedProducts[possible[0]]=p;toast('已加入穿搭方案');return}
- openSlotModal(possible[0]);
-}
-function productDetail(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- const msg=`${p.name}，¥${p.price}。${p.why}`;
- addBubble(msg,'ai');go('chat');
-}
-function addBubble(text,type){
- const el=document.createElement('div');el.className='bubble '+type;el.textContent=text;
- $('#messages').appendChild(el);$('#messages').scrollTop=$('#messages').scrollHeight;
-}
-function quickChat(text){$('#chatInput').value=text;sendChat()}
-function sendChat(){
- const input=$('#chatInput'),q=input.value.trim();if(!q)return;
- addBubble(q,'user');input.value='';
- const isUrl=/https?:\/\/|www\./i.test(q);
- if(isUrl){analyzeProductLink(q);return}
- setTimeout(()=>{
-   let reply='我会结合你现有的衣橱单品来判断，不会为了推荐而推荐。';
-   if(q.includes('通勤'))reply='建议以奶油白针织开衫、深灰百褶裙和黑色长筒靴为主体。18℃多云可以加一件轻薄外套，整体保持简洁。';
-   else if(q.includes('项链'))reply='你的奶油白针织开衫适合细链或小颗珍珠项链。可以先看商城的珍珠细链锁骨项链，价格为¥129，风格上比较协调。';
-   else if(q.includes('预算'))reply='可以把预算告诉我。我会先筛掉与你衣橱重复的商品，再按搭配适配度、价格和使用频率排序。';
-   addBubble(reply,'ai');
- },300);
-}
-function analyzeProductLink(url){
- const known=/coat-001|coat|trench/i.test(url);
- const p=known?products.find(x=>x.id==='p5'):products.find(x=>x.id==='p1');
- lastLinkProduct=p;
- setTimeout(()=>{
-  addBubble('收到商品链接。我正在演示商品信息识别、衣橱匹配和购买决策流程……','ai');
-  setTimeout(()=>renderLinkAnalysis(p,url,known),450);
- },250);
-}
-function renderLinkAnalysis(p,url,known){
- const wrap=document.createElement('div');wrap.className='link-result';
- wrap.innerHTML=`
-  <div class="small" style="margin-bottom:8px">商品链接识别结果 · 本地演示案例</div>
-  <div class="link-product"><img src="${p.img}" alt="${p.name}"><div style="min-width:0"><b style="font-size:11px">${known?'雾灰短款风衣（模拟识别）':p.name+'（模拟识别）'}</b><p style="margin:4px 0">来源：演示商城 · ${p.brand}</p><div class="product-price">¥${p.price}</div></div></div>
-  <div class="analysis-line"><span>与当前衣橱风格匹配</span><b>${known?'92':'94'} / 100</b></div>
-  <div class="analysis-line"><span>现有单品重复度</span><b>${known?'低':'中低'}</b></div>
-  <div class="analysis-line"><span>场景适用性</span><b>${known?'通勤 / 秋日 / 日常':'日常 / 约会 / 通勤'}</b></div>
-  <div class="analysis-line"><span>价格判断</span><b>${p.price<200?'可接受':'建议对比同类商品'}</b></div>
-  <div class="analysis-line"><span>商品信息完整度</span><b>${known?'模拟完整':'部分信息待确认'}</b></div>
-  <div class="decision ${known?'':'warn'}">${known?'建议购买前先确认尺码、面料和退换政策。它能补充你现有衣橱的外搭层次，不属于明显重复购买。':'当前演示识别到一个配饰商品。建议先确认材质、尺寸和实拍细节，再决定是否购买。'}</div>
-  <div class="row" style="margin-top:10px"><button class="btn soft small-btn" onclick="go('mall')">查看相似商品</button><button class="btn primary small-btn" onclick="addLinkedProduct('${p.id}')">加入我的穿搭</button></div>
-  <p class="small" style="margin:9px 0 0">识别来源：本地预置演示规则。正式版应读取用户授权的商品页面信息，无法访问时要求用户补充截图或商品标题。</p>`;
- $('#messages').appendChild(wrap);$('#messages').scrollTop=$('#messages').scrollHeight;
- addBubble('我的判断：不要只看图片好不好看，还要看它能不能和已有衣服形成新组合，以及是否值得这个价格。','ai');
-}
-function addLinkedProduct(id){
- const p=products.find(x=>x.id===id);if(!p)return;
- const slot=p.slot in slotMeta?p.slot:(p.cat==='jewelry'?'neck':p.cat);
- if(slotMeta[slot])addedProducts[slot]=p;
- toast('已加入穿搭方案，可在穿搭生成页查看');
- go('create');
- if($('#resultSection').style.display==='none'){
-   $('#resultSection').style.display='block';renderSlots();
- }
-}
-function productDecisionFromText(){/* 后续接入商品解析 API 的位置 */}
-function addProductToChat(){go('mall')}
-function productDetailFromLink(){go('mall')}
-function init(){
- renderOutfitGarments();renderWardrobe();renderMall();updateWeatherAdvice();
-}
+document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG'){e.target.style.visibility='hidden';if(e.target.parentElement)e.target.parentElement.style.background='linear-gradient(135deg,var(--tint-bg),var(--field))'}},true);
+function init(){initTheme();bindNativeKeyboard();$('#voiceHint').style.display='none';renderProfilePhotos();renderGeneratorChoices();renderWardrobe();renderMall();renderAddresses();renderOrders();seedChatHistory();$$('#sceneChips .chip, #styleChips .chip, #photoStyle .chip').forEach(b=>b.addEventListener('click',()=>{let parent=b.parentElement;parent.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));paintOnboard();showOnboarding()}
 init();
-</script>
-</body>
-</html>
+</script></body></html>

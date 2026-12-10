@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>2026 下半年全球 AI 黑客松观察｜趋势、产品机会与路线图</title>
+<style>
+:root{
+ --bg:#080f1d;--panel:#101b2d;--panel2:#13233a;--ink:#eef4ff;--muted:#9eacc3;--line:rgba(182,205,239,.14);
+ --cyan:#70e1ec;--blue:#8daeff;--violet:#bba2ff;--lime:#c8f17b;--orange:#ffbd8e;--pink:#ff9fc6;
+ --max:1320px;--radius:24px;--shadow:0 24px 80px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(1000px 700px at 88% -10%,rgba(74,96,166,.22),transparent 60%),radial-gradient(800px 500px at -10% 35%,rgba(48,144,158,.12),transparent 62%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit}
+.topline{height:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--lime));position:fixed;inset:0 0 auto;z-index:99;transform-origin:left;transform:scaleX(0)}
+.header{position:sticky;top:0;z-index:50;background:rgba(8,15,29,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:var(--max);margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#dce8ff}
+.brand-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#10182b;font-size:16px}
+.header-actions{display:flex;align-items:center;gap:10px}
+.pill-btn{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.05);padding:8px 13px;border-radius:999px;font-size:12px;cursor:pointer}
+.pill-btn:hover{background:rgba(255,255,255,.1)}
+.shell{max-width:var(--max);margin:auto;padding:0 28px}
+.hero{min-height:650px;padding:82px 0 62px;display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;position:relative}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(43px,5.5vw,76px);line-height:1.08;letter-spacing:-.055em;margin:24px 0 22px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,#a8f3ee 0%,#9ebaff 45%,#d4b6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{font-size:17px;color:#bdcbe0;max-width:570px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.meta-chip{font-size:11px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:#c8d6eb;background:rgba(255,255,255,.035)}
+.hero-art{position:relative;min-height:490px;display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(112,225,236,.18),rgba(141,174,255,.07) 40%,transparent 70%);filter:blur(12px)}
+.hero-art svg{position:relative;width:100%;max-width:670px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.28))}
+.hero-note{position:absolute;bottom:16px;left:10%;padding:12px 16px;border:1px solid var(--line);background:rgba(13,25,42,.82);border-radius:15px;font-size:11px;color:#d8e8fa;backdrop-filter:blur(10px)}
+.hero-note b{color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 78px}
+.stat{border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px;padding:19px 21px}
+.stat strong{font-size:28px;letter-spacing:-.04em;display:block;color:white}
+.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start;padding-bottom:100px}
+.toc{position:sticky;top:88px;padding:20px 0;border-top:1px solid var(--line)}
+.toc-label{font-size:10px;color:#73849f;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px 10px;font-weight:800}
+.toc a{display:block;color:#91a1bb;font-size:12px;padding:8px 10px;border-radius:9px;border-left:2px solid transparent}
+.toc a:hover,.toc a.active{color:white;background:rgba(255,255,255,.045);border-left-color:var(--cyan);text-decoration:none}
+main{min-width:0}
+.section{margin-bottom:82px}
+.section-kicker{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+h2{font-size:clamp(29px,3.2vw,44px);line-height:1.16;letter-spacing:-.04em;margin:0 0 18px}
+h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}
+h4{font-size:15px;margin:0 0 8px}
+.lead{font-size:16px;color:#bdcbe0;max-width:850px}
+.muted{color:var(--muted)}
+.callout{padding:22px 24px;border:1px solid rgba(112,225,236,.26);background:linear-gradient(120deg,rgba(112,225,236,.08),rgba(187,162,255,.05));border-radius:20px;margin:24px 0}
+.callout strong{color:#dcfbff}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);background:linear-gradient(150deg,rgba(22,37,59,.9),rgba(12,22,38,.9));border-radius:var(--radius);padding:23px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card p{color:#b9c7dc;margin:8px 0 0;font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:5px 9px;border-radius:999px;font-size:10px;color:#c8d6eb}
+.tag.good{color:var(--lime);border-color:rgba(200,241,123,.25)}
+.tag.warn{color:var(--orange);border-color:rgba(255,189,142,.25)}
+.tag.cyan{color:var(--cyan);border-color:rgba(112,225,236,.25)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0}
+.flow-step{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:17px;padding:16px 13px;position:relative;min-height:132px}
+.flow-step:not(:last-child):after{content:"›";position:absolute;right:-10px;top:43%;font-size:24px;color:var(--cyan);z-index:2}
+.flow-no{font-size:10px;color:var(--cyan);letter-spacing:.12em;font-weight:800}
+.flow-step b{display:block;margin:8px 0 4px;font-size:13px}
+.flow-step span{font-size:11px;color:var(--muted)}
+.trend{margin:34px 0 46px;padding:0;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:linear-gradient(140deg,rgba(18,31,51,.98),rgba(10,20,36,.98))}
+.trend-head{display:grid;grid-template-columns:1.1fr .9fr;min-height:280px;border-bottom:1px solid var(--line)}
+.trend-intro{padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.trend-no{font-size:11px;letter-spacing:.17em;color:var(--cyan);font-weight:800}
+.trend-intro h3{font-size:28px;margin:13px 0 10px}
+.trend-intro p{margin:0;color:#b7c6db;font-size:14px;max-width:600px}
+.trend-visual{background:radial-gradient(circle at 50% 50%,rgba(112,225,236,.12),transparent 64%);display:grid;place-items:center;min-height:260px;padding:18px}
+.trend-visual svg{width:100%;height:auto;max-height:290px}
+.trend-body{padding:25px 30px 30px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.project{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:17px;padding:16px}
+.project-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.project b{font-size:14px}
+.project p{font-size:12px;color:#aebdd2;margin:0}
+.project .tag{flex-shrink:0}
+.insight{border-left:2px solid var(--lime);padding:10px 15px;background:rgba(200,241,123,.045);border-radius:0 12px 12px 0;color:#d4e3ee;font-size:13px;margin-top:16px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.illustration{border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 40% 30%,rgba(141,174,255,.12),transparent 60%),rgba(255,255,255,.025);padding:18px}
+.illustration svg{width:100%;height:auto;display:block}
+.mini-card{padding:18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.mini-card h4{color:#e9f2ff}
+.mini-card p{font-size:12px;color:var(--muted);margin:0}
+.opportunity{position:relative;overflow:hidden}
+.opportunity .number{font-size:10px;letter-spacing:.14em;color:var(--cyan);font-weight:800}
+.opportunity h3{font-size:21px;margin:8px 0}
+.opportunity .impact{font-size:12px;color:var(--lime);margin-top:14px}
+.data-pill{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#c0d4ef;background:rgba(141,174,255,.1);padding:5px 7px;border-radius:7px;margin:4px 4px 0 0}
+.architecture{margin:24px 0;border:1px solid var(--line);padding:20px;border-radius:22px;background:rgba(255,255,255,.025)}
+.architecture svg{width:100%;height:auto;display:block}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.roadmap-step{border-top:2px solid var(--cyan);background:rgba(255,255,255,.035);border-radius:0 0 16px 16px;padding:18px 15px}
+.roadmap-step:nth-child(2){border-color:var(--violet)}
+.roadmap-step:nth-child(3){border-color:var(--lime)}
+.roadmap-step:nth-child(4){border-color:var(--orange)}
+.roadmap-step small{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.roadmap-step b{display:block;margin:8px 0;font-size:15px}
+.roadmap-step p{font-size:12px;color:#aebbd0;margin:0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
+th{text-align:left;color:#93a7c5;background:rgba(255,255,255,.04);font-weight:700}
+td,th{padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td strong{color:#edf4ff;font-size:13px}
+td small{display:block;color:#7185a1;font-size:10px;margin-top:3px}
+.caveat{font-size:12px;color:#9eacc3;border:1px dashed rgba(255,189,142,.3);background:rgba(255,189,142,.04);padding:14px 16px;border-radius:14px;margin:18px 0}
+details{border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025);margin:10px 0}
+summary{cursor:pointer;list-style:none;padding:17px 19px;color:#e6efff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--cyan);font-size:18px;font-weight:400}
+details[open] summary:after{content:"－"}
+details .detail-body{padding:0 19px 18px;color:#afbed3;font-size:13px}
+.source-filter{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.source-filter button{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#aebdd3;border-radius:999px;padding:7px 12px;font-size:11px;cursor:pointer}
+.source-filter button.active{background:rgba(112,225,236,.12);border-color:rgba(112,225,236,.4);color:#dffcff}
+.source-search{width:100%;max-width:420px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:white;outline:none}
+.source-search:focus{border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:42px 0 60px;color:#8192ad;font-size:11px}
+.footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.backtop{position:fixed;bottom:20px;right:20px;border:1px solid var(--line);background:rgba(18,31,51,.9);color:white;border-radius:50%;width:42px;height:42px;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+.highlight{color:var(--lime)}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+body.light{--bg:#f3f6fb;--panel:#fff;--panel2:#eef3fa;--ink:#16253a;--muted:#5b6c83;--line:rgba(39,63,96,.16);background:#f3f6fb;color:var(--ink)}
+body.light .header{background:rgba(245,248,252,.86)}
+body.light .brand{color:#20324a}
+body.light .card,body.light .trend,body.light .mini-card,body.light .architecture,body.light details{background:linear-gradient(150deg,#fff,#f3f7fc)}
+body.light .trend-intro p,body.light .project p,body.light .card p,body.light .lead,body.light .two-col p{color:#52637a}
+body.light .stat{background:#fff}
+body.light .stat strong,body.light .project b,body.light .mini-card h4,body.light td strong,body.light summary{color:#1b2b42}
+body.light .hero-copy{color:#40546e}
+body.light .meta-chip,body.light .pill-btn{color:#33465f}
+@media(max-width:950px){
+ .hero{grid-template-columns:1fr;padding-top:58px;gap:10px}.hero-art{min-height:330px}.hero-art svg{max-width:560px}
+ .layout{grid-template-columns:1fr;gap:18px}.toc{position:relative;top:auto;display:flex;overflow:auto;white-space:nowrap;padding:9px 0;border-top:0;border-bottom:1px solid var(--line);gap:4px}
+ .toc-label{display:none}.toc a{padding:8px 11px;border-left:0;border-bottom:2px solid transparent}.toc a.active{border-left:0;border-bottom-color:var(--cyan)}
+ .flow{grid-template-columns:repeat(5,minmax(120px,1fr));overflow:auto;padding-bottom:6px}
+}
+@media(max-width:650px){
+ .shell{padding:0 17px}.header-inner{padding:11px 17px}.brand{font-size:10px}.header-actions .pill-btn{font-size:10px;padding:7px 10px}
+ .hero{padding:48px 0 38px;min-height:0}.hero h1{font-size:43px}.hero-copy{font-size:15px}.hero-art{min-height:265px}
+ .hero-note{left:3%;bottom:0;font-size:10px;padding:9px 11px}
+ .stats{gap:7px;margin-bottom:54px}.stat{padding:13px 12px}.stat strong{font-size:23px}.stat span{font-size:10px}
+ .section{margin-bottom:60px}h2{font-size:31px}.lead{font-size:14px}
+ .grid-2,.grid-3,.two-col{grid-template-columns:1fr}
+ .trend-head{grid-template-columns:1fr}.trend-intro{padding:24px 22px 10px}.trend-intro h3{font-size:25px}.trend-visual{min-height:210px;padding:5px 20px 16px}
+ .trend-body{padding:20px 17px 22px}.project-grid{grid-template-columns:1fr}
+ .card{padding:19px}.roadmap{grid-template-columns:1fr 1fr}.roadmap-step{padding:15px 12px}
+ .flow{grid-template-columns:repeat(5,125px)}
+}
+@media print{
+ :root{--bg:#fff;--ink:#14243a;--muted:#5f6f82;--line:rgba(0,0,0,.16)}
+ body{background:#fff;color:#14243a}.header,.toc,.backtop,.topline,.header-actions{display:none!important}
+ .shell{max-width:none;padding:0 12mm}.hero{min-height:0;padding:20mm 0 12mm}.layout{display:block}
+ .card,.trend,.architecture,.mini-card{break-inside:avoid;box-shadow:none;background:#fff!important}
+ .trend{break-inside:avoid}.section{break-inside:auto}a{color:#175e8a}
+}
+</style>
+</head>
+<body>
+<div class="topline" id="progress"></div>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark">✳</span> FIELD NOTES <span style="opacity:.45">/</span> AI FRONTIER REVIEW</div>
+    <div class="header-actions">
+      <span class="small" style="display:none" id="screen-label">2026 / 12</span>
+      <button class="pill-btn" onclick="window.print()">打印 / 导出 PDF</button>
+      <button class="pill-btn" id="themeBtn">切换浅色</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow">GLOBAL HACKATHON SCAN · 2026 H2</div>
+    <h1>AI 正在从<br><span>回答问题</span><br>走向改变世界</h1>
+    <p class="hero-copy">近期全球黑客松与公开仓库呈现出一个信号：AI 正在进入记忆、交易、专业判断、物理设备和工作流。它开始把人的一句话、一张图、一段经历，变成可以持续使用、可以核验、可以执行的结果。</p>
+    <div class="meta-row">
+      <span class="meta-chip">研究日期 · 2026.12.10</span>
+      <span class="meta-chip">5 个趋势方向</span>
+      <span class="meta-chip">开源仓库 + 赛事项目页</span>
+      <span class="meta-chip">产品战略观察</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 660 510" role="img" aria-label="人工智能连接现实世界、个人记忆与真实任务的概念插画">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6fe4ed"/><stop offset=".5" stop-color="#8baeff"/><stop offset="1" stop-color="#c4a6ff"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#11263b"/><stop offset="1" stop-color="#20375b"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <circle cx="345" cy="240" r="190" fill="url(#h1)" opacity=".09" filter="url(#glow)"/>
+      <circle cx="345" cy="240" r="158" fill="none" stroke="#8baeff" stroke-opacity=".28" stroke-dasharray="3 9"/>
+      <circle cx="345" cy="240" r="118" fill="url(#h2)" stroke="#95b8e9" stroke-opacity=".36"/>
+      <path d="M235 245 C270 158 390 150 450 220 C493 276 431 344 363 352 C287 365 218 309 235 245Z" fill="none" stroke="url(#h1)" stroke-width="2" opacity=".7"/>
+      <path d="M274 235 Q345 175 417 231 Q441 285 366 317 Q291 320 274 235Z" fill="#152a48" stroke="#8de2ed" stroke-opacity=".55"/>
+      <path d="M310 228 Q346 198 382 228 M305 250 Q345 280 390 250" fill="none" stroke="#a4c4ff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="345" cy="246" r="34" fill="#70e1ec" opacity=".14"/>
+      <path d="M345 218 V270 M319 244 H371" stroke="#a8f2ed" stroke-width="2" stroke-linecap="round"/>
+      <g stroke="#7edfe9" stroke-opacity=".7" fill="none" stroke-width="1.4">
+        <path d="M345 82 L345 42 L478 42 L505 83"/><path d="M475 244 L568 244 L596 195"/><path d="M265 326 L190 385 L95 385"/>
+        <path d="M221 170 L145 105 L70 105"/><path d="M420 331 L478 409 L576 409"/>
+      </g>
+      <g fill="#70e1ec"><circle cx="345" cy="42" r="5"/><circle cx="596" cy="195" r="5"/><circle cx="95" cy="385" r="5"/><circle cx="70" cy="105" r="5"/><circle cx="576" cy="409" r="5"/></g>
+      <g transform="translate(50 62)">
+        <rect width="132" height="84" rx="18" fill="#12253c" stroke="#79dce8" stroke-opacity=".55"/>
+        <path d="M25 40 Q42 12 67 35 Q93 11 109 40 Q105 64 67 62 Q30 66 25 40Z" fill="none" stroke="#96c4fa" stroke-width="4"/>
+        <path d="M55 39 Q67 27 80 39" fill="none" stroke="#70e1ec" stroke-width="3"/>
+        <text x="66" y="76" text-anchor="middle" fill="#9fb4d2" font-size="9">SEE THE WORLD</text>
+      </g>
+      <g transform="translate(490 60)">
+        <rect width="118" height="82" rx="17" fill="#12253c" stroke="#bba2ff" stroke-opacity=".6"/>
+        <rect x="18" y="16" width="82" height="46" rx="8" fill="#1c3557"/>
+        <path d="M28 50 L42 38 L55 44 L72 26 L91 39" fill="none" stroke="#c2aaff" stroke-width="2"/>
+        <circle cx="72" cy="26" r="4" fill="#c8f17b"/>
+        <text x="59" y="75" text-anchor="middle" fill="#b6a6dd" font-size="9">REMEMBER</text>
+      </g>
+      <g transform="translate(45 350)">
+        <rect width="138" height="82" rx="17" fill="#12253c" stroke="#c8f17b" stroke-opacity=".55"/>
+        <rect x="20" y="17" width="98" height="45" rx="8" fill="#233953"/>
+        <path d="M34 33 H94 M34 43 H82 M34 53 H70" stroke="#c8f17b" stroke-width="3" stroke-linecap="round"/>
+        <text x="69" y="75" text-anchor="middle" fill="#b9d88d" font-size="9">VERIFY</text>
+      </g>
+      <g transform="translate(490 370)">
+        <rect width="130" height="82" rx="17" fill="#12253c" stroke="#ffbd8e" stroke-opacity=".55"/>
+        <path d="M45 18 H85 L99 35 V61 H31 V35Z" fill="#233953" stroke="#ffbd8e" stroke-width="2"/>
+        <path d="M47 40 L58 51 L82 28" fill="none" stroke="#c8f17b" stroke-width="3" stroke-linecap="round"/>
+        <text x="65" y="75" text-anchor="middle" fill="#e9bd9a" font-size="9">ACT</text>
+      </g>
+      <g transform="translate(266 5)">
+        <rect width="158" height="46" rx="23" fill="#0f2238" stroke="#70e1ec" stroke-opacity=".45"/>
+        <circle cx="25" cy="23" r="5" fill="#c8f17b"/><text x="44" y="28" fill="#d9e8ff" font-size="12" font-weight="700">CONTEXT → OUTCOME</text>
+      </g>
+    </svg>
+    <div class="hero-note"><b>核心转变</b>　从单次回答，转向持续记忆与真实行动。</div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>05</strong><span>条值得追踪的产品趋势</span></div>
+  <div class="stat"><strong>30+</strong><span>公开项目与赛事来源入口</span></div>
+  <div class="stat"><strong>01</strong><span>共同范式：有上下文、有行动、有验证</span></div>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <div class="toc-label">Contents / 目录</div>
+  <a href="#thesis">01　总判断</a>
+  <a href="#trend-1">02　视觉与空间记忆</a>
+  <a href="#trend-2">03　MCP 交易闭环</a>
+  <a href="#trend-3">04　证据优先 Agent</a>
+  <a href="#trend-4">05　个人化与物理世界</a>
+  <a href="#trend-5">06　上下文与冲突记忆</a>
+  <a href="#disruption">07　AI 业务颠覆路径</a>
+  <a href="#opportunities">08　产品机会地图</a>
+  <a href="#roadmap">09　路线图与指标</a>
+  <a href="#meeting">10　会议讨论题</a>
+  <a href="#sources">11　资料索引</a>
+</nav>
+
+<main>
+<section class="section" id="thesis">
+  <div class="section-kicker">01 / THE BIG SHIFT</div>
+  <h2>真正的变化，是 AI 开始接管一段完整工作</h2>
+  <p class="lead">从 2026 年下半年公开黑客松项目看，最有价值的作品通常不是“把模型接进一个漂亮聊天框”，而是将模型嵌进一个具备输入、上下文、决策、行动和验证的任务系统。</p>
+  <div class="callout"><strong>核心判断：</strong> AI 产品竞争力正在从“谁的回答更像人”，迁移到“谁能在真实环境里完成更长的任务，并且让用户知道它为什么这样做、哪里可能出错、怎样接管”。</div>
+  <div class="flow">
+    <div class="flow-step"><div class="flow-no">01 / INPUT</div><b>真实输入</b><span>语音、图像、视频、屏幕、文档、设备状态</span></div>
+    <div class="flow-step"><div class="flow-no">02 / CONTEXT</div><b>个人上下文</b><span>历史记忆、身份、偏好、资产与环境</span></div>
+    <div class="flow-step"><div class="flow-no">03 / AGENT</div><b>任务编排</b><span>理解目标、调用工具、拆解步骤、执行动作</span></div>
+    <div class="flow-step"><div class="flow-no">04 / EVIDENCE</div><b>验证与接管</b><span>代码规则、证据引用、回放、审批与回退</span></div>
+    <div class="flow-step"><div class="flow-no">05 / VALUE</div><b>沉淀价值</b><span>交易、记录、复习、技能、长期记忆</span></div>
+  </div>
+  <div class="grid-3">
+    <div class="mini-card"><span class="tag cyan">产品形态变化</span><h4 style="margin-top:10px">从功能入口到任务入口</h4><p>用户只描述想达成的结果，系统编排必要步骤，而不是让用户自己拼工具。</p></div>
+    <div class="mini-card"><span class="tag good">护城河变化</span><h4 style="margin-top:10px">从模型能力到专属上下文</h4><p>长期积累的用户数据、场景状态、来源证据和执行历史越来越重要。</p></div>
+    <div class="mini-card"><span class="tag warn">信任机制变化</span><h4 style="margin-top:10px">从生成结果到可验证结果</h4><p>没有证据的判断要降级；高风险动作要让人确认；失败必须能够回退。</p></div>
+  </div>
+</section>
+
+<section class="section" id="trend-1">
+  <div class="section-kicker">02 / TREND ONE</div>
+  <h2>AI 眼镜与随身硬件：从实时问答走向视觉记忆</h2>
+  <p class="lead">眼镜不再只是“看到什么就回答什么”。更有想象力的形态，是让 AI 记住用户看过的空间、遇到的人和物，在用户回忆或环境发生变化时主动提供帮助。</p>
+  <article class="trend">
+    <div class="trend-head">
+      <div class="trend-intro">
+        <div class="trend-no">TREND 01 · VISUAL / ROUTE MEMORY</div>
+        <h3>让现实世界有一层可检索的记忆</h3>
+        <p>从“这是什么？”变为“我们刚刚经过什么？上次放在哪里？这条熟悉路线今天有什么变化？” AI 记忆开始拥有地点、时间、对象和事件的维度。</p>
+      </div>
+      <div class="trend-visual">
+        <svg viewBox="0 0 520 260" role="img" aria-label="智能眼镜沿路线记录地点、物品与变化">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70e1ec"/><stop offset="1" stop-color="#bba2ff"/></linearGradient></defs>
+          <path d="M65 174 C100 75 170 80 220 130 S332 205 380 126 S430 55 470 78" stroke="#52718f" stroke-width="22" fill="none" stroke-linecap="round" opacity=".25"/>
+          <path d="M65 174 C100 75 170 80 220 130 S332 205 380 126 S430 55 470 78" stroke="url(#g1)" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+          <g transform="translate(183 34)"><path d="M0 27 Q6 4 28 10 L54 18 L80 10 Q103 4 109 27 L101 47 Q91 59 75 49 L64 32 L45 32 L34 49 Q18 59 8 47Z" fill="#182c47" stroke="#8fdce9" stroke-width="3"/><path d="M12 28 H37 M73 28 H98" stroke="#b8d4ff" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="28" r="4" fill="#c8f17b"/></g>
+          <g fill="#c8f17b" stroke="#18263d" stroke-width="4"><circle cx="65" cy="174" r="9"/><circle cx="220" cy="130" r="9"/><circle cx="380" cy="126" r="9"/><circle cx="470" cy="78" r="9"/></g>
+          <g font-size="11" fill="#dbe9fb"><text x="28" y="205">09:12 · 咖啡店</text><text x="170" y="160">09:18 · 书店</text><text x="332" y="155">09:25 · 地铁口</text><text x="395" y="48">09:31 · 会议室</text></g>
+          <g transform="translate(312 8)"><rect width="163" height="52" rx="12" fill="#142940" stroke="#bba2ff" stroke-opacity=".7"/><text x="13" y="21" fill="#cbbaff" font-size="10">NEW CHANGE</text><text x="13" y="39" fill="#eff6ff" font-size="12">熟悉走廊出现新障碍物</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="trend-body">
+      <div class="project-grid">
+        <div class="project"><div class="project-top"><b>Port:World</b><span class="tag good">仓库已核对</span></div><p>Ray-Ban Meta 眼镜 AI Runtime，强调实时语音、视觉理解、跨会话记忆和 MCP / 工具调用。README 自述进入 Mistral Worldwide Hackathon Top 10，并获 Future Unicorn 奖。</p></div>
+        <div class="project"><div class="project-top"><b>Ankh</b><span class="tag good">Devpost 已核对</span></div><p>面向视障人士的智能眼镜项目。差异点是 Route Memory：比较熟悉路线的历史记忆与当前障碍物变化；路线变化能力以原型/集成进度为边界，不应当成成熟导航产品。</p></div>
+        <div class="project"><div class="project-top"><b>IPheromone</b><span class="tag good">仓库已核对</span></div><p>MIT Hard Mode 获奖可穿戴社交实验：语音建立个人画像，附近设备的 Agent 进行兼容性对话，再通过气味与触觉提示可能的连接。</p></div>
+        <div class="project"><div class="project-top"><b>COCO</b><span class="tag warn">待补一手来源</span></div><p>用户提供的线索指向居家视觉日志与日历推理助手。本次未获得可独立核对的对应仓库或官方项目页，暂不把具体能力作为已验证案例。</p></div>
+      </div>
+      <div class="insight">对产品的启发：AI 的记忆如果能关联“什么时候、在哪里、看到什么、后来发生了什么”，就能从被动问答升级为主动提醒和场景服务。隐私授权、长期存储和误记纠正会成为核心产品能力。</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="trend-2">
+  <div class="section-kicker">03 / TREND TWO</div>
+  <h2>MCP 与真实交易：AI 开始走出推荐页</h2>
+  <p class="lead">一个强势产品形态正在出现：AI 负责理解需求、比较选项和提出方案，确定性服务负责计算价格、库存、权限和规则，人类在关键节点确认后完成交易。</p>
+  <article class="trend">
+    <div class="trend-head">
+      <div class="trend-intro">
+        <div class="trend-no">TREND 02 · AGENTIC COMMERCE</div>
+        <h3>从“帮你挑”到“帮你办完”</h3>
+        <p>当 MCP Server 把品牌真实商品、营养、订单或支付能力开放出来，AI 可以进入真实业务链路。关键是让模型只做它擅长的推理，把金额、库存、权限和支付留给可审计代码。</p>
+      </div>
+      <div class="trend-visual">
+        <svg viewBox="0 0 520 260" role="img" aria-label="AI购物方案经过规则校验与人工授权后执行支付">
+          <g transform="translate(18 42)"><rect width="112" height="142" rx="16" fill="#172d49" stroke="#70e1ec" stroke-opacity=".7"/><path d="M29 24 H83 L91 48 H21Z" fill="#263e5d" stroke="#8de3ec"/><path d="M24 54 H88 L80 107 H34Z" fill="#263e5d" stroke="#8de3ec"/><circle cx="46" cy="122" r="7" fill="#c8f17b"/><circle cx="74" cy="122" r="7" fill="#c8f17b"/><text x="56" y="164" text-anchor="middle" fill="#cde4ff" font-size="11">真实商品</text></g>
+          <path d="M136 112 H180" stroke="#70e1ec" stroke-width="2"/><path d="M172 104 L181 112 L172 120" stroke="#70e1ec" fill="none" stroke-width="2"/>
+          <g transform="translate(187 42)"><rect width="116" height="142" rx="16" fill="#182944" stroke="#bba2ff" stroke-opacity=".7"/><circle cx="58" cy="48" r="24" fill="#263f62"/><path d="M44 48 Q58 31 72 48 Q58 65 44 48Z" fill="none" stroke="#d0bbff" stroke-width="3"/><text x="58" y="91" text-anchor="middle" fill="#e2d8ff" font-size="11">AI 提议</text><text x="58" y="109" text-anchor="middle" fill="#aebdd3" font-size="9">预算 / 偏好 / 方案</text><text x="58" y="164" text-anchor="middle" fill="#cde4ff" font-size="11">候选购物车</text></g>
+          <path d="M308 112 H350" stroke="#c8f17b" stroke-width="2"/><path d="M342 104 L351 112 L342 120" stroke="#c8f17b" fill="none" stroke-width="2"/>
+          <g transform="translate(358 42)"><rect width="138" height="142" rx="16" fill="#213a3e" stroke="#c8f17b" stroke-opacity=".8"/><path d="M47 24 H91 L102 42 V83 Q70 108 38 83 V42Z" fill="#2f5452" stroke="#c8f17b" stroke-width="2"/><path d="M52 61 L65 73 L89 48" fill="none" stroke="#d4f6a1" stroke-width="4" stroke-linecap="round"/><text x="69" y="121" text-anchor="middle" fill="#e9ffd0" font-size="11">规则校验</text><text x="69" y="164" text-anchor="middle" fill="#cde4ff" font-size="11">人类授权后执行</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="trend-body">
+      <div class="project-grid">
+        <div class="project"><div class="project-top"><b>McDonald's Burger Studio</b><span class="tag good">仓库已核对</span></div><p>使用麦当劳 MCP 查询类工具，拿真实在售菜单商品、价格与营养信息来拼装汉堡，形成创作、发布和投票体验。README 写明当前使用 4 个查询工具。</p></div>
+        <div class="project"><div class="project-top"><b>McDonald's Nutrition Expert</b><span class="tag good">仓库已核对</span></div><p>把营养计算、个性化套餐推荐与官方 MCP 工具结合。其 README 标注 35 个官方工具和 160 条营养数据；与 Burger Studio 是两个独立项目，工具覆盖范围不能混为一谈。</p></div>
+        <div class="project"><div class="project-top"><b>PayPal Commerce Agent</b><span class="tag good">仓库已核对</span></div><p>AI 根据偏好和预算提出购物车，服务端锁定商品与政策，PayPal Sandbox 由用户审批付款。README 明确没有把支付工具暴露给 AI，退款也需要商家人工批准。</p></div>
+        <div class="project"><div class="project-top"><b>Kit+ty</b><span class="tag good">官方获奖介绍</span></div><p>RGB Agentic Dollars Hackathon 冠军。AI 识别旅行小票并提出分摊建议，确定性代码计算金额，个人预算与支付通道承接结算。</p></div>
+      </div>
+      <div class="insight">对产品的启发：MCP 的价值不在“工具数量”，而在于把可信业务能力接进来。AI 可以建议，但订单金额、库存、授权、幂等、退款和支付确认都应由服务端执行并留痕。</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="trend-3">
+  <div class="section-kicker">04 / TREND THREE</div>
+  <h2>证据优先：Agent 的可信度开始成为产品功能</h2>
+  <p class="lead">专业场景不再满足于模型给出流畅答案。优秀项目会把原文、数据、时间点和判断依据放在一起，让结果可点击、可反驳、可复现；拿不出证据时就暂停或升级人工。</p>
+  <article class="trend">
+    <div class="trend-head">
+      <div class="trend-intro">
+        <div class="trend-no">TREND 03 · EVIDENCE-FIRST AGENTS</div>
+        <h3>AI 的每一个重要判断，都应该能回到来源</h3>
+        <p>从医疗报告到施工验收，从代码安全到故障检测，证据链成为防止模型误判的第二道防线。验证器、反证流程和人工审批逐渐成为产品架构的一部分。</p>
+      </div>
+      <div class="trend-visual">
+        <svg viewBox="0 0 520 260" role="img" aria-label="原始文档、证据定位和核验结果的并排界面">
+          <rect x="44" y="26" width="178" height="202" rx="13" fill="#182b46" stroke="#8eb2e9" stroke-opacity=".65"/>
+          <rect x="65" y="48" width="92" height="9" rx="4" fill="#9fbce9" opacity=".65"/>
+          <path d="M65 76 H192 M65 91 H187 M65 106 H180 M65 143 H193 M65 158 H174 M65 173 H186 M65 188 H157" stroke="#6882a2" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+          <rect x="62" y="117" width="139" height="17" rx="4" fill="#bba2ff" opacity=".28" stroke="#c8b3ff"/>
+          <path d="M229 128 H274" stroke="#70e1ec" stroke-width="2"/><path d="M266 120 L275 128 L266 136" stroke="#70e1ec" fill="none" stroke-width="2"/>
+          <rect x="282" y="26" width="194" height="202" rx="13" fill="#1a3048" stroke="#c8f17b" stroke-opacity=".6"/>
+          <text x="302" y="52" fill="#c8f17b" font-size="10" letter-spacing="1">VERIFIED FINDING</text>
+          <text x="302" y="78" fill="#eaf3ff" font-size="14" font-weight="700">提取结果</text>
+          <rect x="302" y="93" width="150" height="31" rx="7" fill="#24463f"/><text x="314" y="113" fill="#dcf7b7" font-size="11">原文匹配　✓</text>
+          <rect x="302" y="132" width="150" height="31" rx="7" fill="#3b314b"/><text x="314" y="152" fill="#dacbff" font-size="11">范围校验　✓</text>
+          <rect x="302" y="171" width="150" height="31" rx="7" fill="#433a31"/><text x="314" y="191" fill="#ffd7b6" font-size="11">需人工确认　!</text>
+        </svg>
+      </div>
+    </div>
+    <div class="trend-body">
+      <div class="project-grid">
+        <div class="project"><div class="project-top"><b>MEDUCID</b><span class="tag good">仓库已核对</span></div><p>原始化验单与结构化指标并排展示，点击结果能定位原文。数值仅与报告印刷的参考范围比较，允许用户修改提取字段，明确不提供疾病诊断。</p></div>
+        <div class="project"><div class="project-top"><b>Lucid</b><span class="tag warn">研究原型 / 高风险领域</span></div><p>HackPrinceton Fall '26 总冠军。用手持设备采集信息、运行 96 个物理仿真假设并挑战首选结论，医护人员批准后才发送预警。仓库明确未经过临床验证，属于筛查辅助研究原型。</p></div>
+        <div class="project"><div class="project-top"><b>MapleTrace</b><span class="tag good">获奖项目页</span></div><p>把一批证据文件整理成调查白板，关系边可追溯原文，重点标记矛盾点和仍需补充的证据。</p></div>
+        <div class="project"><div class="project-top"><b>Gatekeeper / oqed / Playtest Agent</b><span class="tag good">仓库已核对</span></div><p>安全扫描要求结论引用真实代码行；代码优化要求测试或等价证明；游戏测试要求回放重现。它们共同强调：模型提案必须经过独立检查。</p></div>
+      </div>
+      <div class="insight">对产品的启发：一个“看起来合理”的 AI 结果不等于事实。应把来源、模型置信度、规则验证、用户修正和最终状态分开记录，证据不足时宁可显示“待确认”。</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="trend-4">
+  <div class="section-kicker">05 / TREND FOUR</div>
+  <h2>个人化审美与物理世界接管：AI 从屏幕延伸到现实</h2>
+  <p class="lead">AI 开始把个人偏好、身体状态、真实设备和现实约束纳入操作过程。它不只告诉用户“可以这样做”，还尝试在用户授权下控制软件、设备或模拟环境。</p>
+  <article class="trend">
+    <div class="trend-head">
+      <div class="trend-intro">
+        <div class="trend-no">TREND 04 · PERSONALIZED / EMBODIED AI</div>
+        <h3>把灵感变成体验，把意图变成操作</h3>
+        <p>个人化不再只是推荐标签。视觉模型可以理解用户想要的风格，多模态 Agent 可以读取真实屏幕，甚至通过低成本硬件操作没有开放 API 的应用。</p>
+      </div>
+      <div class="trend-visual">
+        <svg viewBox="0 0 520 260" role="img" aria-label="虚拟试衣与真实设备控制的概念插画">
+          <g transform="translate(40 22)"><rect width="168" height="210" rx="25" fill="#182c47" stroke="#9db6f1" stroke-opacity=".6"/><rect x="17" y="17" width="134" height="176" rx="17" fill="#243b5d"/><circle cx="84" cy="69" r="25" fill="#d4a38c"/><path d="M54 67 Q58 25 94 37 Q112 43 112 72 Q95 57 54 67Z" fill="#473c58"/><path d="M48 157 Q50 104 84 101 Q119 103 121 157 L111 187 H56Z" fill="#bba2ff"/><path d="M63 117 L84 138 L105 117" stroke="#ebe4ff" stroke-width="3" fill="none"/><text x="84" y="207" fill="#cfdbf1" font-size="9" text-anchor="middle">PERSONAL STYLE TWIN</text></g>
+          <path d="M220 126 H279" stroke="#70e1ec" stroke-width="2"/><path d="M270 118 L280 126 L270 134" stroke="#70e1ec" fill="none" stroke-width="2"/>
+          <g transform="translate(292 27)"><rect width="186" height="205" rx="23" fill="#192d47" stroke="#70e1ec" stroke-opacity=".65"/><rect x="16" y="17" width="154" height="115" rx="12" fill="#263e5a"/><rect x="28" y="29" width="59" height="87" rx="8" fill="#415677"/><path d="M44 51 L57 41 L72 51 L66 87 L50 87Z" fill="#f0adbb"/><rect x="99" y="29" width="58" height="87" rx="8" fill="#3a526f"/><path d="M110 49 L128 39 L145 49 L140 91 L115 91Z" fill="#92e0e7"/><circle cx="94" cy="163" r="20" fill="#203e43" stroke="#c8f17b" stroke-width="2"/><path d="M84 163 L92 171 L106 154" fill="none" stroke="#c8f17b" stroke-width="3"/><text x="94" y="199" fill="#d6e5f8" font-size="10" text-anchor="middle">VISUAL + DEVICE ACTION</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="trend-body">
+      <div class="project-grid">
+        <div class="project"><div class="project-top"><b>Anywear</b><span class="tag good">仓库已核对</span></div><p>用户截取社交媒体或商品穿搭，一张全身照建立试衣分身，再结合肤况分析和 YouCam 虚拟试穿。产品明确说明 VTO 是视觉预览，不是尺码/合身度模拟。</p></div>
+        <div class="project"><div class="project-top"><b>Ode / ode-muse-body</b><span class="tag good">仓库已核对</span></div><p>用 ESP32 蓝牙键鼠输入连接闲置 iPad，Agent 读取真实屏幕、语音交流并操作原生 App。它证明低成本物理桥接能扩大 Agent 可触达的应用范围，但仍需要设备校准、权限和人工监管。</p></div>
+        <div class="project"><div class="project-top"><b>Play It First</b><span class="tag warn">模拟场景</span></div><p>多人经营模拟沙盘，让创业者先在虚拟咖啡馆里尝试布局和运营。仓库说明随附练习物业为虚构样例，适合启发模拟体验，不应宣传成已接入真实商业物业数据。</p></div>
+        <div class="project"><div class="project-top"><b>Synthexis / ControlAnything</b><span class="tag good">仓库已核对</span></div><p>自然语言生成动作映射，手势或语音最终控制真实音乐插件、设备或 AR 控件。AI 从“回答如何操作”迈向“生成操作并确认执行结果”。</p></div>
+      </div>
+      <div class="insight">对产品的启发：把用户现有资产和现实环境作为起点，比要求用户重新录入一切更容易形成首次体验。对于设备控制、购物或修改设置等副作用明显的动作，授权与确认要在设计初期建立。</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="trend-5">
+  <div class="section-kicker">06 / TREND FIVE</div>
+  <h2>开发者上下文与冲突感知记忆：让 Agent 知道什么该记住</h2>
+  <p class="lead">简单摘要会丢失细节，滑动窗口会遗忘旧信息，普通向量检索也可能把过期信息当成当前事实。新一代记忆系统开始强调来源、时间、冲突、可逆操作和用户控制。</p>
+  <article class="trend">
+    <div class="trend-head">
+      <div class="trend-intro">
+        <div class="trend-no">TREND 05 · CONTEXT ENGINEERING</div>
+        <h3>记忆需要能看见、能纠错、能被控制</h3>
+        <p>上下文管理不只是“存更多”，还要知道信息从哪里来、是否过期、与新信息是否冲突，以及 Agent 何时可以把旧内容重新展开。</p>
+      </div>
+      <div class="trend-visual">
+        <svg viewBox="0 0 520 260" role="img" aria-label="多层记忆节点与冲突检测">
+          <g transform="translate(35 38)">
+            <rect x="0" y="0" width="130" height="48" rx="12" fill="#1b3651" stroke="#70e1ec"/><text x="65" y="20" text-anchor="middle" fill="#dbfaff" font-size="11">旧安排</text><text x="65" y="35" text-anchor="middle" fill="#98b5c9" font-size="9">source A · 09/12</text>
+            <rect x="0" y="82" width="130" height="48" rx="12" fill="#3a304c" stroke="#bba2ff"/><text x="65" y="102" text-anchor="middle" fill="#e6d9ff" font-size="11">新通知</text><text x="65" y="117" text-anchor="middle" fill="#b6a5d7" font-size="9">source B · 10/08</text>
+            <rect x="0" y="164" width="130" height="48" rx="12" fill="#213d38" stroke="#c8f17b"/><text x="65" y="184" text-anchor="middle" fill="#e4ffc9" font-size="11">已确认事实</text><text x="65" y="199" text-anchor="middle" fill="#b1c79a" font-size="9">source C · current</text>
+          </g>
+          <path d="M170 62 H233 L260 107 M170 106 H260 M170 190 H233 L260 150" fill="none" stroke="#8398b6" stroke-width="2"/>
+          <g transform="translate(260 79)"><path d="M46 0 L88 72 L46 144 L4 72Z" fill="#2a354e" stroke="#ffbd8e" stroke-width="2"/><circle cx="46" cy="54" r="16" fill="#4d3944"/><path d="M46 43 V59 M46 67 V69" stroke="#ffcfaa" stroke-width="3" stroke-linecap="round"/><text x="46" y="94" text-anchor="middle" fill="#ffcfaa" font-size="10">冲突检测</text><text x="46" y="108" text-anchor="middle" fill="#c8c4d0" font-size="8">时间 / 来源 / 权重</text></g>
+          <path d="M356 151 H397" stroke="#c8f17b" stroke-width="2"/><path d="M389 143 L398 151 L389 159" stroke="#c8f17b" fill="none" stroke-width="2"/>
+          <g transform="translate(402 80)"><rect width="95" height="132" rx="14" fill="#193d3a" stroke="#c8f17b"/><circle cx="47" cy="36" r="17" fill="#2c5b4c"/><path d="M38 36 L45 43 L58 27" stroke="#d9ffb0" fill="none" stroke-width="3"/><text x="47" y="74" text-anchor="middle" fill="#eaffd1" font-size="10">人工确认</text><text x="47" y="91" text-anchor="middle" fill="#a8c6b0" font-size="9">保留来源</text><text x="47" y="107" text-anchor="middle" fill="#a8c6b0" font-size="9">可回滚</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="trend-body">
+      <div class="project-grid">
+        <div class="project"><div class="project-top"><b>Accordion</b><span class="tag good">仓库已核对</span></div><p>把 Agent 上下文按区块可视化，支持折叠、展开、固定与自动策略。重点是可逆、用户可控，且近期工作上下文可被保护；其 README 也提醒当前基准结果仍属于早期实验。</p></div>
+        <div class="project"><div class="project-top"><b>MemoryMesh</b><span class="tag good">仓库已核对</span></div><p>处理课程通知与时间表。迟到的旧通知不能覆盖现行时间，同级冲突会并列显示等待修正，回答可追溯到原始页面和表格单元格。</p></div>
+        <div class="project"><div class="project-top"><b>Hackathon Agent Board</b><span class="tag good">仓库已核对</span></div><p>用一个置顶 GitHub Issue 做多 Agent 交接板。成员 Agent 发布完成情况，并 @ 下一个负责人的 Agent，降低团队协作时的隐式上下文丢失。</p></div>
+        <div class="project"><div class="project-top"><b>Agent2Learn / NANDA Town</b><span class="tag good">仓库已核对</span></div><p>前者让个人资料可检索、可引用；后者把 Agent 间的身份、信任、协议、记忆和故障做成可重复测试的基础设施。</p></div>
+      </div>
+      <div class="insight">对产品的启发：个人记忆不是越多越好。需要区分事实与推断、当前状态与历史版本、用户确认与模型猜测，并让用户可以查看来源、处理冲突、撤销错误更新。</div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="disruption">
+  <div class="section-kicker">07 / BUSINESS MODEL SHIFT</div>
+  <h2>AI 对业务的颠覆，至少发生在四个层面</h2>
+  <p class="lead">把 AI 看成一个“更聪明的入口”会低估变化。更大的机会来自把原本需要多个岗位、多个软件和多轮人工交接的工作压缩成一个有边界的智能工作流。</p>
+  <div class="two-col">
+    <div class="illustration">
+      <svg viewBox="0 0 560 330" role="img" aria-label="传统多步业务流程被智能任务系统压缩">
+        <g fill="none" stroke="#58708f" stroke-width="2">
+          <path d="M82 70 H475 M82 150 H475 M82 230 H475"/>
+          <path d="M82 70 V230 M180 70 V230 M278 70 V230 M376 70 V230 M475 70 V230" stroke-dasharray="3 7" opacity=".4"/>
+        </g>
+        <g fill="#152941" stroke="#6887ab">
+          <rect x="28" y="35" width="108" height="70" rx="12"/><rect x="154" y="35" width="108" height="70" rx="12"/><rect x="280" y="35" width="108" height="70" rx="12"/><rect x="406" y="35" width="108" height="70" rx="12"/>
+          <rect x="28" y="195" width="486" height="66" rx="15" fill="#1b3e40" stroke="#79c9b8"/>
+        </g>
+        <g fill="#d7e7f9" font-size="12" text-anchor="middle"><text x="82" y="64">搜集信息</text><text x="208" y="64">人工判断</text><text x="334" y="64">多个系统录入</text><text x="460" y="64">跟进与复核</text></g>
+        <g stroke="#70e1ec" stroke-width="2" fill="none"><path d="M137 70 H151 M263 70 H277 M389 70 H403"/><path d="M143 64 L151 70 L143 76 M269 64 L277 70 L269 76 M395 64 L403 70 L395 76"/></g>
+        <g fill="#e9fff0" text-anchor="middle"><text x="271" y="225" font-size="17" font-weight="700">一个目标 → Agent 编排 → 可验证交付</text><text x="271" y="245" font-size="10" opacity=".7">上下文、权限、证据、回退集中在同一条链路</text></g>
+        <g fill="#c8f17b" font-size="10"><text x="28" y="20">TRADITIONAL WORKFLOW</text><text x="28" y="290">AGENTIC WORKFLOW</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="mini-card" style="margin-bottom:12px"><span class="tag cyan">01 · 输入成本</span><h4 style="margin-top:8px">从手动录入到自然输入</h4><p>语音、照片、屏幕和视频成为业务入口，降低第一次使用成本。比如口语学习不必先选题，用户直接说出真实需求。</p></div>
+      <div class="mini-card" style="margin-bottom:12px"><span class="tag cyan">02 · 交付成本</span><h4 style="margin-top:8px">从工具操作到任务执行</h4><p>Agent 串联多个工具，将检索、比较、填写、检查和交接压缩为一段受控工作流。</p></div>
+      <div class="mini-card" style="margin-bottom:12px"><span class="tag cyan">03 · 个性化成本</span><h4 style="margin-top:8px">从通用服务到个人状态驱动</h4><p>长期记忆让产品知道用户的偏好、能力、资产和历史问题，减少每次重新解释。</p></div>
+      <div class="mini-card"><span class="tag warn">04 · 信任成本</span><h4 style="margin-top:8px">从“相信模型”到“核验结果”</h4><p>来源、规则、测试、审批和审计，让 AI 进入以前无法托付给黑箱生成的业务。</p></div>
+    </div>
+  </div>
+  <div class="callout"><strong>最值得争取的产品位置：</strong> 成为用户某一类任务的“默认执行层”。当用户愿意把真实输入、长期上下文和关键操作交给你，产品才有机会从功能工具长成持续服务。</div>
+</section>
+
+<section class="section" id="opportunities">
+  <div class="section-kicker">08 / PRODUCT OPPORTUNITY MAP</div>
+  <h2>把趋势翻译成可以立项的产品机会</h2>
+  <p class="lead">下面区分了已有产品最容易承接的机会与可以进一步探索的新方向。它们是基于公开项目归纳出的产品判断，不代表比赛获奖方对市场的结论。</p>
+
+  <h3 style="margin-top:28px">A. 口语通：从 AI 陪聊升级为个人语言成长系统</h3>
+  <p class="muted">最有潜力的组合是 Learner Vault + Practice Compiler + Evidence-based Speaking Feedback。三者分别回答“记住什么、下一步练什么、为什么建议我改进”。</p>
+  <div class="architecture">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="口语通个人语言成长系统架构图">
+      <defs><linearGradient id="lv" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#70e1ec"/><stop offset="1" stop-color="#bba2ff"/></linearGradient></defs>
+      <g fill="#172b45" stroke="#6e91b7">
+        <rect x="20" y="45" width="190" height="74" rx="15"/><rect x="20" y="151" width="190" height="74" rx="15"/><rect x="20" y="257" width="190" height="74" rx="15"/>
+        <rect x="400" y="45" width="220" height="74" rx="15"/><rect x="400" y="151" width="220" height="74" rx="15"/><rect x="400" y="257" width="220" height="74" rx="15"/>
+        <rect x="790" y="102" width="190" height="176" rx="18" fill="#1e3b3b" stroke="#8bc99e"/>
+      </g>
+      <g fill="#e9f3ff" font-size="15" font-weight="700" text-anchor="middle">
+        <text x="115" y="75">拍照 / 语音</text><text x="115" y="181">AI 对话 / 场景</text><text x="115" y="287">历史会话 / 云记忆</text>
+        <text x="510" y="75">Learner Vault</text><text x="510" y="181">Practice Compiler</text><text x="510" y="287">Evidence Feedback</text>
+        <text x="885" y="165">持续学习画像</text><text x="885" y="195">掌握度 / 错误</text><text x="885" y="220">复习队列</text><text x="885" y="245">下一轮任务</text>
+      </g>
+      <g fill="#9eb2cc" font-size="10" text-anchor="middle"><text x="115" y="98">原始素材与来源</text><text x="115" y="204">真实任务与练习</text><text x="115" y="310">个人长期上下文</text><text x="510" y="98">词句 / 录音 / 错误资产</text><text x="510" y="204">自然语言目标 → Task Preset</text><text x="510" y="310">原音定位 / 建议 / 用户确认</text></g>
+      <g stroke="url(#lv)" stroke-width="2" fill="none">
+        <path d="M210 82 H400 M210 188 H400 M210 294 H400"/>
+        <path d="M620 82 H700 V150 H790 M620 188 H790 M620 294 H700 V230 H790"/>
+        <path d="M885 278 V350 H510 V335"/>
+      </g>
+      <g fill="#70e1ec"><circle cx="210" cy="82" r="4"/><circle cx="210" cy="188" r="4"/><circle cx="210" cy="294" r="4"/><circle cx="790" cy="188" r="4"/></g>
+      <text x="500" y="370" fill="#9bb2d0" font-size="10" text-anchor="middle">每次练习的结果反过来更新个人画像与下一轮练习</text>
+    </svg>
+  </div>
+  <div class="grid-3">
+    <div class="card opportunity"><div class="number">OPPORTUNITY 01 / P1</div><h3>Learner Vault</h3><p>统一词汇、短语、句子、语法错误、发音记录、场景资产和学习来源。保存原始材料、模型推断和用户确认状态。</p><div class="impact">目标：让每次学到的内容在下一次练习中被用上。</div><div><span class="data-pill">source_id</span><span class="data-pill">confidence</span><span class="data-pill">mastery_state</span></div></div>
+    <div class="card opportunity"><div class="number">OPPORTUNITY 02 / P1</div><h3>Practice Compiler</h3><p>用户说“我下周出差，练到能应对机场和酒店追问”，系统转成标准任务、难度、目标表达、成功条件和复习计划。</p><div class="impact">目标：缩短从想学到开始有效练习的路径。</div><div><span class="data-pill">Task Preset</span><span class="data-pill">Learner Profile</span><span class="data-pill">AI Context</span></div></div>
+    <div class="card opportunity"><div class="number">OPPORTUNITY 03 / P1</div><h3>Evidence-based Feedback</h3><p>反馈回到原始录音与转写，逐句展示原句、建议句、理由和时间片段，用户确认后再进入错误本和复习队列。</p><div class="impact">目标：让用户知道哪里需要改，并能在后续验证是否改好。</div><div><span class="data-pill">audio_timeline</span><span class="data-pill">user_confirmed</span><span class="data-pill">review_queue</span></div></div>
+  </div>
+  <div class="grid-2" style="margin-top:14px">
+    <div class="card opportunity"><div class="number">OPPORTUNITY 04 / P2</div><h3>Saved Media → Micro Lesson</h3><p>把用户主动提交的截图、音频、文章变成 30 秒至 3 分钟的微型学习内容，保留片段定位，生成短语卡与迁移练习。</p><div class="impact">增长机会：把“收藏”转化为真实学习行为。</div></div>
+    <div class="card opportunity"><div class="number">OPPORTUNITY 05 / P2</div><h3>任务型场景教练</h3><p>咖啡店、机场、酒店、超市、校园等场景，按任务状态推进，出现追问、缺货、改期等变化，结束后核验是否完成。</p><div class="impact">留存机会：重复练习能看到能力迁移，而不只是聊天次数增加。</div></div>
+  </div>
+  <div class="caveat">口语通的技术边界：先复用现有词汇本、句子本、错误本、场景本、AI Context 与复习队列，避免重做 UI。第一版使用受控任务模板；低置信度纠错需要用户确认；发音与自然度不要在证据不足时输出伪精确分数。</div>
+
+  <h3 style="margin-top:40px">B. VESTORIA：从“衣服数字化”转向“灵感到穿搭决策”</h3>
+  <div class="two-col">
+    <div>
+      <p>Anywear 验证了一个更低门槛的入口：用户先拿一张喜欢的穿搭截图，就可以体验风格识别和虚拟试穿，不必先录入几十件自己的衣服。VESTORIA 可以把这条路径与衣橱数字化结合起来。</p>
+      <div class="mini-card" style="margin:12px 0"><h4>可探索的体验链路</h4><p>截图灵感 → 识别单品与风格 → 试穿预览 → 匹配已有衣橱 → 发现缺失单品 → 生成采购清单 → 记录实际穿着反馈。</p></div>
+      <p class="small">差异化关键：利用用户已有服装资产和真实场景，给出“用衣橱里哪些单品接近这套效果”的建议。虚拟试穿图像不能当作尺码/合身度保证。</p>
+    </div>
+    <div class="illustration">
+      <svg viewBox="0 0 520 330" role="img" aria-label="从灵感截图生成个人穿搭和衣橱匹配">
+        <rect x="22" y="22" width="130" height="270" rx="23" fill="#192d48" stroke="#8ca9e3"/><rect x="34" y="40" width="106" height="232" rx="14" fill="#263c5b"/>
+        <rect x="45" y="53" width="84" height="104" rx="9" fill="#5e6685"/><circle cx="87" cy="84" r="16" fill="#e6b69b"/><path d="M63 147 Q66 102 87 101 Q113 103 116 147Z" fill="#c4a8ec"/>
+        <rect x="45" y="169" width="84" height="83" rx="9" fill="#3b506f"/><path d="M61 198 L86 185 L112 199 L106 236 H67Z" fill="#f3b4c7"/>
+        <path d="M164 156 H220" stroke="#70e1ec" stroke-width="2"/><path d="M211 148 L221 156 L211 164" stroke="#70e1ec" fill="none" stroke-width="2"/>
+        <rect x="232" y="22" width="266" height="270" rx="23" fill="#192e48" stroke="#70e1ec" stroke-opacity=".7"/>
+        <rect x="248" y="40" width="234" height="145" rx="13" fill="#263f5e"/>
+        <circle cx="365" cy="77" r="23" fill="#deb19c"/><path d="M336 75 Q340 39 372 51 Q388 57 389 82 Q373 63 336 75Z" fill="#47384e"/>
+        <path d="M321 161 Q323 105 365 104 Q407 107 410 161Z" fill="#96e0e4"/><path d="M344 120 L365 143 L388 120" fill="none" stroke="#eaffff" stroke-width="3"/>
+        <g transform="translate(254 202)"><rect width="104" height="67" rx="10" fill="#2d455f"/><path d="M30 15 L52 7 L75 15 L68 54 H37Z" fill="#c6a6ef"/><text x="52" y="62" text-anchor="middle" fill="#cfdcf0" font-size="8">已有单品</text></g>
+        <g transform="translate(372 202)"><rect width="104" height="67" rx="10" fill="#2d455f"/><path d="M30 17 L52 7 L76 17 L69 54 H36Z" fill="#f1b2c4"/><text x="52" y="62" text-anchor="middle" fill="#cfdcf0" font-size="8">待补单品</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">C. PowerContext / 开发者工具：让 Agent 记忆成为可视、可控的基础设施</h3>
+  <div class="grid-2">
+    <div class="card"><h3>Context Control</h3><p>参考 Accordion，把对话、工具结果、代码读取和项目状态做成可折叠、可恢复、可固定的上下文区块，避免简单总结造成不可逆信息损失。</p></div>
+    <div class="card"><h3>Conflict-aware Memory</h3><p>参考 MemoryMesh，把新旧决策、配置、需求变更、事实来源和生效时间关联起来。检测到冲突时保留版本并请求确认，不让新旧信息静默混用。</p></div>
+  </div>
+
+  <h3 style="margin-top:40px">D. 内部研发效率：让 Agent 自己验证 Demo 与产品流程</h3>
+  <div class="two-col">
+    <div class="illustration">
+      <svg viewBox="0 0 520 280" role="img" aria-label="Agent真实操作浏览器并生成证据测试报告">
+        <rect x="26" y="28" width="286" height="190" rx="17" fill="#182d49" stroke="#8cb0df"/><rect x="26" y="28" width="286" height="29" rx="17" fill="#263f5f"/><circle cx="47" cy="42" r="4" fill="#ff9f9f"/><circle cx="62" cy="42" r="4" fill="#ffcf8e"/><circle cx="77" cy="42" r="4" fill="#c8f17b"/><rect x="44" y="75" width="112" height="123" rx="10" fill="#263b57"/><rect x="169" y="75" width="125" height="53" rx="9" fill="#314c6d"/><rect x="169" y="139" width="125" height="59" rx="9" fill="#29465e"/><path d="M187 157 H270 M187 170 H249 M187 183 H262" stroke="#8eaed3" stroke-width="4" stroke-linecap="round"/>
+        <path d="M315 120 H356" stroke="#70e1ec" stroke-width="2"/><path d="M347 112 L357 120 L347 128" stroke="#70e1ec" fill="none" stroke-width="2"/>
+        <rect x="368" y="47" width="125" height="170" rx="16" fill="#1c3a39" stroke="#c8f17b"/><circle cx="430" cy="87" r="19" fill="#2c554d"/><path d="M420 87 L428 95 L442 78" stroke="#d9ffa8" fill="none" stroke-width="3"/><text x="430" y="125" fill="#ebffd5" font-size="12" text-anchor="middle">E2E PASS</text><path d="M389 143 H472 M389 158 H463 M389 173 H448" stroke="#779f95" stroke-width="5" stroke-linecap="round"/><text x="430" y="199" fill="#b8d9c3" font-size="9" text-anchor="middle">SCREEN + LOG + REPLAY</text>
+        <text x="170" y="253" fill="#a8bdd9" font-size="11" text-anchor="middle">真实点击 → 关键状态 → 失败截图 → 可复现报告</text>
+      </svg>
+    </div>
+    <div>
+      <p>Playtest Agent 的方法可以转化为你们 H5 Demo 和真实产品的自动验收工具。Agent 可以帮助生成操作路径、解释 Console 异常、归纳失败原因，但 PASS / FAIL 必须来自浏览器真实点击、DOM 状态和明确断言。</p>
+      <div class="mini-card"><h4>先覆盖当前高风险路径</h4><p>学习 Tab → 入口卡片 → AI 对话 → 返回；历史会话 → 恢复会话；深浅色切换；窄屏图片/相册弹层；关键表单提交和异常回退。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="section-kicker">09 / EXECUTION ROADMAP</div>
+  <h2>不需要一次做完，按价值和依赖递进</h2>
+  <p class="lead">口语通的近期路线应该优先利用已有的数据结构与任务上下文。先减少当前交互风险，再把学习资产连起来，最后才扩展到更主动的学习编排和外部生态。</p>
+  <div class="roadmap">
+    <div class="roadmap-step"><small>PHASE A · NOW</small><b>先把核心路径做可靠</b><p>修复学习入口与对话返回；补 Playwright E2E；把 Demo 模拟与真实服务状态标清楚；固定核心回归集。</p></div>
+    <div class="roadmap-step"><small>PHASE B · NEXT</small><b>让学习数据流动</b><p>统一 Learner Vault 来源字段；对话结束后生成可确认学习记录；支持从资产直接启动练习。</p></div>
+    <div class="roadmap-step"><small>PHASE C · BUILD</small><b>让学习任务更主动</b><p>自然语言生成有限 Task Preset；按画像调整难度；为练习建立成功条件与证据反馈。</p></div>
+    <div class="roadmap-step"><small>PHASE D · EXPAND</small><b>开放内部能力</b><p>稳定 API / Tool 契约；评估 Skill / MCP、教师端和企业学习接入；再根据使用数据判断硬件方向。</p></div>
+  </div>
+
+  <h3 style="margin-top:36px">每个方向都要用行为指标验证</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>方向</th><th>最重要的验证指标</th><th>容易被误用的虚荣指标</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Learner Vault</strong></td><td>7 天内再次检索/用于练习的资产比例；重复错误下降；用户确认率</td><td>累计保存词条总数、AI 自动抽取数量</td></tr>
+        <tr><td><strong>Practice Compiler</strong></td><td>提出目标后启动练习的转化率；完成率；复练率；目标相关性评分</td><td>生成了多少个 Task Preset</td></tr>
+        <tr><td><strong>Speaking Feedback</strong></td><td>建议采纳率；原音回听率；同类错误在后续练习的改善率</td><td>模型给出的总分、反馈条数</td></tr>
+        <tr><td><strong>Micro Lesson</strong></td><td>素材到微课转化率；完成率；表达迁移到对话的比例</td><td>导入链接数、生成卡片数</td></tr>
+        <tr><td><strong>E2E 回放</strong></td><td>关键流程覆盖率；缺陷复现时间；合并后回归通过率；线上回归缺陷数</td><td>自动化测试脚本总行数</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="meeting">
+  <div class="section-kicker">10 / DISCUSSION AGENDA</div>
+  <h2>可以直接拿去开会的产品命题</h2>
+  <div class="grid-2">
+    <div class="card"><span class="tag cyan">01 · 定位</span><h3 style="margin-top:12px">口语通要成为“个人语言记忆系统”吗？</h3><p>用户的词句、错误与场景能否长期累积，并在未来的练习中持续发挥作用？</p></div>
+    <div class="card"><span class="tag cyan">02 · 价值</span><h3 style="margin-top:12px">一次对话结束，用户真正带走了什么？</h3><p>除了聊天记录，能否带走经过确认的表达、错误证据和下一步练习？</p></div>
+    <div class="card"><span class="tag cyan">03 · 体验</span><h3 style="margin-top:12px">能否用一句话启动一个有结果的练习？</h3><p>用户说出真实目标，系统自动设置任务、难度、上下文与完成标准。</p></div>
+    <div class="card"><span class="tag cyan">04 · 信任</span><h3 style="margin-top:12px">口语反馈能否回到原始录音？</h3><p>用户是否能听到当时说了什么，理解为什么要修改，并确认系统判断是否正确？</p></div>
+    <div class="card"><span class="tag cyan">05 · 平台</span><h3 style="margin-top:12px">哪些能力值得沉淀为 Skill / MCP？</h3><p>练习生成、资产检索、保存表达、加入复习队列是否能被内部其他产品或外部 Agent 调用？</p></div>
+    <div class="card"><span class="tag cyan">06 · 交付</span><h3 style="margin-top:12px">Demo 能否像真实产品一样被验收？</h3><p>关键点击路径是否可自动回放？失败是否有截图、日志和可重复的复现步骤？</p></div>
+  </div>
+  <div class="callout"><strong>建议会议结论：</strong> 短期先投资源在学习入口真实交互验收；产品方向上优先验证 Learner Vault、Practice Compiler 和证据化反馈的组合；VESTORIA 与开发者工具方向分别做小规模概念验证，避免多个方向同时进入重开发。</div>
+</section>
+
+<section class="section" id="sources">
+  <div class="section-kicker">11 / SOURCE DIRECTORY</div>
+  <h2>资料索引</h2>
+  <p class="lead">以下为本稿使用的公开仓库、赛事项目页和主办方来源。项目页面自述的奖项、能力范围与测试状态，仍应以对应仓库当前版本和主办方公告为准。GitHub Star 数量会变化，因此本稿不把 Star 数作为产品质量指标。</p>
+  <div class="source-filter">
+    <button class="active" data-filter="all">全部来源</button>
+    <button data-filter="公开仓库">公开仓库</button>
+    <button data-filter="Devpost 项目页">Devpost</button>
+    <button data-filter="赛事官方获奖介绍">官方获奖</button>
+    <button data-filter="官方赛事页">赛事页面</button>
+    <button data-filter="官方总结">官方总结</button>
+  </div>
+  <input class="source-search" id="sourceSearch" placeholder="搜索项目 / 赛事名称…" aria-label="搜索资料来源">
+  <div class="table-wrap">
+    <table id="sourceTable">
+      <thead><tr><th style="width:23%">项目 / 赛事</th><th>本次参考内容</th><th style="width:100px">来源</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Port:World</strong><small>公开仓库</small></td><td>Ray-Ban Meta 眼镜、跨会话视觉记忆、实时语音与工具调用；README 自述 Mistral Worldwide Hackathon Top 10 与 Future Unicorn 奖。</td><td><a href="https://github.com/portworld/PortWorld" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Ankh</strong><small>Devpost 项目页</small></td><td>LA Hacks 主办的 AI Hackathon 2026 总冠军；Route Memory 将重点放在熟悉路线的变化检测。</td><td><a href="https://devpost.com/software/ankh-7hxn28" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>IPheromone</strong><small>公开仓库</small></td><td>MIT Hard Mode Hardware AI Hackathon Connect Track 获奖；语音画像、Agent-to-Agent 匹配与气味/触觉反馈。</td><td><a href="https://github.com/Polpii/IPheromone" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>McDonald&#x27;s Burger Studio</strong><small>公开仓库</small></td><td>连接麦当劳 MCP 查询工具，以真实菜单商品、价格和营养数据构建可组合汉堡。</td><td><a href="https://github.com/Alex-star-arch/mcd-burger-studio" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>McDonald&#x27;s Nutrition Expert</strong><small>公开仓库</small></td><td>README 标注接入官方 MCP 35 个工具、160 条营养数据；展示营养计算到推荐/点餐的业务链路。</td><td><a href="https://github.com/clawgeek/mcd-nutrition-expert" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>PayPal Commerce Agent</strong><small>公开仓库</small></td><td>AI 提议购物车；PayPal Sandbox 由人审批支付；AI 没有直接支付工具。</td><td><a href="https://github.com/oemeraydemir/paypal-commerce-agent" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Kit+ty</strong><small>赛事官方获奖介绍</small></td><td>RGB Agentic Dollars Hackathon 2026 冠军；AI 读取票据并建议分摊，确定性代码计算金额。</td><td><a href="https://rgbprotocol.org/rgb-protocol-association-agentic-dollars-hackathon-winners/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MEDUCID</strong><small>公开仓库</small></td><td>原始化验单与提取结果并排核对，按报告印刷的参考区间解释，明确不做诊断。</td><td><a href="https://github.com/anshk1234/MEDUCID" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Lucid</strong><small>公开仓库</small></td><td>HackPrinceton Fall &#x27;26 Best Overall；物理传感 + 96 组仿真假设 + 反证检查 + 医护人员确认，README 明确未临床验证。</td><td><a href="https://github.com/at350/hackprinceton-fall-2026" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MapleTrace</strong><small>Devpost 获奖项目页</small></td><td>HackPrinceton Fall &#x27;26 AI-Driven Forensics 获奖；把 ZIP 证据转为带出处的调查图并呈现矛盾与缺失证据。</td><td><a href="https://devpost.com/software/mapletrace" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MapleTrace · GitHub</strong><small>公开仓库</small></td><td>HackPrinceton Fall 2026 原型仓库；包含可回放证据板、哈希审计链和来源校验。案例数据为虚构数据。</td><td><a href="https://github.com/meizuflux/hackprinceton-f26" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Anywear</strong><small>公开仓库</small></td><td>YouCam API Skin AI &amp; Apparel VTO Hackathon；截图穿搭、个人数字分身、肤况分析与虚拟试穿。</td><td><a href="https://github.com/uiharu-kazari/anywear" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Ode / ode-muse-body</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon；通过约 5 美元 ESP32 将多模态 Agent 连接到 iPad 的真实触控操作。</td><td><a href="https://github.com/hubeiqiao/ode-muse-body" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Accordion</strong><small>公开仓库</small></td><td>UC Berkeley AI Hackathon 2026 获奖项目；可视化、可逆的 Agent 上下文折叠与管理。</td><td><a href="https://github.com/a-Fig/Accordion" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MemoryMesh</strong><small>公开仓库</small></td><td>带来源定位的通知/日程记忆；旧通知不覆盖新安排，同级冲突保留待确认。</td><td><a href="https://github.com/PrathamSavvant/spectov-memorymesh" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Hackathon Agent Board</strong><small>公开仓库</small></td><td>共享置顶 GitHub Issue，让不同成员的 Coding Agent 通过 @ 提及交接任务。</td><td><a href="https://github.com/azizu06/hackathon-agent-board" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Agent2Learn</strong><small>公开仓库</small></td><td>个人课程资料本地化、原文与 Markdown 双存、索引与行号引用，供 Agent 检索和引用。</td><td><a href="https://github.com/ManagementMO/agent2learn" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Punchwalk</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon Startup Track 冠军；语音/视频转带时间戳证据的验收清单。</td><td><a href="https://github.com/lucianobogo/punchwalk" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Playtest Agent</strong><small>公开仓库</small></td><td>让 Agent 操作游戏后再回放问题两次，以截图、状态变化与第二模型复核。</td><td><a href="https://github.com/Midknight56/playtest-agent" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Gatekeeper</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon Indie Track 第二名；恶意包分析、证据引用检查与安装拦截。</td><td><a href="https://github.com/lb2002/gatekeeper" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Synthexis</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon Best Creative Build；自然语言把动作映射到音乐插件参数，尽量本地运行。</td><td><a href="https://github.com/smashburger-dev/synthexis" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>oqed</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon Best Agentic Use Case；模型提出优化，符号证明、测试与基准决定是否采纳。</td><td><a href="https://github.com/IgnacioSearles/oqed" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>NANDA Town</strong><small>公开仓库</small></td><td>多 Agent 协作/交易的故障注入测试场，提供可回放、可验证的证据包。</td><td><a href="https://github.com/projnanda/nandatown" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>ControlAnything</strong><small>公开仓库</small></td><td>Meta Global AI Developer Hackathon Indie Track 冠军；Agent 生成设备连接器、测试并交付 AR 控件。</td><td><a href="https://github.com/Apolotary/controlanything" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Aura Voice Document</strong><small>公开仓库</small></td><td>Android XR 语音设备助手，将回答与原始说明书页面并排呈现。</td><td><a href="https://github.com/AfterNow/aura-documention-voice-agent" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>ForgePilot</strong><small>公开仓库</small></td><td>把研究结果转成可移植 MCP/PWA 工具包，强调身份、权限边界与可审计配置。</td><td><a href="https://github.com/Aitherium/forgepilot" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Play It First</strong><small>公开仓库</small></td><td>HackPrinceton Fall &#x27;26 获奖；把咖啡馆经营做成多人模拟沙盘；仓库注明练习物业为虚构样例。</td><td><a href="https://github.com/farhanmir/playitfirst" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>AI Hackathon 2026 by LA Hacks</strong><small>赛事项目页</small></td><td>Ankh 以智能眼镜 Route Memory 获得总冠军。</td><td><a href="https://la-ai-hackathon-2026.devpost.com/project-gallery" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Meta Global AI Developer Hackathon</strong><small>官方赛事总结</small></td><td>2026-10-26 至 11-04 举办；官方公布获奖项目与演示、代码入口。</td><td><a href="https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>Mistral Worldwide Hackathon 2026</strong><small>官方赛事页</small></td><td>全球多城市/线上 48 小时活动；Port:World README 自述进入 Top 10。</td><td><a href="https://worldwide-hackathon.mistral.ai/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>RGB Agentic Dollars Hackathon</strong><small>赛事官方获奖介绍</small></td><td>2026-10-17 至 10-18 举办；官方公布 Kit+ty 冠军。</td><td><a href="https://rgbprotocol.org/rgb-protocol-association-agentic-dollars-hackathon-winners/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>HackPrinceton Fall &#x27;26 项目汇总</strong><small>项目目录</small></td><td>项目获奖列表与 Devpost 信息汇总；具体排名以项目/主办方页面为准。</td><td><a href="https://tensorhack.com/hackathons/devpost-hackprinceton-fall-26" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>AI Hackathon 2026 @ UC Berkeley</strong><small>公开仓库/获奖说明</small></td><td>Accordion README 自述为 UC Berkeley AI Hackathon 2026 获奖项目。</td><td><a href="https://github.com/a-Fig/Accordion" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MIT / HCLTech NandaHack</strong><small>官方赛事页</small></td><td>关注 Agent 之间的发现、协作、信任和协议。</td><td><a href="https://nandahack.media.mit.edu/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>GitLab AI Hackathon Winners</strong><small>官方总结</small></td><td>观察 Agent 如何进入开发、审查、测试与团队工作流。</td><td><a href="https://about.gitlab.com/blog/gitlab-ai-hackathon-2026-meet-the-winners/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>DataHub Agent Hackathon Winners</strong><small>官方总结</small></td><td>观察真实数据上下文、血缘与治理信息如何帮助 Agent 完成任务。</td><td><a href="https://datahub.com/blog/meet-the-winners-of-build-with-datahub-the-agent-hackathon/" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MLH HackNite</strong><small>赛事项目页</small></td><td>教育、语音、多模态与个人效率项目展示。</td><td><a href="https://www.mlh.com/events/hacknite/submissions" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MLH AI Engineer NYC 2026</strong><small>赛事项目页</small></td><td>AI Engineer 社区项目展示。</td><td><a href="https://www.mlh.com/events/ai-engineer-nyc-2026/submissions" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>MLH UnlockedHacks 2026</strong><small>赛事项目页</small></td><td>跨领域 AI 产品项目展示。</td><td><a href="https://www.mlh.com/events/unlockedhacks-2026/submissions" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+<tr><td><strong>AI Tinkerers Agents, Everywhere</strong><small>项目展示页</small></td><td>关注 Agent 与个人知识、真实工具和设备的连接。</td><td><a href="https://london.aitinkerers.org/hackathons/h_6xwsooXcdbo/showcase" target="_blank" rel="noopener">打开来源 ↗</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="caveat">
+    <strong>核验口径：</strong>“公开仓库”代表已检查仓库 README；“Devpost 项目页”代表核对项目描述与提交赛事；“官方获奖介绍/官方总结”代表采用主办方公布的信息。COCO 等未取得一手来源的线索单独标记，不纳入已验证趋势证据。用户提供的竞赛列表中，部分活动名称按其公开页面的正式名称表达，例如“AI Hackathon 2026 by LA Hacks”。
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><b style="color:#dce9fb">AI FRONTIER REVIEW</b><br>2026 下半年全球 AI 黑客松与公开项目观察</div>
+    <div>研究整理 · 2026.12.10<br>判断性质：公开项目观察 + 产品机会推演</div>
+    <div><a href="#top">回到顶部 ↑</a></div>
+  </div>
+  <p style="max-width:850px;margin-top:20px">说明：本页面为产品研究与内部讨论材料，不构成对项目商业成功、技术成熟度或赛事排名的保证。竞赛原型可能存在演示数据、未完成集成和未验证能力，使用时需回到来源核对。</p>
+</footer>
+</main>
+</div>
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+<script>
+const progress=document.getElementById('progress');
+const backtop=document.getElementById('backtop');
+function onScroll(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.transform=`scaleX(${max>0?window.scrollY/max:0})`;
+ backtop.classList.toggle('show',window.scrollY>700);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('themeBtn').addEventListener('click',()=>{
+ document.body.classList.toggle('light');
+ document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'切换深色':'切换浅色';
+});
+const tocLinks=[...document.querySelectorAll('.toc a')];
+const sections=tocLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+  }
+ });
+},{rootMargin:'-22% 0px -68% 0px'});
+sections.forEach(s=>observer.observe(s));
+let activeSourceFilter='all';
+const sourceTable=document.getElementById('sourceTable');
+const searchBox=document.getElementById('sourceSearch');
+function filterSources(){
+ const q=(searchBox.value||'').trim().toLowerCase();
+ [...sourceTable.tBodies[0].rows].forEach(row=>{
+  const type=row.cells[0].querySelector('small')?.textContent||'';
+  const text=row.textContent.toLowerCase();
+  row.style.display=(activeSourceFilter==='all'||type===activeSourceFilter)&&(!q||text.includes(q))?'':'none';
+ });
+}
+document.querySelectorAll('.source-filter button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.source-filter button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');activeSourceFilter=btn.dataset.filter;filterSources();
+ });
+});
+searchBox.addEventListener('input',filterSources);
+</script>
+</body>
+</html>

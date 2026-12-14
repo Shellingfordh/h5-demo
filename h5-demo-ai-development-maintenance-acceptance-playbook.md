@@ -8,6 +8,8 @@
 > **使用方式**：新项目开始时，先把本文交给 AI，再提供项目源码、需求资料和本次任务。将文中 `[项目变量]` 替换成实际信息；没有的信息由 AI 从仓库中读取，**禁止猜测**。  
 > **配套文档**（同仓，**必须一并交给 AI**）：  
 > - **`h5-demo-core-html-css-js-kit.md`** — **核心 HTML/CSS/JS 骨架与可复制代码**（壳、Token、主题陷阱、路由、SVG 图标、相机会话、聊天菜单、展示脱敏、Mock 适配器）。没有这份，只读文字手册不够落地。  
+> - **`h5-demo-general-reuse-handbook.md`** — 另一项目沉淀的通用制作方法、资产/商品/订单域经验、易错清单、测试矩阵与 AI 启动指令（已脱敏）。  
+> - **`starter/`** — 可直接打开的纯 HTML/CSS/JS 运行模板（Hash 路由、事件委托、表单/上传校验、Mock）。  
 > - `docs-01-product-requirements-and-business-specs.md` — 产品/业务文档怎么建  
 > - `docs-02-technical-docs-by-engineering-boundary.md` — 技术文档按工程边界怎么建  
 > - `docs-03-testing-implementation-and-traceability.md` — 测试/实施/追踪怎么建  
@@ -20,17 +22,21 @@
 下个项目丢给 AI 时，**顺序固定**：
 
 1. 本文（约束与易错点）  
-2. **`h5-demo-core-html-css-js-kit.md`（实现骨架）**  
-3. 当前仓库源码  
-4. 本次任务  
+2. **`h5-demo-general-reuse-handbook.md`（制作方法 + 业务域易错 + 测试矩阵）**  
+3. **`h5-demo-core-html-css-js-kit.md`（实现骨架）**  
+4. **`starter/`（可运行模板，优先从此改）**  
+5. 当前仓库源码 / PRD  
+6. 本次任务  
 
 并追加指令：
 
 ```text
-按 h5-demo-core-html-css-js-kit.md 的壳 / tokens / theme / router / storage / icons /
-camera(seq+pagehide) / chat-menu / display-mask / mock-adapter 实现或对齐本仓库。
-类名可换成项目前缀；禁止再发明第二套页面壳或主题源。
-改完后按该 kit §13 checklist 逐项汇报 PASS/FAIL 与证据。
+1) 先读 h5-demo-general-reuse-handbook.md：输出页面清单、角色、路由图、主流程、数据实体与 Mock 边界；资料不足标待确认。
+2) 以 starter/ 为可运行底座（或对齐现有仓库等价结构），再按 h5-demo-core-html-css-js-kit.md
+   补齐 tokens/theme/router/storage/icons/camera(seq+pagehide)/chat-menu/display-mask/mock-adapter。
+3) 类名可换成项目前缀；禁止再发明第二套页面壳或主题源。
+4) 资产 vs 商品、SPU/SKU、订单/物流/售后边界按 general-reuse-handbook；勿把用户资产当商家库存。
+5) 改完后按 kit §13 + handbook §9 冒烟清单汇报 PASS/FAIL 与证据。
 ```
 
 ### 〇.1 手册 ↔ 代码 kit 对照（从真实 Demo 改过的点）
@@ -598,9 +604,11 @@ README / 产品范围 / 页面交互 / 视觉 / Demo 边界 / 测试 / 更新记
 
 【必读仓库文档】
 1) h5-demo-ai-development-maintenance-acceptance-playbook.md（本文）
-2) h5-demo-core-html-css-js-kit.md（核心 HTML/CSS/JS——必须按此实现对齐）
-3) docs-01 / docs-02 / docs-03（若存在）
-4) real-ai-integration-end-to-end.md（若涉及 AI）
+2) h5-demo-general-reuse-handbook.md（制作方法/业务域易错/测试矩阵）
+3) h5-demo-core-html-css-js-kit.md（核心 HTML/CSS/JS——必须按此实现对齐）
+4) starter/（可运行模板）
+5) docs-01 / docs-02 / docs-03（若存在）
+6) real-ai-integration-end-to-end.md（若涉及 AI）
 
 【项目基本信息】
 项目名称：[ ]
@@ -728,3 +736,4 @@ AI 应把精力放在真实用户路径、状态一致性、可读性、可恢�
 | 2026-12-14 | 初版：通用 H5 Demo AI 手册 |
 | 2026-12-14 | 并入实战补录：SVG 图标、社交文案精简、群成员条、···菜单、主题通配误伤、相机灯、示例照片按钮、敏感词存展分离、年龄选填、信息架构、文档改名残留、裸接 AI、记忆区深色等；挂钩 docs-01/02/03 与 real-ai 文档 |
 | 2026-12-14 | 增加第〇部分：强制配套 `h5-demo-core-html-css-js-kit.md`（脱敏可复制 HTML/CSS/JS）；易错点映射到具体代码段 |
+| 2026-12-14 | 整合 `Downloads/h5_demo_reusable_kit`：收录 `starter/` 可运行模板 + `h5-demo-general-reuse-handbook.md`，并更新 AI 丢文档顺序 |

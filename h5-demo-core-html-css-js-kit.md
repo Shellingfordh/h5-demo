@@ -1,18 +1,21 @@
 # H5 Demo Core HTML / CSS / JS Kit
 
 > **Purpose**: Desensitized, copy-pasteable skeletons distilled from a real mobile-first H5 demo.  
-> **Use with AI**: Hand this file **together with** `h5-demo-ai-development-maintenance-acceptance-playbook.md`. Tell the AI: *“Prefer these patterns; rename classes to the project prefix; do not invent a second shell/theme/router.”*  
-> **Not a product**: No brand names, no vendor keys, no fake “cloud success”.
+> **Use with AI**: Hand this file **together with** `h5-demo-ai-development-maintenance-acceptance-playbook.md`, `h5-demo-general-reuse-handbook.md`, and the runnable **`starter/`** folder. Tell the AI: *“Prefer these patterns; start from starter/ when greenfield; rename classes to the project prefix; do not invent a second shell/theme/router.”*  
+> **Not a product**: No brand names, no vendor keys, no fake “cloud success”.  
+> **Runnable twin**: `starter/index.html` + `starter/assets/css/base.css` + `starter/assets/js/app.js` (hash router, event delegation, modal/toast, local state, image pre-check, mock API). Use starter for bootstrapping; use this kit for advanced patches (theme traps, camera seq, chat menu, SVG icons).
 
 ---
 
 ## 0. How AI should apply this kit
 
-1. Map kit concepts → existing project files (do not create parallel shells).  
-2. Keep one `#app` column shell, one theme source of truth, one nav stack.  
-3. Icons = SVG dictionary + `currentColor`; never single-glyph placeholders.  
-4. Display masking ≠ storage; camera sessions must stop tracks on leave.  
-5. Replace `[PREFIX]`, `[STORAGE_NS]`, color tokens with project values from design—not from this kit’s example blues.
+1. **Greenfield**: copy `starter/` → rename → then layer kit modules (theme/camera/icons…).  
+2. **Brownfield**: map kit concepts → existing project files (do not create parallel shells).  
+3. Keep one app column shell, one theme source of truth, one nav stack.  
+4. Icons = SVG dictionary + `currentColor`; never single-glyph placeholders.  
+5. Display masking ≠ storage; camera sessions must stop tracks on leave.  
+6. Asset vs merchant product / SPU-SKU / order-logistics boundaries → see `h5-demo-general-reuse-handbook.md`.  
+7. Replace `[PREFIX]`, `[STORAGE_NS]`, color tokens with project values from design—not from this kit’s example blues.
 
 ---
 
@@ -855,8 +858,39 @@ After changes, run the kit §13 checklist and report PASS/FAIL with evidence.
 
 ---
 
+## 15. Hash router + event delegation (from `starter/assets/js/app.js`)
+
+Prefer starter’s patterns when you need a single-file bootable demo:
+
+```js
+// Hash route
+function navigate(route) {
+  if (!PAGE_META[route]) return;
+  state.route = route;
+  history.pushState({ route }, '', `#${route}`);
+  render();
+}
+
+window.addEventListener('popstate', routeFromLocation);
+window.addEventListener('hashchange', routeFromLocation);
+
+// Event delegation (avoid re-binding on every render)
+document.addEventListener('click', (event) => {
+  const routeBtn = event.target.closest('[data-route]');
+  if (routeBtn) { navigate(routeBtn.dataset.route); return; }
+  const actionBtn = event.target.closest('[data-action]');
+  if (!actionBtn) return;
+  // switch(actionBtn.dataset.action) { ... }
+});
+```
+
+Also reuse starter for: modal focus restore, toast, `escapeHTML`, defensive `localStorage` hydrate, image type/size pre-check, and centralized `demoApi` (never claim cloud success).
+
+---
+
 ## Revision
 
 | Date | Note |
 |---|---|
 | 2026-12-14 | Initial kit distilled from mobile H5 demo practices (shell, theme traps, SVG icons, camera session, chat menu, mask-vs-store) |
+| 2026-12-14 | Linked `starter/` runnable kit + general-reuse handbook; added §15 hash router / delegation notes |

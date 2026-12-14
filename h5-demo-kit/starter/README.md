@@ -2,7 +2,7 @@
 
 这是一个纯 HTML / CSS / JavaScript 的移动端 H5 原型骨架，无构建工具、无第三方依赖，可直接用浏览器打开 `index.html`。
 
-本目录已纳入 `Shellingfordh/h5-demo` 仓库，与下列文档配套使用：
+本目录位于 `h5-demo-kit/starter/`，与下列同级文档配套使用（统一入口：`../README.md`）：
 
 - `../h5-demo-general-reuse-handbook.md` — 通用制作/易错/验收手册  
 - `../h5-demo-ai-development-maintenance-acceptance-playbook.md` — AI 接手与实战补录  

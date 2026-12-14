@@ -17,7 +17,7 @@
 | `docs-01` / `docs-02` / `docs-03` | 产品 / 技术 / 测试文档体系 |
 | `real-ai-integration-end-to-end.md` | 禁止 Demo 裸接厂商 Key |
 
-**可运行模板路径：** `starter/index.html`（浏览器直接打开或静态服务）。
+**可运行模板路径：** 本目录下 `starter/index.html`（浏览器直接打开或静态服务）。统一入口见同目录 `README.md`。
 
 > 本手册不是某一份原始源码的逐行审计报告。文中将“已讨论的项目经验”“通用工程建议”“需要回到源码验证的风险”分开表述。不能据此宣称所有列举问题都已经在原项目中发生。  
 > 与口语/社交类 Demo 的实战补丁（相机灯、SVG 图标、主题通配误伤等）以 `h5-demo-ai-development-maintenance-acceptance-playbook.md` 第八部分与 `h5-demo-core-html-css-js-kit.md` 为准，本文侧重**穿搭/资产/商品/订单类**信息架构与通用 H5 工程方法。

@@ -6,14 +6,12 @@
 > **适用对象**：移动端优先的 H5 产品 Demo、交互原型、可运行演示站、轻量管理台，以及由 AI 编程助手协作维护的前端项目。  
 > **核心目标**：让 AI 在理解现有项目的前提下，稳定地新增页面、修改交互、修复视觉问题、维护演示数据，并通过可重复的检查交付结果。  
 > **使用方式**：新项目开始时，先把本文交给 AI，再提供项目源码、需求资料和本次任务。将文中 `[项目变量]` 替换成实际信息；没有的信息由 AI 从仓库中读取，**禁止猜测**。  
-> **配套文档**（同仓，**必须一并交给 AI**）：  
-> - **`h5-demo-core-html-css-js-kit.md`** — **核心 HTML/CSS/JS 骨架与可复制代码**（壳、Token、主题陷阱、路由、SVG 图标、相机会话、聊天菜单、展示脱敏、Mock 适配器）。没有这份，只读文字手册不够落地。  
-> - **`h5-demo-general-reuse-handbook.md`** — 另一项目沉淀的通用制作方法、资产/商品/订单域经验、易错清单、测试矩阵与 AI 启动指令（已脱敏）。  
-> - **`starter/`** — 可直接打开的纯 HTML/CSS/JS 运行模板（Hash 路由、事件委托、表单/上传校验、Mock）。  
-> - `docs-01-product-requirements-and-business-specs.md` — 产品/业务文档怎么建  
-> - `docs-02-technical-docs-by-engineering-boundary.md` — 技术文档按工程边界怎么建  
-> - `docs-03-testing-implementation-and-traceability.md` — 测试/实施/追踪怎么建  
-> - `real-ai-integration-end-to-end.md` — 为何 Demo 不得裸接厂商 Key、真实 AI 正确链路  
+> **配套文档**（均在同目录 `h5-demo-kit/`，见 [README.md](./README.md)；**必须一并交给 AI**）：  
+> - **`h5-demo-core-html-css-js-kit.md`** — 核心 HTML/CSS/JS 骨架  
+> - **`h5-demo-general-reuse-handbook.md`** — 通用制作方法 / 业务域易错 / 测试矩阵  
+> - **`starter/`** — 可运行纯前端模板  
+> - `docs-01` / `docs-02` / `docs-03` — 产品 / 技术 / 测试文档体系  
+> - `real-ai-integration-end-to-end.md` — 禁止 Demo 裸接厂商 Key  
 
 ---
 

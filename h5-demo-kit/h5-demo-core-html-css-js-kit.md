@@ -3,7 +3,7 @@
 > **Purpose**: Desensitized, copy-pasteable skeletons distilled from a real mobile-first H5 demo.  
 > **Use with AI**: Hand this file **together with** `h5-demo-ai-development-maintenance-acceptance-playbook.md`, `h5-demo-general-reuse-handbook.md`, and the runnable **`starter/`** folder. Tell the AI: *“Prefer these patterns; start from starter/ when greenfield; rename classes to the project prefix; do not invent a second shell/theme/router.”*  
 > **Not a product**: No brand names, no vendor keys, no fake “cloud success”.  
-> **Runnable twin**: `starter/index.html` + `starter/assets/css/base.css` + `starter/assets/js/app.js` (hash router, event delegation, modal/toast, local state, image pre-check, mock API). Use starter for bootstrapping; use this kit for advanced patches (theme traps, camera seq, chat menu, SVG icons).
+> **Runnable twin** (same folder): `starter/index.html` + `starter/assets/css/base.css` + `starter/assets/js/app.js`. Index: [README.md](./README.md). Use starter for bootstrapping; use this kit for advanced patches (theme traps, camera seq, chat menu, SVG icons).
 
 ---
 

@@ -1,14 +1,11 @@
-# H5 Demo Starter
+# H5 Demo Starter（唯一可运行源码）
 
-这是一个纯 HTML / CSS / JavaScript 的移动端 H5 原型骨架，无构建工具、无第三方依赖，可直接用浏览器打开 `index.html`。
+纯 HTML / CSS / JavaScript，无构建、无第三方依赖。打开 `index.html` 即可。  
+统一入口：[`../README.md`](../README.md)。变更见 [`../CHANGELOG.md`](../CHANGELOG.md)。
 
-本目录位于 `h5-demo-kit/starter/`，与下列同级文档配套使用（统一入口：`../README.md`）：
+**定位：** `STATIC_MOCK_DEMO` 级可运行基线。不是生产工程；无 Playwright/CI（可选后续加 `starter-tests/`）。
 
-- `../h5-demo-general-reuse-handbook.md` — 通用制作/易错/验收手册  
-- `../h5-demo-ai-development-maintenance-acceptance-playbook.md` — AI 接手与实战补录  
-- `../h5-demo-core-html-css-js-kit.md` — 可复制代码骨架（主题/相机/菜单等）
-
-## 文件结构
+## 结构
 
 ```text
 starter/
@@ -16,25 +13,42 @@ starter/
 ├── README.md
 └── assets/
     ├── css/base.css
-    └── js/app.js
+    └── js/
+        ├── icons.js · store.js · theme.js · mask.js
+        ├── camera.js · chat-menu.js · app.js
 ```
 
-## 运行方式
+## 功能状态
 
-1. 解压目录。
-2. 直接浏览器打开 `index.html`。如浏览器限制本地文件行为，可在目录中启动任意静态文件服务器。
-3. 在 `assets/js/app.js` 中修改 `PAGE_META`、页面渲染函数、示例数据和 `demoApi`。
-4. 在 `assets/css/base.css` 中替换设计变量、字体、颜色、圆角和组件样式。
+| 入口 | 状态 |
+|---|---|
+| 首页 / 资产 / 发现 / 创建 Mock | `ACTIVE-DEMO` |
+| 主题设置（保存+刷新恢复） | `ACTIVE-DEMO` |
+| 相机（HTTPS） | `ACTIVE-DEMO` |
+| 会话脱敏 + ··· 菜单 | `ACTIVE-DEMO` |
+| 订单 | `PLACEHOLDER` |
+| 服务端上传 / 真实 AI | `SERVICE-REQUIRED` |
 
-## 当前实现
+业务示例（衣物分类等）经 `DEMO_CONFIG`（`app.js`）替换，勿当成目标产品默认能力。
 
-- Hash 路由及浏览器前进/后退。
-- 首页、创建、资产列表、内容发现、个人中心、设置六类示例页面。
-- 事件委托，避免给大量动态按钮分别绑定监听器。
-- 弹窗、Toast、表单校验、图片类型/大小前端检查。
-- 本地状态持久化和异常保护。
-- 移动端安全区、动态视口、底部导航和桌面预览宽度。
+## 冒烟清单（静态改完后人工跑；未跑标 NOT RUN）
 
-## 重要限制
+```text
+[ ] Tab 切换；重复点当前 Tab 不堆历史
+[ ] 返回键走应用内栈，不误离开站点
+[ ] 非法 #hash 被纠正为 #home
+[ ] 主题顶栏+设置页一致；刷新保持
+[ ] 设置显示名保存后刷新仍在
+[ ] 创建：校验 / reset 清预览 / 提交中切页不弹旧结果
+[ ] 相机：权限等待可关闭；超时后相册可用且迟到流不抢占；快门需画面就绪
+[ ] 会话：违禁词示例显示 ***；Esc/外侧关菜单；会话页无底 Tab
+[ ] Modal：Esc、Tab 循环、关闭后焦点恢复
+[ ] 无厂商 Key；清除本地数据可恢复默认
+```
 
-本模板是前端 Demo，不提供真实登录、权限校验、文件上传、订单、支付、AI 生成或数据库能力。生产环境必须接入服务端，并由服务端重新执行鉴权、输入校验、文件检测、业务状态校验和数据持久化。不要把前端校验、隐藏按钮或 localStorage 当作安全边界。
+## 已知边界
+
+- 敏感词表示例级；原文是否长期保存按合规配置。  
+- 无 `visualViewport` 级软键盘精细适配。  
+- `color-mix` / `backdrop-filter` 在极旧 WebView 需降级。  
+- Mock 固定延时，非随机业务结果（可再扩展失败注入）。  

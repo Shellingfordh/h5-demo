@@ -6,73 +6,64 @@
 > **适用对象**：移动端优先的 H5 产品 Demo、交互原型、可运行演示站、轻量管理台，以及由 AI 编程助手协作维护的前端项目。  
 > **核心目标**：让 AI 在理解现有项目的前提下，稳定地新增页面、修改交互、修复视觉问题、维护演示数据，并通过可重复的检查交付结果。  
 > **使用方式**：新项目开始时，先把本文交给 AI，再提供项目源码、需求资料和本次任务。将文中 `[项目变量]` 替换成实际信息；没有的信息由 AI 从仓库中读取，**禁止猜测**。  
-> **配套文档**（均在同目录 `h5-demo-kit/`，见 [README.md](./README.md)；**必须一并交给 AI**）：  
-> - **`h5-demo-core-html-css-js-kit.md`** — 核心 HTML/CSS/JS 骨架  
-> - **`h5-demo-general-reuse-handbook.md`** — 通用制作方法 / 业务域易错 / 测试矩阵  
-> - **`starter/`** — 可运行纯前端模板  
-> - `docs-01` / `docs-02` / `docs-03` — 产品 / 技术 / 测试文档体系  
-> - `real-ai-integration-end-to-end.md` — 禁止 Demo 裸接厂商 Key  
+> **配套文档**（均在同目录 `h5-demo-kit/`）：**装载顺序与必选/按需清单以 [README.md](./README.md) 为唯一入口**，按任务类型装载，勿每次无差别塞入全部文件。  
+> - **`starter/`** — 唯一可运行源码  
+> - **`h5-demo-general-reuse-handbook.md`** — 制作方法 / 业务域 / 测试矩阵  
+> - **`h5-demo-core-html-css-js-kit.md`** — 对照说明（冲突以 starter 为准）  
+> - `docs-01` / `02` / `03` — 正式交付元规范（写文档时再给）  
+> - `real-ai-integration-end-to-end.md` — 真实 AI 服务端边界  
 
 ---
 
 # 第〇部分：先给 AI 代码，再谈原则
 
-下个项目丢给 AI 时，**顺序固定**：
+下个项目丢给 AI 时：**先定 `PROJECT_LEVEL`，再按 [README.md](./README.md) 场景表装载**（不要固定塞全库）。
+
+从零搭 `STATIC_MOCK_DEMO` 时的常用组合：
 
 1. 本文（约束与易错点）  
-2. **`h5-demo-general-reuse-handbook.md`（制作方法 + 业务域易错 + 测试矩阵）**  
-3. **`h5-demo-core-html-css-js-kit.md`（实现骨架）**  
-4. **`starter/`（可运行模板，优先从此改）**  
-5. 当前仓库源码 / PRD  
-6. 本次任务  
+2. `h5-demo-general-reuse-handbook.md`  
+3. **`starter/`（唯一可运行源码）**  
+4. 用户需求 / 现有源码  
+5. 本次任务  
 
 并追加指令：
 
 ```text
-1) 先读 h5-demo-general-reuse-handbook.md：输出页面清单、角色、路由图、主流程、数据实体与 Mock 边界；资料不足标待确认。
-2) 以 starter/ 为可运行底座（或对齐现有仓库等价结构），再按 h5-demo-core-html-css-js-kit.md
-   补齐 tokens/theme/router/storage/icons/camera(seq+pagehide)/chat-menu/display-mask/mock-adapter。
-3) 类名可换成项目前缀；禁止再发明第二套页面壳或主题源。
-4) 资产 vs 商品、SPU/SKU、订单/物流/售后边界按 general-reuse-handbook；勿把用户资产当商家库存。
-5) 改完后按 kit §13 + handbook §9 冒烟清单汇报 PASS/FAIL 与证据。
+1) 先读 README 场景表与 PROJECT_LEVEL；输出页面清单、路由、实体、Mock 边界；不足标 NEEDS-CONFIRM。
+2) 整包复制 starter/（或对齐现有等价结构）。禁止第二套 #app / theme / router / storage。
+3) 类名可换前缀；业务示例经 DEMO_CONFIG 替换，勿当成目标产品规则。
+4) 资产 vs 商品等边界按 handbook；事实/实现/测试三组标签分列汇报。
+5) 改完按 starter README 冒烟清单汇报 PASS/FAIL/NOT RUN 与证据（未跑浏览器勿称验收通过）。
 ```
 
-### 〇.1 手册 ↔ 代码 kit 对照（从真实 Demo 改过的点）
+### 〇.1 手册 ↔ `starter/` 对照（从真实 Demo 改过的点）
 
-| 易错点（本文第八部分） | 在 kit 里的落点 |
+| 易错点（本文第八部分） | 在 starter 里的落点 |
 |---|---|
-| 单字/符号当图标 | §4 SVG dictionary + `demoIconHTML` 不转义 SVG |
-| `[class*="card"]` 误伤内层 | §2.3 排除 icon/copy/arrow；link-list 外壳透明 |
-| Logo 方底、浅色 hero 发黑 | §1 brand-mark 透明；§2.3 photo-hero 分主题 |
-| 相机灯常亮 / HTTP 失败 | §6 `seq` 作废 + `pagehide` + 超时降级 |
-| 敏感词写进存储 | §5 `demoDisplay` 仅渲染；发送存原文 |
-| 群成员纯文本 | §8 member strip |
-| ··· 菜单不统一 | §7 chat menu mute/block/remove |
-| 输入栏幽灵控件 | §10 唯一 composer DOM |
-| 主题顶栏/设置双写 | §3.2 单一 `DemoTheme.apply` |
-| 返回丢 Tab/滚动 | §3.3 router stack |
-| Mock 伪装云端成功 | §9 `demo:true` + 文案规范 |
-| localStorage 旧数据白屏 | §3.1 version + migrate |
-
+| 单字/符号当图标 | `icons.js` + `demoIconHTML`（SVG 不 escape） |
+| `[class*="card"]` 误伤内层 | `base.css`：只写 `.card` / `.study-card-*` 排除 |
+| Logo 方底、浅色 hero 发黑 | `.photo-hero` 分主题；hero 深浅色分配方 |
+| 相机灯常亮 / HTTP 失败 | `camera.js`：`seq` + `pagehide` + 超时相册降级 |
+| 敏感词写进存储 | `mask.js`：`demoDisplay` 仅渲染；发送存原文 |
+| 群成员纯文本 | 会话页 `.member-bar` + `.av-stack` |
+| ··· 菜单不统一 | `chat-menu.js` mute/block/remove |
+| 输入栏幽灵控件 | 会话页唯一 `#chat-form` composer |
+| 主题顶栏/设置双写 | `theme.js` 唯一 `DemoTheme.apply` |
+| 返回丢 Tab/滚动 | Hash + `history`；详情用 Modal |
+| Mock 伪装云端成功 | `demoApi` 返回带说明；文案标演示 |
+| localStorage 旧数据白屏 | `store.js` version + migrate |
 ### 〇.2 最小文件落盘建议（新仓库可直接建）
 
+**唯一推荐**：整包复制同目录 `starter/`（根节点统一为 `#app`）：
+
 ```text
-app/index.html          ← kit §1
-app/css/tokens.css      ← kit §2.1
-app/css/shell.css       ← kit §2.2
-app/css/components.css  ← kit §2.4 §2.5 §11
-app/css/theme-dark.css  ← 并入 tokens 的 dark 段亦可
-app/js/storage.js
-app/js/theme.js
-app/js/router.js
-app/js/icons.js
-app/js/display-mask.js
-app/js/camera.js
-app/js/chat-menu.js
-app/js/app.js
+starter/index.html
+starter/assets/css/base.css
+starter/assets/js/icons.js | store.js | theme.js | mask.js | camera.js | chat-menu.js | app.js
 ```
 
-若目标仓库已是「单 HTML + 多补丁」历史结构：把 kit 逻辑**塞进现有文件**，不要平行新建第二套 `#app`。
+功能变多后再拆 CSS/JS；不要平行新建第二套壳。Brownfield：把上述模块**塞进现有文件**，对齐 `#app` / `DemoTheme` / `DemoStore`，禁止双主题双路由。
 
 ---
 
@@ -176,14 +167,18 @@ git log -5 --oneline
 
 交叉核对：README 版本、`package` 版本、入口实际加载的 JS/CSS、`UI_VER`、文档要求、测试脚本断言。冲突时先列证据，禁止静默用旧方案。
 
-### 4.5 证据标签
+### 4.5 证据与状态标签（三组，勿混用）
 
-- `[CODE-VERIFIED]` 已在当前代码定位  
-- `[DOC-REQUIREMENT]` 正式需求规定  
-- `[DEMO-ONLY]` 仅演示  
-- `[PARTIAL]` 部分实现  
-- `[NEEDS-VERIFY]` 材料不足  
-- `[DECISION-REQUIRED]` 需人工拍板  
+统一口径见 [README.md](./README.md)。写结论时拆开三列：
+
+| 维度 | 标签 |
+|---|---|
+| 事实与证据 | `SOURCE-VERIFIED` · `DEMO-VERIFIED` · `TARGET-NEW` · `NEEDS-CONFIRM` |
+| 实现完整度 | `IMPLEMENTED` · `PARTIAL` · `NOT-STARTED` · `BLOCKED` |
+| 测试执行 | `PASS` · `FAIL` · `BLOCKED` · `NOT RUN` · `N/A` · `WAIVED` |
+
+`SOURCE-VERIFIED` 只表示源码/配置中有证据，**不等于生产已上线**（上线需 Deploy/Runtime evidence）。  
+旧写法映射：`CODE-VERIFIED`→附路径的 SOURCE/DEMO-VERIFIED；`NEEDS-VERIFY`/`DECISION-REQUIRED`→`NEEDS-CONFIRM`；`DEMO-ONLY`→`DEMO-VERIFIED`+演示文案。  
 
 ---
 
@@ -224,7 +219,8 @@ project/
 ### 6.3 视口与安全区
 
 ```css
-.app-shell {
+/* 与 starter 一致：根节点用 #app / .app，不要再造 .app-shell */
+.app {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -236,7 +232,7 @@ project/
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.bottom-nav {
+.tabbar {
   padding-bottom: env(safe-area-inset-bottom);
 }
 ```
@@ -627,7 +623,7 @@ README / 产品范围 / 页面交互 / 视觉 / Demo 边界 / 测试 / 更新记
 7. 不覆盖用户未提交改动；不擅自切分支/重置。
 8. 不写入真实密钥与隐私。
 9. 不为过测删断言或缩小范围。
-10. 不确定业务规则标 DECISION-REQUIRED，不编造。
+10. 不确定业务规则标 NEEDS-CONFIRM，不编造。
 
 【接手步骤】
 pwd → git status → 读 README/package/入口/样式加载顺序/Mock/测试
@@ -735,3 +731,6 @@ AI 应把精力放在真实用户路径、状态一致性、可读性、可恢�
 | 2026-12-14 | 并入实战补录：SVG 图标、社交文案精简、群成员条、···菜单、主题通配误伤、相机灯、示例照片按钮、敏感词存展分离、年龄选填、信息架构、文档改名残留、裸接 AI、记忆区深色等；挂钩 docs-01/02/03 与 real-ai 文档 |
 | 2026-12-14 | 增加第〇部分：强制配套 `h5-demo-core-html-css-js-kit.md`（脱敏可复制 HTML/CSS/JS）；易错点映射到具体代码段 |
 | 2026-12-14 | 整合 `Downloads/h5_demo_reusable_kit`：收录 `starter/` 可运行模板 + `h5-demo-general-reuse-handbook.md`，并更新 AI 丢文档顺序 |
+| 2026-12-14 | **合并为单套源码**：主题/SVG/相机/脱敏/会话菜单并入 `starter/`；根节点统一 `#app`；文档以 starter 为唯一真相 |
+| 2026-12-14 | 补齐 Esc 关闭层、会话页隐藏 Tab；文档示例 `.app-shell` 改为 `.app` |
+| 2026-12-14 | 二次复审：分场景装载、三组状态标签、以 README 为唯一入口；废弃旧证据标签写法 |

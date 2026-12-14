@@ -13,7 +13,7 @@
 | 本文 | 制作方法、业务域案例、易错清单、测试矩阵、AI 启动指令 |
 | `h5-demo-ai-development-maintenance-acceptance-playbook.md` | AI 接手约束、实战易错补录、交付自检 |
 | `h5-demo-core-html-css-js-kit.md` | 可复制 HTML/CSS/JS 骨架（主题/相机/菜单/SVG 等） |
-| `starter/` | **可直接打开运行**的纯 HTML/CSS/JS 模板（来自通用 kit） |
+| `starter/` | **唯一可运行源码**（壳/主题/路由/图标/相机/会话/脱敏已合并） |
 | `docs-01` / `docs-02` / `docs-03` | 产品 / 技术 / 测试文档体系 |
 | `real-ai-integration-end-to-end.md` | 禁止 Demo 裸接厂商 Key |
 
@@ -218,13 +218,14 @@ button, input, select, textarea { font: inherit; }
 常见错误是只使用 `100vh`。移动浏览器地址栏伸缩、底部工具栏和系统安全区会造成高度计算偏差。优先使用 `100dvh`，并为不支持的浏览器保留 `100vh` 兜底。
 
 ```css
-.app-shell {
+/* 与 starter 一致：根节点 .app（#app），勿并行 .app-shell */
+.app {
   min-height: 100vh;
   min-height: 100dvh;
   padding-bottom: calc(68px + env(safe-area-inset-bottom));
 }
 
-.bottom-nav {
+.tabbar {
   position: fixed;
   left: 0;
   right: 0;
@@ -631,14 +632,14 @@ E. 高风险问题与测试矩阵。
 
 # 12. 本手册配套代码模板
 
-本仓库已收录可运行模板目录 **`starter/`**：
+本仓库**唯一可运行模板**是 **`starter/`**（能力已合并，不必再拼第二套代码）：
 
-- `starter/index.html`：页面外壳、主导航、全局弹窗和 Toast。
-- `starter/assets/css/base.css`：Token、移动端布局、安全区、卡片、表单、底栏和弹窗样式。
-- `starter/assets/js/app.js`：Hash 路由、事件委托、状态管理、本地存储、表单校验、图片初步校验和模拟 API。
-- `starter/README.md`：运行方式与限制。
+- `starter/index.html`：`#app` 壳、主导航、overlay、弹窗、Toast。
+- `starter/assets/css/base.css`：Token（含深色）、布局、主题陷阱注释、相机/会话菜单样式。
+- `starter/assets/js/*.js`：icons / store / theme / mask / camera / chat-menu / app（Hash 路由与 Mock）。
+- `starter/README.md`：运行方式与改法。
 
-更完整的「相机 / 深浅色陷阱 / SVG 图标 / 聊天菜单」等实现片段见 `h5-demo-core-html-css-js-kit.md`。新项目可先跑通 `starter/`，再按 kit 补主题与媒体能力。
+对照说明见 `h5-demo-core-html-css-js-kit.md`；冲突以 `starter/` 为准。
 
 它用于给新项目快速搭建运行骨架，不是生产级框架。真实项目应根据复杂度拆分模块，并接入真实后端、认证、权限和监控。
 

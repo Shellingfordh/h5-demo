@@ -25,7 +25,9 @@
 
 ## B. What “engineering boundary” means
 
-One boundary = **independently deployable and independently failurable** unit with its own auth surface.
+An engineering boundary is a unit with clear **ownership**, **code/config location**, **inbound/outbound contracts**, **failure impact**, **data ownership**, and **security responsibility**. A **deployable unit** is one kind of boundary — not every boundary must deploy alone (e.g. Shared contracts, Cross-cutting security, Design system).
+
+When the boundary *is* a runtime service, also document: independently failurable behavior and its auth/trust surface.
 
 | Boundary | Owns | Must not own |
 |---|---|---|
@@ -65,7 +67,11 @@ Never treat a zip snapshot path as proof of production deploy without `NEEDS-CON
 | `docs/schemas/*` | Machine-readable contracts |
 | `docs/28-deploy-release-ops.md` | Deploy/health/rollback (may also be linked from docs-03) |
 
-Minimal viable: **08 + 09 + 13 + 14 + 21**. Add 10/11/12 when those systems exist.
+Minimal set depends on `PROJECT_LEVEL` (see kit README):
+
+- `STATIC_MOCK_DEMO`: **19 + 21** (+ short client note). Do **not** invent empty backend/gateway handbooks.
+- `CONTROLLED_INTEGRATION_DEMO`: **08 + 13 + 14 + 19 + 21** (+ 09/10 if adapters exist).
+- `PRODUCTION_PRODUCT`: **08 + 09 + 13 + 14 + 21**; add 10/11/12/28 when those systems exist.
 
 ---
 

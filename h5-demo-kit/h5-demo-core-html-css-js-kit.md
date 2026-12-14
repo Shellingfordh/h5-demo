@@ -1,21 +1,34 @@
 # H5 Demo Core HTML / CSS / JS Kit
 
-> **Purpose**: Desensitized, copy-pasteable skeletons distilled from a real mobile-first H5 demo.  
-> **Use with AI**: Hand this file **together with** `h5-demo-ai-development-maintenance-acceptance-playbook.md`, `h5-demo-general-reuse-handbook.md`, and the runnable **`starter/`** folder. Tell the AI: *“Prefer these patterns; start from starter/ when greenfield; rename classes to the project prefix; do not invent a second shell/theme/router.”*  
-> **Not a product**: No brand names, no vendor keys, no fake “cloud success”.  
-> **Runnable twin** (same folder): `starter/index.html` + `starter/assets/css/base.css` + `starter/assets/js/app.js`. Index: [README.md](./README.md). Use starter for bootstrapping; use this kit for advanced patches (theme traps, camera seq, chat menu, SVG icons).
+> **Canonical runnable code**: [`starter/`](./starter/) — **one shell, one theme, one router**.  
+> **This markdown**: explanation + patterns that are **already merged into `starter/`**. If anything here disagrees with `starter/`, **`starter/` wins**.  
+> **Use with AI**: Hand `starter/` + playbook + handbook. Tell the AI: *“Copy starter/ only; do not invent a second shell/theme/router.”*  
+> **Not a product**: No brand names, no vendor keys, no fake “cloud success”. Index: [README.md](./README.md).
 
 ---
 
 ## 0. How AI should apply this kit
 
-1. **Greenfield**: copy `starter/` → rename → then layer kit modules (theme/camera/icons…).  
-2. **Brownfield**: map kit concepts → existing project files (do not create parallel shells).  
-3. Keep one app column shell, one theme source of truth, one nav stack.  
+1. **Greenfield**: copy entire `starter/` → rename tokens / pages / `demoApi`.  
+2. **Brownfield**: map `starter` modules → existing files (do not create parallel `#app`).  
+3. Keep one app column shell, one theme source (`DemoTheme`), one hash router.  
 4. Icons = SVG dictionary + `currentColor`; never single-glyph placeholders.  
 5. Display masking ≠ storage; camera sessions must stop tracks on leave.  
-6. Asset vs merchant product / SPU-SKU / order-logistics boundaries → see `h5-demo-general-reuse-handbook.md`.  
-7. Replace `[PREFIX]`, `[STORAGE_NS]`, color tokens with project values from design—not from this kit’s example blues.
+6. Asset vs merchant product / SPU-SKU / order-logistics → `h5-demo-general-reuse-handbook.md`.  
+7. Replace storage NS / colors with project values — not leftover example palettes.
+
+### Module map (`starter/assets/js`)
+
+| Concern | File |
+|---|---|
+| SVG icons | `icons.js` |
+| Versioned storage | `store.js` |
+| Theme | `theme.js` |
+| Display mask | `mask.js` |
+| Camera seq + pagehide | `camera.js` |
+| Chat ··· menu | `chat-menu.js` |
+| Pages / hash router / mock | `app.js` |
+| Tokens + shell + traps | `../css/base.css` |
 
 ---
 
@@ -85,6 +98,8 @@
 ## 2. CSS — tokens + shell + dark theme traps
 
 ### 2.1 `tokens.css`
+
+> Example palette only. **Runnable tokens live in `starter/assets/css/base.css`** (slate-green). Do not paste both palettes into one product.
 
 ```css
 :root {
@@ -390,7 +405,10 @@ html[data-theme="dark"] .photo-hero {
 })();
 ```
 
-### 3.3 `router.js` (tab + stack)
+### 3.3 `router.js` (optional tab + stack)
+
+> **Starter default** uses Hash + `history` in `starter/assets/js/app.js`.  
+> Use the stack router below only when you need multi-level detail push/pop beyond hash pages. Do **not** run both routers in parallel.
 
 ```js
 (function () {
@@ -461,10 +479,10 @@ html[data-theme="dark"] .photo-hero {
     photo: svg('<rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor" fill-opacity=".14"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/>')
   };
 
-  window.demoIconHTML = function (keyOrSvg) {
-    const raw = DemoIcons[keyOrSvg] || keyOrSvg || '';
-    // CRITICAL: if you HTML-escape card copy, do NOT escape SVG markup
-    return String(raw).startsWith('<svg') ? raw : escapeHtml(String(raw));
+  // SECURITY: only dictionary keys. Never accept arbitrary strings starting with "<svg".
+  window.demoIconHTML = function (key) {
+    if (typeof key !== 'string' || !Object.prototype.hasOwnProperty.call(DemoIcons, key)) return '';
+    return DemoIcons[key];
   };
 
   function escapeHtml(s) {
@@ -850,10 +868,10 @@ UI copy: use “演示结果已生成 / 已保存到本次演示”, never “�
 ## 14. Prompt fragment (paste into task)
 
 ```text
-Implement using h5-demo-core-html-css-js-kit.md patterns:
-- shell / tokens / theme / router / storage / icons / camera seq / chat menu / display-mask / mock adapter.
-Rename PREFIX to this project. Reuse existing files if the project already has equivalents—do not duplicate shells.
-After changes, run the kit §13 checklist and report PASS/FAIL with evidence.
+Copy h5-demo-kit/starter/ as the only runnable base (or map its modules into the existing repo).
+Do not invent a second #app / theme / router. Prefer starter Hash routing; DemoRouter below is optional for stack-heavy apps.
+Rename tokens / STORAGE_NS / page copy to this project. Keep demoApi mock-marked.
+After changes, run starter README smoke checklist (+ kit §13) and report PASS/FAIL with evidence.
 ```
 
 ---
@@ -894,3 +912,4 @@ Also reuse starter for: modal focus restore, toast, `escapeHTML`, defensive `loc
 |---|---|
 | 2026-12-14 | Initial kit distilled from mobile H5 demo practices (shell, theme traps, SVG icons, camera session, chat menu, mask-vs-store) |
 | 2026-12-14 | Linked `starter/` runnable kit + general-reuse handbook; added §15 hash router / delegation notes |
+| 2026-12-14 | Declared starter as sole runnable source; DemoRouter marked optional; AI prompt points at starter/ |

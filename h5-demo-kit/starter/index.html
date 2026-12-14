@@ -1,46 +1,68 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f7f4" />
-  <meta name="description" content="可复用的移动端 H5 Demo 基础模板" />
-  <title>H5 Demo Starter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#f4f5f3" />
+  <meta name="description" content="通用可复用移动端 H5 Demo 模板（单套源码）" />
+  <title>H5 Demo Kit</title>
   <link rel="stylesheet" href="./assets/css/base.css" />
+  <script>
+    /* Early theme to reduce flash; full DemoTheme boots later */
+    (function () {
+      try {
+        var raw = localStorage.getItem('h5-demo-kit:state:v2');
+        var pref = raw ? (JSON.parse(raw).theme || 'system') : 'system';
+        var mode = pref === 'light' || pref === 'dark' ? pref
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="app-shell" id="app-shell">
+  <div id="app" class="app" data-view="home">
     <header class="app-header">
-      <button class="icon-button" type="button" data-action="back" aria-label="返回">‹</button>
+      <button class="icon-button" type="button" data-action="back" aria-label="返回">
+        <span class="icon-slot icon-slot--ghost" data-icon="back"></span>
+      </button>
       <div class="header-copy">
         <p class="eyebrow" id="header-eyebrow">PRODUCT DEMO</p>
         <h1 id="header-title">首页</h1>
       </div>
-      <button class="icon-button" type="button" data-action="open-settings" aria-label="设置">⚙</button>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-action="toggle-theme" id="theme-toggle" aria-label="切换主题"></button>
+        <button class="icon-button" type="button" data-action="open-settings" aria-label="设置">
+          <span class="icon-slot icon-slot--ghost" data-icon="settings"></span>
+        </button>
+      </div>
     </header>
 
     <main id="app-main" class="app-main" tabindex="-1" aria-live="polite">
       <noscript>此 Demo 需要启用 JavaScript。</noscript>
     </main>
 
-    <nav class="tabbar" aria-label="主导航">
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
       <button class="tab-item is-active" type="button" data-route="home">
-        <span class="tab-icon">⌂</span><span>首页</span>
+        <span class="tab-icon" data-icon="home"></span><span>首页</span>
       </button>
-      <button class="tab-item" type="button" data-route="wardrobe">
-        <span class="tab-icon">▤</span><span>资产</span>
+      <button class="tab-item" type="button" data-route="library">
+        <span class="tab-icon" data-icon="library"></span><span>资产</span>
       </button>
       <button class="tab-item tab-item-primary" type="button" data-route="create">
-        <span class="tab-icon">＋</span><span>创建</span>
+        <span class="tab-icon" data-icon="plus"></span><span>创建</span>
       </button>
-      <button class="tab-item" type="button" data-route="mall">
-        <span class="tab-icon">◇</span><span>发现</span>
+      <button class="tab-item" type="button" data-route="explore">
+        <span class="tab-icon" data-icon="explore"></span><span>发现</span>
       </button>
-      <button class="tab-item" type="button" data-route="profile">
-        <span class="tab-icon">○</span><span>我的</span>
+      <button class="tab-item" type="button" data-route="me">
+        <span class="tab-icon" data-icon="me"></span><span>我的</span>
       </button>
     </nav>
   </div>
+
+  <!-- Fullscreen overlays: siblings of scroll main, not nested in transformed parents -->
+  <div id="overlay-root" class="overlay-root"></div>
 
   <div class="modal-layer" id="modal-layer" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -50,6 +72,12 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./assets/js/icons.js" defer></script>
+  <script src="./assets/js/store.js" defer></script>
+  <script src="./assets/js/theme.js" defer></script>
+  <script src="./assets/js/mask.js" defer></script>
+  <script src="./assets/js/camera.js" defer></script>
+  <script src="./assets/js/chat-menu.js" defer></script>
   <script src="./assets/js/app.js" defer></script>
 </body>
 </html>

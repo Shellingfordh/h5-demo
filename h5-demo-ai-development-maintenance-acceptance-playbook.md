@@ -6,11 +6,69 @@
 > **适用对象**：移动端优先的 H5 产品 Demo、交互原型、可运行演示站、轻量管理台，以及由 AI 编程助手协作维护的前端项目。  
 > **核心目标**：让 AI 在理解现有项目的前提下，稳定地新增页面、修改交互、修复视觉问题、维护演示数据，并通过可重复的检查交付结果。  
 > **使用方式**：新项目开始时，先把本文交给 AI，再提供项目源码、需求资料和本次任务。将文中 `[项目变量]` 替换成实际信息；没有的信息由 AI 从仓库中读取，**禁止猜测**。  
-> **配套文档**（同仓，建议一并交给 AI）：  
+> **配套文档**（同仓，**必须一并交给 AI**）：  
+> - **`h5-demo-core-html-css-js-kit.md`** — **核心 HTML/CSS/JS 骨架与可复制代码**（壳、Token、主题陷阱、路由、SVG 图标、相机会话、聊天菜单、展示脱敏、Mock 适配器）。没有这份，只读文字手册不够落地。  
 > - `docs-01-product-requirements-and-business-specs.md` — 产品/业务文档怎么建  
 > - `docs-02-technical-docs-by-engineering-boundary.md` — 技术文档按工程边界怎么建  
 > - `docs-03-testing-implementation-and-traceability.md` — 测试/实施/追踪怎么建  
 > - `real-ai-integration-end-to-end.md` — 为何 Demo 不得裸接厂商 Key、真实 AI 正确链路  
+
+---
+
+# 第〇部分：先给 AI 代码，再谈原则
+
+下个项目丢给 AI 时，**顺序固定**：
+
+1. 本文（约束与易错点）  
+2. **`h5-demo-core-html-css-js-kit.md`（实现骨架）**  
+3. 当前仓库源码  
+4. 本次任务  
+
+并追加指令：
+
+```text
+按 h5-demo-core-html-css-js-kit.md 的壳 / tokens / theme / router / storage / icons /
+camera(seq+pagehide) / chat-menu / display-mask / mock-adapter 实现或对齐本仓库。
+类名可换成项目前缀；禁止再发明第二套页面壳或主题源。
+改完后按该 kit §13 checklist 逐项汇报 PASS/FAIL 与证据。
+```
+
+### 〇.1 手册 ↔ 代码 kit 对照（从真实 Demo 改过的点）
+
+| 易错点（本文第八部分） | 在 kit 里的落点 |
+|---|---|
+| 单字/符号当图标 | §4 SVG dictionary + `demoIconHTML` 不转义 SVG |
+| `[class*="card"]` 误伤内层 | §2.3 排除 icon/copy/arrow；link-list 外壳透明 |
+| Logo 方底、浅色 hero 发黑 | §1 brand-mark 透明；§2.3 photo-hero 分主题 |
+| 相机灯常亮 / HTTP 失败 | §6 `seq` 作废 + `pagehide` + 超时降级 |
+| 敏感词写进存储 | §5 `demoDisplay` 仅渲染；发送存原文 |
+| 群成员纯文本 | §8 member strip |
+| ··· 菜单不统一 | §7 chat menu mute/block/remove |
+| 输入栏幽灵控件 | §10 唯一 composer DOM |
+| 主题顶栏/设置双写 | §3.2 单一 `DemoTheme.apply` |
+| 返回丢 Tab/滚动 | §3.3 router stack |
+| Mock 伪装云端成功 | §9 `demo:true` + 文案规范 |
+| localStorage 旧数据白屏 | §3.1 version + migrate |
+
+### 〇.2 最小文件落盘建议（新仓库可直接建）
+
+```text
+app/index.html          ← kit §1
+app/css/tokens.css      ← kit §2.1
+app/css/shell.css       ← kit §2.2
+app/css/components.css  ← kit §2.4 §2.5 §11
+app/css/theme-dark.css  ← 并入 tokens 的 dark 段亦可
+app/js/storage.js
+app/js/theme.js
+app/js/router.js
+app/js/icons.js
+app/js/display-mask.js
+app/js/camera.js
+app/js/chat-menu.js
+app/js/app.js
+```
+
+若目标仓库已是「单 HTML + 多补丁」历史结构：把 kit 逻辑**塞进现有文件**，不要平行新建第二套 `#app`。
 
 ---
 
@@ -540,8 +598,9 @@ README / 产品范围 / 页面交互 / 视觉 / Demo 边界 / 测试 / 更新记
 
 【必读仓库文档】
 1) h5-demo-ai-development-maintenance-acceptance-playbook.md（本文）
-2) docs-01 / docs-02 / docs-03（若存在）
-3) real-ai-integration-end-to-end.md（若涉及 AI）
+2) h5-demo-core-html-css-js-kit.md（核心 HTML/CSS/JS——必须按此实现对齐）
+3) docs-01 / docs-02 / docs-03（若存在）
+4) real-ai-integration-end-to-end.md（若涉及 AI）
 
 【项目基本信息】
 项目名称：[ ]
@@ -668,3 +727,4 @@ AI 应把精力放在真实用户路径、状态一致性、可读性、可恢�
 |---|---|
 | 2026-12-14 | 初版：通用 H5 Demo AI 手册 |
 | 2026-12-14 | 并入实战补录：SVG 图标、社交文案精简、群成员条、···菜单、主题通配误伤、相机灯、示例照片按钮、敏感词存展分离、年龄选填、信息架构、文档改名残留、裸接 AI、记忆区深色等；挂钩 docs-01/02/03 与 real-ai 文档 |
+| 2026-12-14 | 增加第〇部分：强制配套 `h5-demo-core-html-css-js-kit.md`（脱敏可复制 HTML/CSS/JS）；易错点映射到具体代码段 |

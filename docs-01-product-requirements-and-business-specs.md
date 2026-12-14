@@ -1,155 +1,425 @@
-# 产品需求与业务规格（通用可复用）
+# Product Requirements & Business Specs — Complete Reusable Playbook
 
-**文档定位**：给产品、设计、研发、测试、运营、法务共用——「做什么 / 对谁做 / 规则是什么 / 做到哪算完」。  
-**不写**：接口字段细节、类名、部署命令、测试步骤表（归技术文档与测试/实施文档）。  
-**用法**：按「建议分册」开文件；每份只承担一个主要职责。
+> **How to use this file with an AI**  
+> Paste this entire document into a new project chat and instruct:  
+> *“Using docs-01 as the only product-doc standard, generate the full product/business handbook set for {PRODUCT}. Mark every claim with a fact level. Do not invent metrics. Separate Demo from Production. Output one Markdown file per handbook below.”*  
+> Then feed `docs-02` and `docs-03` in the same session (or next turns) so technical and test docs stay aligned.
 
----
+**Language of generated project docs**: match the product’s working language (often Chinese for CN teams). **This playbook stays English** so it is portable across repos.
 
-## 0. 四条纪律
-
-1. **一份文档一个职责**（交互不塞对账；账务不塞组件树）。  
-2. **事实分层标记**（全文统一）：  
-   - `SOURCE-VERIFIED` / 已上线：生产可核对  
-   - `DEMO-VERIFIED`：原型可点通 ≠ 生产完成  
-   - `TARGET-NEW`：后续目标  
-   - `NEEDS-CONFIRM`：缺决策 / DDL / 联调证据  
-3. **禁止把 Demo 写成生产**（Mock、本地存储、假支付必须标明演示边界）。  
-4. **唯一正式文档入口** + 稳定交叉链接；变更写修订记录，不靠群聊定案。
-
-文首建议固定：**版本号 / UI 或客户端 build / 文档日期 / 关联分册 / 当前交付口径（Demo vs 生产）**。
+**This playbook is NOT the product PRD.** It is the **meta-spec**: what to write, how to structure it, required fields, templates, anti-patterns, and acceptance checks so another AI or human can produce a complete suite without guessing.
 
 ---
 
-## 1. 这类文档回答什么
+## A. Mission of the “Product & Business” pillar
 
-| 读者问题 | 应给出的答案 |
+Answer, for every stakeholder:
+
+| Question | Product/business docs must answer |
 |---|---|
-| 给谁做？ | 用户范围、角色、准入/退出 |
-| 解决什么？ | 目标、非目标、成功标准（无基线时不编造转化率） |
-| 主路径怎么走？ | 核心流程、分支、异常与回退 |
-| 界面有什么？ | 入口、字段、状态、校验、空/错态、易混淆概念 |
-| 规则谁说了算？ | 权限、配额、审批、留存、定价、确认门槛 |
-| 绝对不做？ | Out of Scope、已移除能力不得回流 |
-| 对用户承诺什么？ | 协议、隐私、AI/第三方告知（需求级） |
+| Who is it for? | Personas, roles, eligibility |
+| What problem? | Goals, non-goals, success criteria (no fabricated KPIs) |
+| How does the user succeed? | Primary journeys, branches, failure recovery |
+| What appears on screen? | Entries, fields, states, validation, empty/error |
+| What are the rules? | Permissions, quotas, approvals, retention, pricing, confirmation gates |
+| What is out of scope? | Explicit exclusions; removed features must not reappear |
+| What do we tell users legally? | Privacy/AI disclosures at **requirement** level |
+
+**Must NOT live here**: API path dictionaries, class names, deploy commands, step-by-step test cases (link to docs-02 / docs-03).
 
 ---
 
-## 2. 建议分册（对照完备项目常见拆法）
+## B. Non-negotiable writing rules (copy into every generated doc’s header policy)
 
-| 分册 | 覆盖 | 项目对照示例 |
-|---|---|---|
-| 基线版需求与实现基线 | 已交付范围、主流程、已知限制 | 如 `01` |
-| 下一版需求与业务规则 | 新目标、规则变更、范围裁定 | 如 `02` |
-| 页面入口与详细交互规格 | 逐页交互 + 全局入口/状态约定 | 如 `03` |
-| 核心领域对象生命周期 | 档案、资产、记忆等创建/确认/删除/同步 | 如 `04` |
-| AI/智能能力业务规格 | 任务类型、上下文策略、确认入库、Prompt 原则 | 如 `05` |
-| 会员订单支付与账务 | 商品、额度、退款、发票、对账口径 | 如 `06` |
-| 社交/协作与内容治理 | 关系、消息、翻译、审核、留存隔离 | 如 `07` |
-| 用户协议隐私与服务告知 | 披露项、注销删除、AI 告知 | 如 `18` |
-| 管理后台产品与权限 | 角色、页面、高风险操作、审计要求 | 如 `22` |
+1. **One handbook = one primary job.** Do not merge interaction specs into billing, or legal into admin RBAC product pages.  
+2. **Fact levels** (use exactly these tokens unless the project defines a mapping table):  
+   - `SOURCE-VERIFIED` — production/source evidence exists  
+   - `DEMO-VERIFIED` — prototype/demo proves UX only  
+   - `TARGET-NEW` — planned, not done  
+   - `NEEDS-CONFIRM` — blocked on decision, DDL, vendor, or env proof  
+3. **Demo ≠ Production.** Mock, localStorage, fake pay, rule-based “AI” must be labeled.  
+4. **Single documentation root.** One `docs/README.md` (or equivalent) is the only formal index.  
+5. **Stable IDs.** Page IDs, requirement IDs, and handbook filenames do not change meaning after publish.  
+6. **No chat-as-source-of-truth.** Decisions go into handbooks + revision log.  
+7. **Do not invent user metrics** without a measurement plan and baseline. Prefer event definitions over vanity numbers.  
+8. **Confirmation gates.** Anything that becomes durable user data (assets, memory, published config) must state whether user/admin confirmation is required.  
+9. **Domain isolation.** Learning/AI sessions vs social/IM vs billing must not silently share context or storage semantics.  
+10. **Destructive actions** always specify: confirm UI, irreversibility, what is deleted vs retained, and audit need.
 
 ---
 
-## 3. 必写内容（含易遗漏点）
+## C. Recommended handbook set (generate these files)
 
-### 3.1 基线 / 下一版总册
+Suggested English filenames (adapt numbering; keep order stable):
 
-- In Scope / Out of Scope；**已移除能力**写明「不得从新入口启动」  
-- 角色与信息归属（谁拥有数据、谁可代理操作）  
-- 核心旅程 + **确认门槛**（如 AI 候选内容须用户确认后才进正式资产）  
-- 分阶段成功标准；无真实用户基线时只建事件口径，不编造 KPI  
-- 一级导航 / 信息架构锁定  
-- 待确认事项（负责人 + 截止日期）
-
-### 3.2 页面交互规格（易漏项加粗）
-
-| 栏目 | 说明 |
+| File | Purpose |
 |---|---|
-| 页面 ID / 名称 | 稳定，供测试矩阵引用 |
-| **易混淆概念对照** | 如「历史会话 vs 云记忆」「学习对话 vs 社交聊天」 |
-| **全局入口与按钮总表** | 减少「这个按钮去哪」歧义 |
-| **会话/业务域隔离** | 学习会话与社交会话不得混用上下文 |
-| 入口 / 前置 / 主操作 / 字段表 | 校验与错误文案 |
-| 状态 | 空、加载、成功、失败、无权限、额度不足 |
-| **全局通用异常组件** | 断网、超时、重试的统一表现 |
-| 返回与离开 | 未保存提示、返回落点 |
-| 截图索引 | 链到视觉资产编号 |
-| 适配 | 深色、安全区、横屏若影响交互则写明 |
+| `docs/README.md` | Sole index; version; fact-level legend; links to all handbooks |
+| `docs/01-baseline-requirements.md` | Current shipped baseline: flows, limits, historical decisions |
+| `docs/02-next-version-requirements-and-rules.md` | Next version goals, rules, scope rulings |
+| `docs/03-page-entry-and-interaction-specs.md` | Per-page interaction; global entries; shared states |
+| `docs/04-domain-object-lifecycles.md` | Profile/assets/memory/orders/etc. create→use→delete |
+| `docs/05-ai-or-automation-business-specs.md` | Task types, context policy, prompt versioning (business view) |
+| `docs/06-membership-billing-and-ledger.md` | Catalog, pay, quota, refund, invoice, reconciliation |
+| `docs/07-social-collaboration-and-content-governance.md` | Relations, messages, media, moderation, retention |
+| `docs/18-user-agreements-privacy-and-ai-notices.md` | Disclosure requirements mapped to features |
+| `docs/22-admin-console-product-and-permissions.md` | Admin roles, screens, high-risk ops (product view) |
 
-### 3.3 领域对象生命周期
-
-定义与边界、归属隔离键、状态机、读写删权限、引用与级联、Demo 存储 vs 生产存储、留存与用户删除权、**软删后对检索/复习队列的影响**。
-
-### 3.4 AI 业务规格（不是运维手册）
-
-任务类型与成功标准、可进入模型的数据范围、**禁止进入上下文的数据**（如社交原文默认不进记忆）、Prompt 发布与版本冻结、失败/降级体验、Demo `preview_only` vs 生产真实调用前提。
-
-### 3.5 账务
-
-商品价格含税口径、订单状态机与回调权威源、额度扣减顺序与退款回滚、发票幂等与部分退款净额、运营可配 vs 须审批、Demo 购买≠真实收款。
-
-### 3.6 社交与内容治理
-
-关系（申请/屏蔽/删除双方可见性）、列表排序、消息原文存档与撤回已读、语音原声与译文、群码与审批、**学习域与社交域硬隔离**、审核与举报、留存合规、多端身份。
-
-### 3.7 管理后台（产品视角）
-
-角色×权限矩阵（页面可见 ≠ 接口可调）、高风险操作（改价/退款/发 Prompt/配模型/导出）、审批与双人复核、审计字段、与 C 端规则一致性。
-
-### 3.8 协议与告知
-
-收集项与用途、第三方与出境、AI 生成免责、注销与删除时限、**功能开关 ↔ 条款章节映射表**；标明本文是需求清单，法务终稿另附。
-
-### 3.9 产品侧易漏、对照项目后补齐的点
-
-| 遗漏点 | 应写在哪 |
-|---|---|
-| 多设备登录 / 被踢后的产品表现 | 总册或安全相关业务规则 |
-| 内容安全 fail-closed 的用户可见文案 | 交互 + 社交/档案 |
-| 年龄段 / 教育阶段等敏感可选字段策略 | 引导与档案 |
-| 事件埋点口径（不编造数值） | 总册成功标准 |
-| Demo 验收边界对产品承诺的裁剪 | 总册引用 Demo 边界册（技术侧有详版） |
+Small teams may merge 04+05 or 06+07, but **must keep section headings** so nothing is skipped. Never merge 03 into 02.
 
 ---
 
-## 4. 写作流程与最小套件
+## D. Universal document header template (paste at top of every handbook)
 
-```text
-定版本与事实等级 → 范围与主流程 → 交互与领域生命周期
- → 账务/社交/AI/后台/协议并行 → 文首关联链接 → 追踪矩阵挂需求 ID
+```markdown
+# {Handbook title}
+
+**Audience**: {product / design / eng / QA / ops / legal}
+**Doc role**: {one sentence — what this file uniquely owns}
+**Product / version**: {name} · {semver or codename}
+**Client build / UI ver**: {if any}
+**Date**: {YYYY-MM-DD}
+**Fact-level legend**: SOURCE-VERIFIED | DEMO-VERIFIED | TARGET-NEW | NEEDS-CONFIRM
+**Related**: [02](...) · [03](...) · tech [08](...) · test [23](...)
+**Delivery posture**: Demo capabilities → see Demo boundary handbook; Production → only SOURCE-VERIFIED
+
+---
 ```
 
-最小 3 篇：① 需求与规则总册 ② 页面交互 ③ 领域对象+计费/权限要点。
+**Revision log** (bottom of every file):
 
----
-
-## 5. 与另外两类的边界
-
-| 内容 | 本类 | 他类 |
+```markdown
+## Revision history
+| Date | Author | Change |
 |---|---|---|
-| 用户动作后看到什么 | ✅ | |
-| API 字段 / 错误码 | 引用 | 技术 |
-| 如何测 / 灰度回滚 | 验收要点可挂用例 ID | 测试实施追踪 |
-| Key 存在哪 | 只写「不得进客户端」 | 技术安全 |
+| YYYY-MM-DD | | Initial |
+```
 
 ---
 
-## 6. 提交前自检
+## E. Handbook deep specs + copy-paste skeletons
 
-- [ ] Demo / 生产已区分  
-- [ ] 有 Out of Scope 与已移除能力  
-- [ ] 空/错/无权限/额度不足写全  
-- [ ] 确认门槛、破坏性操作后果写清  
-- [ ] 待确认有人有期  
-- [ ] 无密钥 / SQL / 部署步骤污染正文  
-- [ ] 修订记录已更新  
+### E1. `docs/README.md` (index)
 
----
+Must include:
 
-## 修订
+- One-paragraph product positioning  
+- Current Demo vs Production version lines  
+- Fact-level legend  
+- Table of all handbooks with one-line duty  
+- Engineering boundary map (repo names only; details in docs-02)  
+- “How to update docs” (change request → edit owning handbook → update trace matrix in docs-03)  
+- Commands for doc link audit if any  
 
-| 日期 | 说明 |
+### E2. Baseline & next-version requirements (`01` / `02`)
+
+**Required sections:**
+
+1. Background & goals  
+2. Users & personas  
+3. Roles & data ownership  
+4. In scope / Out of scope (table)  
+5. Removed features (must not return via new entries)  
+6. Primary journeys (3–7) with step lists or mermaid  
+7. Business rules & state machines (quota, authz, moderation…)  
+8. Confirmation gates (what needs user confirm before persistence)  
+9. Success criteria & analytics event dictionary (no fake conversion rates)  
+10. Dependencies & assumptions (login vendor, pay, model vendor…)  
+11. Open questions (`NEEDS-CONFIRM`, owner, due date)  
+12. Acceptance criteria in business language  
+
+**Skeleton:**
+
+```markdown
+# {Product} {Version} Requirements & Business Rules
+
+## 1. Background and goals
+### 1.1 One-line positioning
+### 1.2 Goals for this version
+### 1.3 Non-goals
+
+## 2. Users and scenarios
+| Persona | Need | Primary success |
+
+## 3. Roles and ownership
+| Role | Can do | Cannot do | Owns data |
+
+## 4. Scope
+| In scope | Out of scope | Fact level |
+
+## 5. Removed / deprecated capabilities
+| Capability | Rule | Replacement |
+
+## 6. Core journeys
+### Journey A — {name}
+1. …
+Preconditions: …
+Postconditions: …
+Failure modes: …
+
+## 7. Business rules
+### 7.1 Authentication & session (product behavior)
+### 7.2 Quota / entitlement
+### 7.3 Content moderation (user-visible outcomes)
+### 7.4 Domain isolation rules
+
+## 8. Confirmation gates
+| Object | Draft/candidate | Becomes official when | Who confirms |
+
+## 9. Success criteria & events
+| Event name | When fired | Properties | Notes |
+
+## 10. Dependencies
+## 11. Open questions
+| ID | Question | Options | Impact | Owner | Due |
+
+## 12. Business acceptance criteria
+- [ ] …
+```
+
+### E3. Page entry & interaction specs (`03`) — highest detail bar
+
+This handbook is the **shared language for design, frontend, and QA**. Incomplete 03 causes most “is this a bug?” fights.
+
+#### E3.1 Global front-matter (required before any page)
+
+1. **Confusable concepts table** (e.g. History vs Memory; Learning chat vs Social chat)  
+2. **IA**: top bar, tabs, settings entry rules  
+3. **Session-type isolation** rules  
+4. **Global reusable UI states** (minimum five patterns):
+
+| Component | When | Copy rules | Actions | Cleanup |
+|---|---|---|---|---|
+| EmptyState | list length 0 | first-empty vs filter-empty | CTA / reset filters | no fake rows |
+| Loading/Skeleton | >150ms pending | skeleton vs button spinner | disable double-submit | cancel on unmount |
+| NetworkErrorRetry | timeout/5xx/offline | no stack traces | retry same idempotency key | keep drafts |
+| QuotaGuard | insufficient entitlement | show remaining + upgrade | keep draft | return path after purchase |
+| SessionReplacedModal | kicked / token revoked | non-dismissible | stop media/streams; clear secrets; re-login | |
+
+5. **Global entry & button master table** (every clickable control):
+
+| Area | Control | Login gate | Destination / behavior | Params / API (fact level) | Idempotency / anti-double-tap | Errors | Version |
+
+#### E3.2 Per-page / per-modal template (repeat for every screen)
+
+```markdown
+### {PAGE_ID} — {Title}
+**Screenshot ref**: {path or ID}
+**Purpose**: …
+**Entry**: how user arrives
+**Preconditions**: auth, entitlement, prior steps
+**Visible structure**: regions and controls
+**Fields**:
+| Field | Type | Required | Default | Validation | Error copy |
+**Primary actions**:
+| Action | Result | API/event | Idempotency |
+**States**: empty / loading / success / error / forbidden / quota
+**Exceptions**: offline, timeout, partial failure, concurrent edit
+**Leave / back**: unsaved prompt? landing page?
+**Theme / a11y / responsive notes**: …
+**Fact level**: DEMO-VERIFIED | SOURCE-VERIFIED | TARGET-NEW
+**Open issues**: …
+```
+
+#### E3.3 Writing rules for 03
+
+- Prefer “User does X → System does Y”.  
+- One field definition; other pages reference it.  
+- Deep links and query params documented.  
+- Dark mode / safe-area only when behavior changes.  
+- Every AI or pay entry must reference QuotaGuard / pay compliance notes if relevant.
+
+### E4. Domain object lifecycles (`04`)
+
+For **each** durable object (User/Learner profile, Asset types, Memory item, Order, Subscription, Device session, Group, Message…):
+
+```markdown
+## Object: {Name}
+**Definition / non-definition**
+**Owner key**: user_id / org_id / learner_id …
+**States**: diagram or table (create → active → archived → deleted)
+**Who can read/write/delete**
+**Soft vs hard delete**; retention
+**References & cascade** (what breaks if deleted)
+**Demo storage vs production storage**
+**Export / user deletion rights**
+**Indexes into AI/search** (allowed or forbidden)
+**Fact level**
+```
+
+**Hard rules to always ask:**
+
+- Does delete remove derived indexes (search, memory projections, review queues)?  
+- Can object A be read across accounts? (default no)  
+- Is social content allowed into AI memory? (default no unless explicit user action)
+
+### E5. AI / automation business specs (`05`)
+
+Business view only (gateway keys belong in docs-02).
+
+```markdown
+## Task catalog
+| task_preset_id | task_type | Entry points | Skills needed | Success criteria | Memory policy |
+
+## Per-task card
+### {task_preset_id}
+- Objective
+- Steps (interruptible points)
+- Feedback rubric
+- Retrieval scope (which personal data)
+- Forbidden context sources
+- Opening prompt intent (not full secret prompt text if sensitive)
+- Output expectations (structured fields)
+- Failure / degradation UX
+- Fact level
+```
+
+Also document:
+
+- Prompt **ownership** (who publishes), version immutability after publish  
+- Candidate → official asset confirmation  
+- `preview_only` / `real_model_call=false` for demos  
+
+### E6. Membership, billing, ledger (`06`)
+
+Must be reconciliation-grade:
+
+| Topic | Required content |
 |---|---|
-| 2026-12-14 | 初版 |
-| 2026-12-14 | 去掉「怎么写」命名；对照完备项目分册补齐易混淆概念、域隔离、确认门槛、埋点口径等遗漏 |
+| Catalog | SKU, price, currency, tax inclusive?, platform rules (e.g. iOS) |
+| Order state machine | create → pay → fulfill → refund… |
+| Payment authority | webhook/source of truth |
+| Wallet / quota | debit order, freeze, expire, FIFO if any |
+| Idempotency | keys for pay & invoice |
+| Invoice | personal vs business fields; partial refund net amount |
+| Demo pay | explicit non-revenue |
+| Admin overrides | who can refund / adjust; audit |
+
+### E7. Social / collaboration / governance (`07`)
+
+| Topic | Required content |
+|---|---|
+| Identity | login vs IM identity |
+| Friends | request, accept, block, delete visibility |
+| Groups | code, join approval, admin, leave/dissolve |
+| Thread list | sort (e.g. recent activity first); mute/block product meaning |
+| Messages | original text as source of truth; recall; read; failed retry |
+| Voice | keep original audio?; show translation how |
+| Translation | original immutable; translation is derived |
+| Moderation | nickname/avatar/message; display mask vs storage original |
+| Isolation | social ↛ AI history/memory unless explicit save-as-learning |
+| Retention | legal minimums; delete timelines |
+
+### E8. Agreements, privacy, AI notices (`18`)
+
+Requirement checklist mapped to features:
+
+| Disclosure topic | Features that trigger it | User-facing need | Owner |
+|---|---|---|---|
+| Data collected | … | … | legal/product |
+| Model / subprocessors | AI features | … | |
+| Account deletion SLA | settings | … | |
+| Generated content disclaimer | AI chat | … | |
+
+State clearly: this handbook is the **product requirement list**; counsel owns final ToS text.
+
+### E9. Admin console product & permissions (`22`)
+
+```markdown
+## Role × permission matrix
+| Permission | RoleA | RoleB | RoleC | Notes |
+
+## Screens
+### {Admin page}
+Purpose / entries / fields / dangerous actions / approval needed
+
+## High-risk operations
+| Op | Dual control? | Audit fields | Rollback |
+```
+
+Product rule: **hiding a button ≠ authorization**. Backend enforcement is mandatory (docs-02).
+
+---
+
+## F. Worked micro-example (desensitized)
+
+**Confusable concepts**
+
+| Term A | Term B | Difference |
+|---|---|---|
+| Learning session history | Cloud memory | History = past AI threads; Memory = durable profile/facts user manages |
+| AI practice chat | Friend DM | AI uses learner assets; DM must not enter AI memory by default |
+
+**Confirmation gate**
+
+| Object | Candidate | Official when |
+|---|---|---|
+| Vocabulary asset | AI suggests after dialogue | User taps “Save to vocabulary” |
+
+**Out of scope example**
+
+| Out | Why |
+|---|---|
+| Class/LMS for schools | Separate B2B line; not this C-end release |
+
+---
+
+## G. AI generation prompt pack (paste-ready)
+
+### G1. Bootstrap index + skeleton files
+
+```text
+Using docs-01-product-requirements-and-business-specs.md as the standard:
+1) Create docs/README.md index for product {NAME}.
+2) Create empty handbooks 01,02,03,04,05,06,07,18,22 with headers and section stubs from the playbook.
+3) Fill fact-level legend and “Demo ≠ Production” warnings.
+Do not invent SOURCE-VERIFIED claims.
+```
+
+### G2. Fill interaction bible
+
+```text
+From the current prototype/screenshots/repo UI, write docs/03 using the per-page template and a complete global entry/button table. Mark DEMO-VERIFIED vs TARGET-NEW. List confusable concepts first.
+```
+
+### G3. Align with engineering later
+
+```text
+After docs-02 exists, add Related links from each product handbook to the owning engineering boundary doc. Do not paste API schemas into product docs—link only.
+```
+
+---
+
+## H. Quality gate (reject the handbook set if any fail)
+
+- [ ] Index exists and is the only formal entry  
+- [ ] Every handbook has header + revision log  
+- [ ] Fact levels used consistently  
+- [ ] Demo capabilities never claimed as production  
+- [ ] 03 has confusable concepts + global states + entry master table + per-page sections  
+- [ ] Durable objects have lifecycle + cascade notes  
+- [ ] AI tasks list forbidden context sources  
+- [ ] Billing has idempotency + reconciliation language  
+- [ ] Social/AI isolation stated  
+- [ ] Admin matrix states backend enforcement  
+- [ ] Privacy disclosures mapped to features  
+- [ ] Open questions have owners and dates  
+- [ ] No secrets, no deploy runbooks, no raw test step dumps  
+
+---
+
+## I. Boundary with the other two playbooks
+
+| Content | docs-01 | docs-02 | docs-03 |
+|---|---|---|---|
+| What user should experience | ✅ | | |
+| API fields / gateway keys | link | ✅ | |
+| How to test / ship / trace | acceptance bullets OK | | ✅ |
+
+---
+
+## Revision history
+
+| Date | Change |
+|---|---|
+| 2026-12-14 | Full playbook rewrite: AI-ready templates, required fields, handbook set, gates |

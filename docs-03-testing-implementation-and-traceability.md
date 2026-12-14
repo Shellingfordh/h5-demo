@@ -1,173 +1,383 @@
-# 测试、实施和追踪（通用可复用）
+# Testing, Implementation & Traceability — Complete Reusable Playbook
 
-**文档定位**：如何证明做对了、按什么顺序做、出问题如何退、需求与代码与用例如何对齐。  
-**不写**：完整产品故事、逐组件实现细节（引用产品/技术分册）。
+> **How to use this file with an AI**  
+> *“Using docs-03 as the only QA/delivery standard, generate the full testing, rollout, and traceability handbook set for {PRODUCT}. Reuse requirement IDs from docs-01 and API/module names from docs-02. Automations ≠ production E2E sign-off. Accounting facts are not undone by code rollback. Every SOURCE-VERIFIED claim in the matrix needs an evidence path.”*
+
+**This playbook defines how to prove correctness, sequence delivery, roll out safely, and keep requirements↔code↔tests closed-loop.**
 
 ---
 
-## 0. 三类为何放一起又要分册
+## A. Mission (three sub-pillars)
 
-| 子类 | 问题 | 缺失时的事故 |
+| Sub-pillar | Answers | Failure if missing |
 |---|---|---|
-| 测试 | 测什么、如何判过 | 上线靠感觉 |
-| 实施 | 分期、迁移、灰度、回滚 | 大爆炸发布 |
-| 追踪 | 需求↔源码↔API↔用例闭合 | 「写了但没做」说不清 |
+| **Testing** | What to test, how to judge pass, defect severity | Ship on vibes |
+| **Implementation** | Order, migration, flags, gray release, rollback | Big-bang outage |
+| **Traceability** | Requirement ↔ doc ↔ API ↔ case ↔ result | “Documented but not built” disputes |
 
 ---
 
-## 1. 建议分册（对照完备项目）
+## B. Recommended handbook set
 
-| 分册 | 职责 | 项目对照 |
-|---|---|---|
-| 测试总览与状态口径 | PASS/FAIL/BLOCKED/NOT RUN/N/A；分册导航 | 如 `15` |
-| 测试策略与执行计划 | 层级、环境、准入退出、缺陷等级、自动化 | 如 `23` |
-| 功能与异常用例库 | 可执行用例 | 如 `24` |
-| 接口安全性能与 AI 评测 | 契约、安全、性能、模型质量 | 如 `25` |
-| 发布验收回归与报告模板 | 门禁、回归包、回滚、签署 | 如 `26` |
-| 需求技术测试追踪矩阵 | 需求→模块→接口→用例→结果 | 如 `27` |
-| 实施顺序迁移灰度回滚 | 阶段、迁移、flag、回滚剧本 | 如 `16` |
-| 需求追踪源码证据与待确认 | 证据路径、开放决策 | 如 `17` |
-| 截图资产与视觉验收索引 | 页面×主题×状态图清单 | 如 `20` |
-| 部署运维手册 | 构建、健康检查、监控（可与技术类交叉） | 如 `28` |
-| 根目录自动化报告 | 命令级 smoke 结果 ≠ 端到端验收 | 如 `TEST-REPORT.md` |
+| File | Duty |
+|---|---|
+| `docs/15-testing-overview.md` | Status vocabulary; index to 23–27; pointers to root reports |
+| `docs/23-test-strategy-and-plan.md` | Layers, envs, entry/exit, severity, automation policy |
+| `docs/24-functional-and-exception-cases.md` | Executable cases |
+| `docs/25-api-security-performance-ai-eval.md` | Non-UI specialty tests |
+| `docs/26-release-acceptance-regression-report-templates.md` | Gates, regression pack, report forms |
+| `docs/27-requirements-tech-test-trace-matrix.md` | End-to-end trace table |
+| `docs/16-implementation-migration-gray-rollback.md` | Phases, migrate, flags, rollback scripts |
+| `docs/17-requirements-evidence-and-open-questions.md` | Audit evidence; decisions; open items |
+| `docs/20-screenshot-and-visual-acceptance-index.md` | Screenshot inventory by page/theme/state |
+| `docs/28-deploy-release-ops.md` | Cross-link ops (owned w/ docs-02) |
+| Root `TEST-REPORT.md` (optional) | Latest automation command results |
 
----
-
-## 2. 测试
-
-### 2.1 策略必含
-
-目标范围、测试层级、环境、准入/退出、缺陷等级与时限、自动化范围与**禁止自动化项**、风险依赖、角色排期。
-
-缺陷等级须全员统一（P0 资金/安全/主路径阻断发布，以此类推）。
-
-### 2.2 用例字段
-
-ID（稳定）、标题、优先级、前置、步骤、期望、关联需求、关联接口、结果栏。
-
-**异常不可省**：未登录/无权限/额度不足、重复提交与幂等、弱网与杀进程、越权、Demo 环境 N/A 规则。
-
-**对照补齐的用例域**：主题切换、响应式多视口、后台计费、语音/媒体、社交翻译、设备会话撤销、隐私导出删除。
-
-### 2.3 专项评测
-
-接口 conformance；安全（越权、注入、SSRF、Key 是否进包、踢线后 WS）；性能基线；AI（评测集版本、打分标准、抽样、成本突刺）。
-
-### 2.4 发布门禁与报告
-
-P0 全过、P1 无未豁免 FAIL、安全清单、回滚演练、配置无明文进仓；报告含版本环境执行人汇总遗留豁免签字。
-
-**书面豁免（WAIVED）**：条件、期限、风险接受人；禁止口头豁免。
-
-### 2.5 状态口径
-
-`PASS` / `FAIL` / `BLOCKED` / `NOT RUN` / `N/A` / `WAIVED`——后两者必须写原因。
-
-**重要声明**：文档死链检查、静态 smoke、契约测试 **不等于** 真实小程序/支付渠道/生产 API 端到端验收；设备矩阵（iOS/Android/微信等）与真机视觉须单独列。
+Minimal viable: **23 + 24 (P0/P1 only) + 26 + 27 + 16 rollback section**.
 
 ---
 
-## 3. 实施
+## C. Shared status vocabulary (mandatory)
 
-### 3.1 分期顺序
+| Status | Meaning |
+|---|---|
+| `PASS` | Steps executed; all expectations met; evidence recorded |
+| `FAIL` | Reproducible miss; link defect ID |
+| `BLOCKED` | Env/account/dependency prevents run; unblock condition stated |
+| `NOT RUN` | Designed, not executed |
+| `N/A` | Confirmed inapplicable (e.g. Demo has no real pay); reason required |
+| `WAIVED` | Written risk acceptance; owner, conditions, expiry required |
 
-阶段表：目标、进入条件、交付物、退出条件。优先：契约与权限审计基础 → 核心档案/主路径 → AI 编排 → 资产记忆 → 媒体 → 账务 → 社交 → 后台 → 迁移灰度全链路。
-
-### 3.2 前置确认（易漏）
-
-无证据不得开跑：生产 commit、DDL/索引、Nginx/Gateway 路由、Token/Session TTL、额度规则、支付/发票/审核/模型供应商清单。
-
-### 3.3 迁移
-
-映射、dry-run、抽样核对、双写/切换、脚本幂等、逆迁是否可行、冻结窗口；**账务迁移必须预生产脱敏演练**。
-
-### 3.4 兼容与灰度
-
-新字段先可选；新旧客户端并存时默认值=旧行为；feature flag 灰度；观察：任务成功率、**AI 成本**、支付/额度一致性、客服反馈。
-
-### 3.5 回滚
-
-应用可回滚；**向前兼容的 DB 迁移不假设能直接降级**；用 flag 关入口保留数据与审计；**资金/支付回调事实不因代码回滚而撤销**；回滚后核对订单钱包订阅档案记忆与 Gateway 会话。
+**Hard rule:** automation smoke / doc-link audit / contract unit tests **do not** equal WeChat/iOS/Android/production-channel E2E acceptance. Say this in 15 and 26.
 
 ---
 
-## 4. 追踪
+## D. Deep specs
 
-### 4.1 矩阵列
+### D1. Testing overview (`15`)
 
-需求 ID、摘要、产品文档、技术文档、API、用例 ID、实现状态、测试结果、证据路径。
-
-实现状态与产品/技术事实等级对齐：已实现 / Demo 仅有 / 未做 / 待确认。
-
-### 4.2 源码证据与待确认
-
-声称已实现必须可打开路径；待确认含选项影响负责人截止日期；记录**明确产品决策**与 **KEEP/EXTEND/NEW** 裁定，避免重复争论。
-
-### 4.3 截图与视觉索引
-
-目录约定、页面×浅色/深色×关键态、过期图与 UI 版本号；无法截图环境要在 Demo 边界册声明限制。
-
----
-
-## 5. 三套文档协作与裁决顺序
-
-```text
-产品/业务规格  → 做什么、规则是什么
-技术（工程边界）→ 在哪做、契约与安全
-测试/实施/追踪 → 如何证明、如何分期上线、如何对齐
+```markdown
+# Testing documentation overview
+## Status vocabulary (table above)
+## Handbook map (23–27)
+## Environments in play this release
+## Pointer to TEST-REPORT.md / CI
+## What automation does NOT prove
 ```
 
-验收争论时：① 产品是否该做 → ② 技术能否安全做 → ③ 门禁是否允许发。
+### D2. Test strategy & plan (`23`)
 
----
+**Required sections:**
 
-## 6. 最小套件与自检
+1. Objectives  
+2. Scope by layer  
 
-最小 4 篇：测试策略（含门禁）、P0/P1 用例表、发布/回滚清单、需求追踪矩阵。
-
-- [ ] 用例 ID 与缺陷等级统一  
-- [ ] P0 覆盖资金安全主路径越权  
-- [ ] 门禁有证据栏  
-- [ ] 灰度回滚有量化触发条件  
-- [ ] 矩阵可从需求点到结果  
-- [ ] Demo N/A 规则明确  
-- [ ] 自动化≠端到端已声明  
-- [ ] 待确认有人有期  
-
----
-
-## 修订
-
-| 日期 | 说明 |
-|---|---|
-| 2026-12-14 | 初版 |
-| 2026-12-14 | 去掉「怎么写」；补前置确认、账务不可逆回滚、AI 成本观察、豁免、设备矩阵、自动化边界等遗漏 |
-
----
-
-## 附录 A：完备项目分册 → 三套文档对照（查遗漏用）
-
-| 项目分册类型 | 归属 | 本三份指南是否覆盖 |
+| Layer | Scope | Owner |
 |---|---|---|
-| 基线/下一版需求 | 产品 | ✅ 01 |
-| 页面交互（含易混淆、入口总表、域隔离） | 产品 | ✅ 01（本轮已补） |
-| 领域生命周期 | 产品 | ✅ 01 |
-| AI 任务与 Prompt 业务 | 产品（原则）+ 技术（契约） | ✅ 01 / 02 |
-| 会员账务发票 | 产品 | ✅ 01 |
-| 社交翻译治理 | 产品 | ✅ 01 |
-| 协议隐私告知 | 产品 | ✅ 01 |
-| 后台产品权限 | 产品 | ✅ 01 |
-| C 端 / 业务后端 / Gateway / Admin FE&BE | 技术 | ✅ 02 |
-| API 契约幂等错误码兼容 | 技术 | ✅ 02（本轮已补兼容/追踪） |
-| 安全设备会话 | 技术 | ✅ 02 |
-| Demo 设计系统与 Mock | 技术 | ✅ 02 |
-| Demo 交付验收边界与 Mock 清单 | 技术 | ✅ 02（本轮已补自动化映射/视觉限制） |
-| Schemas | 技术 | ✅ 02 |
-| 部署运维 | 技术或实施 | ✅ 02 / 03 |
-| 测试总览与 23–27 | 测试追踪 | ✅ 03 |
-| 实施迁移灰度回滚 | 实施 | ✅ 03（本轮已补前置确认与资金回滚） |
-| 源码证据与待确认 | 追踪 | ✅ 03 |
-| 截图视觉索引 | 追踪/视觉 | ✅ 03 |
-| 根目录 TEST-REPORT / 文档审计门禁 | 测试 | ✅ 03（本轮已补） |
+| Static | lint, routes, doc links | eng |
+| Unit | state machines, money/quota math, schema | eng |
+| API | auth, validation, errors, idempotency, paging | eng/QA |
+| UI/component | pages, theme, forms | FE/QA |
+| E2E | critical user journeys | QA |
+| Security | RBAC, IDOR, upload, secrets, session revoke | sec/eng/QA |
+| Performance | latency, concurrency, soak | eng/SRE |
+| AI eval | quality rubrics, prompt regression | AI/product/QA |
+| Release regression | candidate build | all |
 
-**结论**：对照常见完备交付（约 01–28 号职责），三份指南在补齐本轮遗漏后，**分册职责无空缺**；具体项目仍须按域填写实例内容，指南不替代各业务正文。
+3. Environments — each run records:
+
+- Env id (demo/test/staging/prod-readonly)  
+- Frontend build + git SHA  
+- Backend + gateway versions  
+- DB schema/migration version  
+- Device/OS/browser/WeChat versions  
+- Model provider + model id + prompt/skill versions  
+- Test accounts/roles/entitlements/devices  
+- Third-party sandbox vs real (**never paste prod secrets into docs**)
+
+4. Entry criteria (start testing only if…)  
+5. Exit criteria (ship only if…)  
+6. Defect severity  
+
+| Sev | Definition | Examples | Ship impact |
+|---|---|---|---|
+| P0 | Leak, IDOR, money wrong, total outage | cross-user DM read; double charge | Block |
+| P1 | Core broken / severe | login fail; 4th device not kicked; entitlement wrong | Block unless WAIVED |
+| P2 | Non-core; workaround exists | admin filter broken | Conditional |
+| P3 | Visual/copy nits | icon align | Debt |
+
+7. Automation vs mandatory human device tests  
+8. Roles & schedule  
+9. Risks & dependencies  
+
+**Skeleton header:** use docs-01/02 Related links + version freeze statement.
+
+### D3. Functional & exception case library (`24`)
+
+**Case field schema (every row):**
+
+| Field | Rule |
+|---|---|
+| Case ID | Stable forever (`PAY-012`). Never reuse ID for different meaning |
+| Title | One-line scenario |
+| Priority | P0–P3 |
+| Preconditions | account, data, flags |
+| Steps | numbered, executable |
+| Expected | observable (UI text / API code / DB effect) |
+| Req ID | from docs-01 |
+| API | from docs-02 if any |
+| Result | status enum |
+| Evidence | log URL, screenshot ID, request_id |
+| Notes | |
+
+**Domains to cover (checklist — generate cases per domain):**
+
+- [ ] Onboarding / profile  
+- [ ] Auth / multi-device kick  
+- [ ] Core learning or primary task flows  
+- [ ] AI tasks + quota exhaustion  
+- [ ] Media: camera/mic/upload permission failures  
+- [ ] Assets/memory lifecycle + IDOR  
+- [ ] Social: friend/group/approval/translation isolation from AI memory  
+- [ ] Billing: pay idempotency, refund, invoice net amount  
+- [ ] Admin RBAC deny paths  
+- [ ] Theme light/dark  
+- [ ] Responsive viewports / safe area / keyboard  
+- [ ] Privacy export/delete  
+- [ ] Demo-only N/A rules documented  
+
+**Exception patterns (clone per feature):**
+
+```markdown
+### {ID} — Unauthenticated write blocked
+### {ID} — Forbidden cross-tenant read returns 403 without leaking body
+### {ID} — Double submit same idempotency key does not double charge/send
+### {ID} — Timeout retry safe
+### {ID} — Offline draft preserved
+### {ID} — Quota exhausted shows guard; draft kept
+### {ID} — Session replaced stops media and forces re-login
+```
+
+### D4. API / security / performance / AI eval (`25`)
+
+**API:** contract conformance; auth matrix; error codes; pagination edges; idempotent replay.  
+**Security:** IDOR matrix per resource; upload malice; secret scanning of bundles; kick kills WS/SSE; SSRF on any URL field; admin horizontal privilege.  
+**Performance:** declare SLOs (e.g. P95); soak; queue overflow behavior.  
+**AI eval:**
+
+| Item | Required |
+|---|---|
+| Eval set version | pinned fixtures |
+| Rubric | accuracy, safety, task success |
+| Sampling method | n, stratification |
+| Prompt/model versions under test | |
+| Cost anomaly | spike thresholds |
+| Fail policy | block release or WAIVE |
+
+### D5. Release acceptance, regression, reports (`26`)
+
+**Release gate table:**
+
+| Gate | Standard | Evidence |
+|---|---|---|
+| P0 cases | 100% PASS | case sheet |
+| P1 cases | no open FAIL without WAIVE | waiver record |
+| Security checklist | no open high | report |
+| Money/isolation/session | PASS on real-ish env | logs |
+| Migration drill | staging dry-run | notes |
+| Rollback drill | executed | notes |
+| Secrets | no prod key in repo/demo | scan |
+| Monitoring | dashboards + on-call | ack |
+
+**Regression pack:** list case IDs for every release type (hotfix vs minor vs major).
+
+**Report template:**
+
+```markdown
+# Test report — {version} — {env} — {date}
+## Summary counts (PASS/FAIL/BLOCKED/NOT RUN/N/A/WAIVED)
+## Build identities (SHAs, models, schema)
+## P0/P1 results
+## Defects filed
+## Waivers (owner, expiry, conditions)
+## Residual risks
+## Sign-off
+| Role | Name | Date |
+```
+
+### D6. Trace matrix (`27`)
+
+**Columns:**
+
+| Req ID | Summary | Product doc | Tech doc | API | Case IDs | Impl status | Test result | Evidence |
+
+**Impl status enum:** `implemented` | `demo-only` | `not-started` | `needs-confirm`  
+Align with fact levels from docs-01/02.
+
+### D7. Implementation order, migration, gray, rollback (`16`)
+
+#### Phases template
+
+| Phase | Goal | Entry | Deliverables | Exit |
+|---|---|---|---|---|
+| P0 foundation | auth + contracts + audit spine | req freeze | deployable | smoke PASS |
+| P1 core journey | primary user value path | P0 exit | … | P0 cases PASS |
+| P2 hardening | quota, security, idempotency | … | … | security PASS |
+| P3 adjacent domains | social/admin/etc. | … | … | … |
+| P4 migrate+gray | data + flags | drills done | … | gate PASS |
+
+Suggested dependency order (adapt): API contracts & authz → profile → task/AI orchestration → durable personal data → media → billing → social → admin → migrate/gray/full acceptance.
+
+#### Pre-flight confirmations (`NEEDS-CONFIRM` until proven)
+
+Production commit, DDL/indexes, gateway/nginx routes, token/session TTL, quota batch rules, pay/invoice/moderation/model vendor configs. **No evidence → no production migration.**
+
+#### Migration runbook fields
+
+1. Source→target mapping  
+2. Backup  
+3. Dry-run + row counts/hashes  
+4. Dual-write / backfill / cutover  
+5. Script idempotency  
+6. Reverse migrate? (often **no** for forward-compatible DDL)  
+7. Freeze window & comms  
+8. Special: **ledger/money migrations require staging with anonymized data**
+
+#### Gray release
+
+| Flag | Default | Who can flip | Metrics to watch | Abort threshold |
+|---|---|---|---|---|
+| `ff_new_ai_workspace` | off | … | task success, **AI cost**, error rate | … |
+
+Compat rule: new fields optional first; while old clients live, defaults preserve v1 behavior.
+
+#### Rollback
+
+| Layer | Action | Notes |
+|---|---|---|
+| App | redeploy previous artifact | |
+| Flags | turn off new entries | keep data/audit |
+| DB | do **not** assume down-migration | expand-contract |
+| Money | **code rollback must not erase payment facts** | reconcile forward |
+| Verify after | orders, wallet, subs, profiles, memory, gateway sessions | |
+
+### D8. Evidence & open questions (`17`)
+
+```markdown
+## Evidence rules
+Claim → path/class/config/API only. “Should be done” forbidden.
+
+## KEEP / EXTEND / NEW rulings
+| Area | Ruling | Notes |
+
+## Explicit product decisions log
+| Date | Decision | Dec |
+
+## Open questions
+| ID | Question | Options | Impact | Owner | Due | Status |
+```
+
+### D9. Screenshots & visual index (`20`)
+
+Directory convention example:
+
+`assets/screenshots/{release}/{page-id}-{theme}-{state}.png`
+
+Index table: Page × Light/Dark × key states (empty/error/modal). Mark stale shots vs UI version.
+
+---
+
+## E. End-to-end workflow (AI + humans)
+
+```text
+1. Freeze docs-01 requirements IDs
+2. Freeze docs-02 contracts/boundaries
+3. Generate 27 matrix rows (NOT RUN)
+4. Author 24/25 cases linked to matrix
+5. Implement by 16 phases
+6. Fill 17 evidence paths as code lands
+7. Execute cases; update statuses
+8. Run 26 gates; attach report
+9. Gray per 16; watch metrics including AI cost / pay consistency
+10. Rollback drill before prod
+```
+
+---
+
+## F. AI generation prompt pack
+
+### F1. Scaffold
+
+```text
+Using docs-03, create 15,16,17,20,23–27 stubs with the templates above for {PRODUCT}. Import requirement IDs from docs-01 and modules/APIs from docs-02 into an empty 27 matrix.
+```
+
+### F2. Case generation
+
+```text
+From docs/03 interaction specs and docs/02 APIs, generate P0/P1 cases in docs/24 covering authz, idempotency, quota, kick-session, IDOR, pay, and Demo N/A rules. Do not mark PASS.
+```
+
+### F3. Honesty pass
+
+```text
+Rewrite any statement that equates Demo smoke or doc-audit with production E2E. Add explicit WAIVE template.
+```
+
+### F4. Rollback money rule
+
+```text
+In docs/16, add a boxed warning: payment/ledger facts are not deleted by application rollback; define forward reconciliation steps.
+```
+
+---
+
+## G. Quality gate
+
+- [ ] Status vocabulary published  
+- [ ] Severity table agreed  
+- [ ] Entry/exit criteria written  
+- [ ] P0 set covers money, security, primary path, IDOR, session kick  
+- [ ] Matrix links req→case  
+- [ ] Evidence paths for implemented rows  
+- [ ] Migration pre-flight list  
+- [ ] Gray metrics include cost/pay/error  
+- [ ] Rollback distinguishes app vs DB vs money  
+- [ ] Waivers have owner+expiry  
+- [ ] Automation limitations stated  
+- [ ] Device/visual matrix called out  
+- [ ] Screenshot index versioned  
+
+---
+
+## H. Three-playbook operating model
+
+```text
+docs-01  defines WHAT & RULES
+docs-02  defines WHERE & CONTRACTS & SAFETY MECHANISMS
+docs-03  defines HOW TO PROVE, SEQUENCE, RELEASE, TRACE
+```
+
+**Dispute order:** (1) product scope/rules → (2) technical safety/contract → (3) gate/waiver.
+
+When handing to an AI for a **new** project, always provide **all three** playbooks plus: product one-liner, repo map, and whether a Demo exists.
+
+---
+
+## I. Appendix — Full handbook checklist vs playbooks
+
+| Handbook duty | Playbook |
+|---|---|
+| Baseline / next req / interaction / lifecycles / AI business / billing / social / legal / admin product | docs-01 |
+| Client / business API / gateway / admin FE&BE / contracts / security / demo design / demo acceptance / schemas / deploy | docs-02 |
+| Test overview/strategy/cases/specialty/release/matrix / implement-migrate-gray / evidence / screenshots | docs-03 |
+
+If a duty above has no file in the new repo, the documentation set is **incomplete**.
+
+---
+
+## Revision history
+
+| Date | Change |
+|---|---|
+| 2026-12-14 | Full AI-ready testing/implementation/traceability playbook |

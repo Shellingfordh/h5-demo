@@ -511,7 +511,9 @@ function cardHTML(item) {
 ```js
 // display-mask.js
 (function () {
-  // Demo: simple replace; production: DFA / service
+  // Demo: simple replace. Production: DFA/AC + curated word lists, e.g.
+  // GitHub houbb/sensitive-word + cjh0613/tencent-sensitive-words / fwwdn/sensitive-stop-words
+  // (+ platform msgSecCheck). Never treat this demo list as the full production lexicon.
   const BAD = [/badword/gi]; // replace with project list loader
 
   window.demoDisplay = function (text) {

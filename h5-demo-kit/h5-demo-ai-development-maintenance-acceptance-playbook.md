@@ -330,6 +330,15 @@ localStorage：命名空间、version、校验、迁移、不存密钥、不把�
 列表与恢复必须按会话类型过滤；社交数据默认**不得**进 AI Memory。  
 **原文存档 vs 展示脱敏（实战）**：敏感词在**展示层**打码；存档/审计保留原文。不要把 `***` 写回唯一事实存储。
 
+**生产敏感词库（须写进项目文档，勿仅留本地）**：Java/服务端推荐 GitHub [`houbb/sensitive-word`](https://github.com/houbb/sensitive-word) + [`cjh0613/tencent-sensitive-words`](https://github.com/cjh0613/tencent-sensitive-words) / [`fwwdn/sensitive-stop-words`](https://github.com/fwwdn/sensitive-stop-words)，DFA/AC 热加载，并可叠加平台内容安全（如微信 `msgSecCheck`）。Demo 可用精简离线词库（如 `mask.js` / 项目内 moderation 模块），不得把 Demo 词表当成生产完整词库。
+
+**社交硬控制（跨项目默认写入产品/交互文档）**：
+
+| 控制项 | 上限 | 要求 |
+|---|---|---|
+| 群聊人数 | **单群最多 100 人（含群主）** | 建群/邀请/审批均校验；满员明确错误与 UI 提示 |
+| 私聊/群聊单次语音录制 | **最长 60 秒** | 到点自动结束；展示剩余时长；离开页必须停轨；与 AI 会话录音常量分离 |
+
 ### 14.4 社交页文案卫生（实战）
 
 删除占用首屏的「说明书式」小字，例如：「好友私聊和群组消息统一显示…」「添加好友 · 组建群聊」「好友和群聊合并 · 最近消息置顶」「1 条入群申请需要管理员处理」「保留原文 · 语音保留原声并显示译文」「与某某的一对一聊天 · 本地演示消息，不会发送给真实好友」。规则写进文档即可；UI 只留标题与必要统计。

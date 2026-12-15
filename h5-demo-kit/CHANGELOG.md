@@ -1,5 +1,10 @@
 # H5 Demo Kit Changelog
 
+## 2026-12-15 — Social limits + sensitive-word library pointers
+
+- Document hard caps: group members **≤100** (incl. owner); social voice record **≤60s** per take.
+- Document production sensitive-word sources (GitHub `houbb/sensitive-word` + companion word lists); Demo lexicon is not production.
+
 ## 2026-12-14 — Second-pass review fixes (unify + harden starter)
 
 ### Docs

@@ -355,6 +355,20 @@ localStorage：命名空间、version、校验、迁移、不存密钥、不把�
 
 MIME + 扩展名 + 大小 + 可解码；相机与相册分入口。
 
+### 15.1 生产拍照链路硬规则（勿与 Demo Mock 混淆）
+
+```text
+选图 → 仅上传业务 /media（落盘）→ 平台内容安全（阿里云图片审核 / 微信 mediaCheckAsync 等）
+  → 未通过：终止，不调业务 Vision
+  → 通过：仅用已审 media_id / 短时签名 URL（或服务端代拉）调 Vision
+```
+
+**禁止**：客户端把完整原图 Base64 / data URL 作为正式入参直送厂商视觉模型（绕过平台先审 → 域名/Key 处置风险）。
+
+**V1 现状勿当验收标准**：小程序存在 `/media/upload` 落盘与 Lesson `imageBase64` **双轨**；Gateway `ImageSafetyGate` 是中台自建模型审核，**不等于**已接云厂商内容安全。文档与验收须标为**风险债 / 待改造**。
+
+Demo 可用本地假图或 Mock 审核；写进项目 PRD/架构时必须写清目标硬规则，不得把「有 ImageSafetyGate」写成「已完成平台内容安全」。
+
 ### 15.4 全屏相机预览（实战易错）
 
 - 不要只用简陋 `confirm`/`alert` 弹层代替取景。  

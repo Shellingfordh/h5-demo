@@ -111,7 +111,7 @@ Gateway 再映射为 DashScope / OpenAI 兼容等厂商协议；**Key 仅存在�
 | 能力 | 典型入口 | 说明 |
 |---|---|---|
 | 多轮对话 / 纠错 | Chat Completions | 文本与结构化输出 |
-| 拍照讲解 | Vision Skill（经业务编排） | 先文件校验与图片安全审核 |
+| 拍照讲解 | Vision Skill（经业务编排） | **先**上传落盘 + **平台内容安全**通过，再用已审 `media_id`/签名 URL 调 Vision；禁止客户端完整原图 Base64 绕过。V1 小程序 `imageBase64`→Lesson + Gateway `ImageSafetyGate`（中台自建）≠ 阿里云/微信内容安全，属风险债 |
 | 语音识别 | HTTP / WebSocket ASR | 与 Chat 分离 |
 | 语音合成 | TTS | Chat 出文本后再合成 |
 

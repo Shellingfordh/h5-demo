@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f4f8"><title>衣间星河 VESTORIA · Demo V1.4.4</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f4f8"><title>衣间星河 VESTORIA · Demo V1.4.7</title>
 <style>
+
 
 :root{color-scheme:light;--bg:#f5f4f8;--surface:rgba(255,255,255,.82);--solid:#fff;--elevated:#fff;--text:#211f27;--muted:#777582;--subtle:#a19eaa;--line:rgba(55,48,68,.10);--tint:#7656a3;--tint2:#a98acb;--tint-bg:#f0eaf8;--pink:#ead5e2;--green:#3c8065;--green-bg:#e8f3ed;--orange:#a96d37;--orange-bg:#f8eee3;--shadow:0 12px 36px rgba(37,26,53,.08);--glass:rgba(255,255,255,.72);--nav:rgba(250,249,252,.78);--field:#f3f2f6;--hero:#e8e0ef}
 [data-theme="dark"]{color-scheme:dark;--bg:#111116;--surface:rgba(34,33,42,.84);--solid:#24232c;--elevated:#2d2b36;--text:#f5f3f8;--muted:#b4b0bd;--subtle:#8d8997;--line:rgba(255,255,255,.10);--tint:#c4a6f0;--tint2:#9878c5;--tint-bg:#342b43;--green:#8bc5a8;--green-bg:#263b32;--orange:#e4b17d;--orange-bg:#3d3025;--shadow:0 14px 38px rgba(0,0,0,.28);--glass:rgba(35,34,43,.76);--nav:rgba(29,28,36,.78);--field:#302e39;--hero:#322b3a}
@@ -311,9 +312,32 @@
 [data-theme="dark"] .nav button.nav-wardrobe-center.active .ni{background:linear-gradient(150deg,rgba(255,255,255,.18),color-mix(in srgb,var(--tint-bg) 88%,rgba(33,29,45,.88)));border-color:rgba(225,214,255,.38)}
 @media(max-width:390px){.result-annotation{width:36%;height:32px;min-height:32px;padding:3px 5px;gap:4px}.annotation-category{width:21px;height:22px;font-size:8px}.annotation-category{width:21px;height:22px;font-size:8px}.result-annotation .annotation-copy b{font-size:7.4px}.result-annotation .annotation-copy small{font-size:6.8px}.nav button.nav-wardrobe-center .ni{width:48px;height:45px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.nav button.nav-wardrobe-center,.nav button.nav-wardrobe-center .ni,.result-annotation{transition:none!important}}
+
+.home-profile-avatar{overflow:hidden;border:1px solid rgba(255,255,255,.62);box-shadow:0 5px 18px rgba(91,70,130,.16)}
+.home-profile-avatar img,.profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.profile-avatar{overflow:hidden;border:1px solid rgba(255,255,255,.68);box-shadow:0 5px 18px rgba(91,70,130,.13)}
+.profile-demo-note{margin:8px 0 12px;padding:10px 12px;border-radius:13px;background:var(--tint-bg);border:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.6}
+
+
+/* V1.4.6 demo identity avatars: use the same portrait across home, account and top navigation. */
+.topbar .avatar{overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.72);box-shadow:0 3px 12px rgba(88,67,120,.18);background:var(--tint-bg);flex:none}
+.topbar .avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.profile-avatar img,.home-profile-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+
+
+/* V1.4.7 public portfolio asset fallback: no silent blank photo tiles when CDN is unreachable. */
+.profile-photo-slot .silhouette.asset-failed,.home-photo-slot.asset-failed,.result-image-thumb.asset-failed{position:relative;display:grid;place-items:center;background:linear-gradient(145deg,var(--field),var(--surface));}
+.profile-photo-slot .silhouette.asset-failed:after{content:"公开模特照片\A需联网加载";white-space:pre-line;text-align:center;color:var(--muted);font-size:9px;line-height:1.7;padding:6px;}
+.home-photo-slot.asset-failed:after{content:"联网\A查看";white-space:pre-line;text-align:center;color:var(--muted);font-size:8px;line-height:1.5;}
+.result-image-thumb.asset-failed:after{content:"照片需联网";color:var(--muted);font-size:8px;}
+.avatar-load-failed{position:relative;display:grid;place-items:center;background:linear-gradient(145deg,var(--tint-bg),var(--field));color:var(--tint);}
+.avatar-load-failed:after{content:"XY";font-size:13px;font-weight:800;letter-spacing:-1px;}
+.result-product-card.asset-failed{background:var(--tint-bg);}
+.result-product-card.asset-failed:after{content:"相似款";font-size:8px;color:var(--muted);}
+
 </style></head>
-<body><div class="app" id="app" data-demo-version="1.4.3">
-<header class="topbar"><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="1.7"><path d="M16 2.8 19.2 12.8 29.2 16 19.2 19.2 16 29.2 12.8 19.2 2.8 16 12.8 12.8Z"/><circle cx="16" cy="16" r="3" fill="white" stroke="none"/></svg></div><div><div class="brand-name">衣间星河</div><div class="brand-en">V E S T O R I A</div></div></div><div class="top-actions"><button class="icon-btn" onclick="go('membership')" aria-label="会员">✧</button><button class="avatar" onclick="go('profile')" aria-label="个人中心">L</button></div></header>
+<body><div class="app" id="app" data-demo-version="1.4.6">
+<header class="topbar"><div class="brand"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="1.7"><path d="M16 2.8 19.2 12.8 29.2 16 19.2 19.2 16 29.2 12.8 19.2 2.8 16 12.8 12.8Z"/><circle cx="16" cy="16" r="3" fill="white" stroke="none"/></svg></div><div><div class="brand-name">衣间星河</div><div class="brand-en">V E S T O R I A</div></div></div><div class="top-actions"><button class="icon-btn" onclick="go('membership')" aria-label="会员">✧</button><button class="avatar" onclick="go('profile')" aria-label="个人中心"><img src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="演示用户头像"></button></div></header>
 <main class="content" id="content">
 <section class="page active" id="page-home">
   <div class="home-hero-modern">
@@ -330,11 +354,11 @@
 
   <div class="section card pad home-profile-card">
     <div class="section-head"><div><span class="eyebrow">01 · PERSONAL REFERENCE</span><b class="home-card-title">本人形象参考档案</b></div><span class="pill" id="homeProfileStatus">待建立</span></div>
-    <div class="home-profile-summary"><div class="home-profile-avatar">✧</div><div class="home-profile-copy"><b>我的形象档案</b><span id="homeProfileCount">已上传 0 / 5 张参考照片</span><small>正面脸部 + 正面全身 + 1 张补充视角，固定 3 张传入每次生成任务</small></div><button class="text-btn" onclick="go('profile-setup')">档案详情 →</button></div>
-    <div class="home-photo-guide-row"><span>最多 5 张参考照</span><span>每次生成固定选用 3 张</span><span>优先正面清晰照片</span></div>
+    <div class="home-profile-summary"><div class="home-profile-avatar"><img id="homeProfileAvatar" src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="Xin Yu 公开模特演示头像"></div><div class="home-profile-copy"><b>我的形象档案</b><span id="homeProfileCount">已上传 0 / 5 张参考照片</span><small>正面脸部 + 正面全身 + 1 张补充视角，固定 3 张传入每次生成任务</small></div><button class="text-btn" onclick="go('profile-setup')">档案详情 →</button></div>
+    <div class="home-photo-guide-row"><span>最多 5 张参考照</span><span>每次生成固定选用 3 张</span><span>演示人物已预置</span></div>
     <div id="homePhotoSlots" class="home-photo-slots"></div>
     <div class="home-profile-actions"><button class="btn secondary" onclick="go('profile-setup')">上传 / 补充本人照片</button><button class="btn tertiary" onclick="useDemoProfile()">使用演示形象体验</button></div>
-    <p class="small home-privacy-note">演示形象仅用于预览流程，不代表用户本人。真实照片需经授权、服务端审核后用于生成；用户可替换或删除。</p>
+    <p class="small home-privacy-note">当前预置的是同一位虚拟成年东亚女性模特的完整演示档案（非真实客户、非用户上传照片）。上传本人照片后会替换整套演示身份素材；演示衣橱也可逐件替换为自己的实物照片。</p>
   </div>
 
   <div class="section home-shortcuts">
@@ -364,16 +388,16 @@
   <h2>本人形象参考档案</h2>
   <p>最多保存 5 张本人参考照片，优先使用清晰正面照。每次生成固定选取 3 张：正面脸部、正面全身，以及 1 张补充视角，作为 AI 的本人身份和体型参考。</p>
   <div class="section card pad profile-reference-card">
-    <div class="section-head"><b>本人参考照片</b><span class="pill" id="profilePhotoCountBadge">0 / 5 张</span></div>
+    <div class="section-head"><b>本人参考照片</b><span class="pill" id="profilePhotoCountBadge">5 / 5 张</span></div><div class="profile-demo-note" id="profileAuditNote">已预置同一虚拟演示人物的 5 张参考素材；可直接体验完整流程。</div>
     <div class="profile-photo-rules">
       <div><b>01 · 必备正面脸部</b><small>优先级最高 · 正视镜头、五官清晰、无遮挡、自然光。</small></div>
-      <div><b>02 · 必备正面全身</b><small>优先级最高 · 正面站立、头顶至鞋底完整入镜。</small></div>
-      <div><b>03 · 可选补充视角</b><small>45°脸部、正面半身、侧面全身，最多再补 3 张。</small></div>
+      <div><b>02 · 必备正面全身</b><small>优先级最高 · 正面站立，头顶至鞋底完整入镜。</small></div>
+      <div><b>03 · 补充参考照</b><small>面部细节、正面半身或另一张全身穿搭参考；演示裁切不冒充真实侧面拍摄。</small></div>
     </div>
     <div class="photo-guide profile-photo-guide" id="profileGuides"></div>
     <div class="row" style="margin-top:13px;gap:8px;flex-wrap:wrap"><span class="small" id="profileCount">已上传 0 / 5</span><span class="small">逐个视角上传，避免照片与视角错配</span></div>
     <input class="file-input" id="profileSingleInput" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleSingleProfileFile(this)">
-    <div class="small" id="profilePhotoUsage" style="margin-top:9px">每次生成固定传入 3 张：正面脸部 1 张 + 正面全身 1 张 + 1 张补充参考（优先正面半身，其次 45°脸部或侧面全身）。档案最多 5 张；缺少必备正面照或不足 3 张时，不能发起本人生成。</div>
+    <div class="small" id="profilePhotoUsage" style="margin-top:9px">默认预置 5 张同一公开模特演示的本地参考素材；每次生成固定传入正面脸部、正面全身和正面半身 3 张。档案最多 5 张。上传本人照片会清空整套演示照片，避免把不同人物的脸混入同一次生成。</div>
     <div class="section" style="margin-top:14px"><div class="row"><b style="font-size:12px">照片基础检查</b><span class="pill">本地非 AI 初检</span></div><div id="photoAudit" class="small" style="margin-top:8px">上传后检查文件格式、大小、分辨率、亮度和粗略对比度；无法确认人物身份或姿势，正式环境需服务端审核。</div></div>
   </div>
   <div class="section card pad profile-measure-card">
@@ -522,7 +546,7 @@
 
 <section class="page" id="page-membership"><div class="eyebrow">VESTORIA MEMBERSHIP</div><h2>让每一次搭配更适合你</h2><p>订阅制提供持续使用体验，不按每张图片扣点。不同会员档位主要区分每周期生成额度、生成速度、画质、历史保存与高级风格功能；具体额度与成本上线前需按模型价格压测。</p><div class="card pad" style="background:linear-gradient(135deg,#49375e,#9275a8);color:white"><div class="eyebrow" style="color:#f1dced">VESTORIA PLUS</div><h2 style="color:white">你的专属风格空间</h2><p style="color:#eee4f2">获得更多搭配生成额度，持续整理你的个人衣橱。</p><div class="row"><span style="font-size:11px">当前状态：免费体验</span><span class="pill" style="background:#ffffff25;color:white">升级会员</span></div></div><div class="section-head" style="margin-top:18px"><b>选择订阅方案</b><span class="small">演示价格</span></div><div class="plan-grid" id="plans"><button class="plan" onclick="selectPlan(this,'周卡',12)"><span class="pill">轻量体验</span><div class="plan-price">¥12 <small>/ 7天</small></div><small>适合短期体验与偶尔生成</small></button><button class="plan selected" onclick="selectPlan(this,'月卡',35)"><span class="pill best">最受欢迎</span><span class="pill">日常使用</span><div class="plan-price">¥35 <small>/ 月</small></div><small>完整衣橱管理、日常生成与历史保存</small></button><button class="plan" onclick="selectPlan(this,'季卡',88)"><span class="pill">长期使用</span><div class="plan-price">¥88 <small>/ 季度</small></div><small>更优惠的长期订阅，含高级风格与优先队列</small></button></div><div class="section card pad"><b style="font-size:13px">会员权益</b><div class="benefit"><i>✓</i><span>穿搭生成：按会员周期额度提供多张生成，不以无限生成作为默认承诺</span></div><div class="benefit"><i>✓</i><span>个人形象档案与衣橱长期保存</span></div><div class="benefit"><i>✓</i><span>高级风格模板、高清导出与优先生成队列</span></div><div class="benefit"><i>✓</i><span>多组穿搭生成、商品图片标注与会员专属生成额度</span></div><p class="small">注意：正式订阅需明确自动续费、取消路径、退款规则、合理使用边界及生成服务可用性。此处为产品演示价，不代表已配置真实支付。</p></div><button class="btn primary full section" onclick="confirmPlan()">订阅所选方案</button></section>
 
-<section class="page" id="page-profile"><div class="eyebrow">MY VESTORIA</div><h2>我的</h2><div class="card profile-hero"><div class="profile-avatar">L</div><div style="flex:1"><b style="font-size:15px">林间来信</b><div class="small">demo_user_001 · 普通会员</div><button class="text-btn" style="padding-left:0" onclick="go('membership')">升级 VESTORIA PLUS →</button></div><span class="pill">免费版</span></div><div class="section menu-list"><button class="menu-row" onclick="go('history')"><span class="mi">◷</span>历史搭配作品<span class="arr">›</span></button><button class="menu-row" onclick="go('membership')"><span class="mi">✧</span>会员订阅与权益<span class="arr">›</span></button><button class="menu-row" onclick="go('orders')"><span class="mi">▣</span>历史订单<span class="arr">›</span></button><button class="menu-row" onclick="openPortalLogin()"><span class="mi">▤</span>商家 / 平台管理后台统一入口<span class="arr">›</span></button><button class="menu-row" onclick="go('addresses')"><span class="mi">⌖</span>收货地址管理<span class="arr">›</span></button><button class="menu-row" onclick="go('policy')"><span class="mi">ⓘ</span>退换货政策<span class="arr">›</span></button></div><div class="section menu-list"><button class="menu-row" onclick="go('settings')"><span class="mi">⚙</span>设置与外观<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：隐私与个人数据管理')"><span class="mi">♧</span>隐私与数据管理<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：帮助与客服')"><span class="mi">?</span>帮助与客服<span class="arr">›</span></button></div><button class="btn outline full section" onclick="logout()">退出登录</button></section>
+<section class="page" id="page-profile"><div class="eyebrow">MY VESTORIA</div><h2>我的</h2><div class="card profile-hero"><div class="profile-avatar"><img src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="Xin Yu 公开模特演示头像"></div><div style="flex:1"><b style="font-size:15px">林间来信</b><div class="small">demo_user_001 · 普通会员</div><button class="text-btn" style="padding-left:0" onclick="go('membership')">升级 VESTORIA PLUS →</button></div><span class="pill">免费版</span></div><div class="section menu-list"><button class="menu-row" onclick="go('history')"><span class="mi">◷</span>历史搭配作品<span class="arr">›</span></button><button class="menu-row" onclick="go('membership')"><span class="mi">✧</span>会员订阅与权益<span class="arr">›</span></button><button class="menu-row" onclick="go('orders')"><span class="mi">▣</span>历史订单<span class="arr">›</span></button><button class="menu-row" onclick="openPortalLogin()"><span class="mi">▤</span>商家 / 平台管理后台统一入口<span class="arr">›</span></button><button class="menu-row" onclick="go('addresses')"><span class="mi">⌖</span>收货地址管理<span class="arr">›</span></button><button class="menu-row" onclick="go('policy')"><span class="mi">ⓘ</span>退换货政策<span class="arr">›</span></button></div><div class="section menu-list"><button class="menu-row" onclick="go('settings')"><span class="mi">⚙</span>设置与外观<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：隐私与个人数据管理')"><span class="mi">♧</span>隐私与数据管理<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：帮助与客服')"><span class="mi">?</span>帮助与客服<span class="arr">›</span></button></div><button class="btn outline full section" onclick="logout()">退出登录</button></section>
 
 <section class="page" id="page-settings"><div class="eyebrow">PREFERENCES</div><h2>设置</h2><p>外观设置会立即应用到所有页面，并保存在当前浏览器中。</p><div class="card pad"><div class="section-head"><b>外观模式</b><span class="pill">实时预览</span></div><div class="theme-switch"><button id="themeLight" onclick="setTheme('light')">☼ 浅色</button><button id="themeDark" onclick="setTheme('dark')">☾ 深色</button><button id="themeAuto" onclick="setTheme('auto')">◐ 跟随系统</button></div><p class="small" style="margin:10px 0 0">深色模式会同步调整页面底色、卡片、输入框、边框、次级文字和底部玻璃导航的透明度，避免文字与背景对比不足。</p></div><div class="section menu-list"><button class="menu-row" onclick="go('home')"><span class="mi">◎</span>前往首页管理形象档案<span class="arr">›</span></button><button class="menu-row" onclick="replayOnboarding()"><span class="mi">✧</span>重新查看首次使用引导<span class="arr">›</span></button><button class="menu-row" onclick="toast('演示：通知设置')"><span class="mi">♧</span>通知与隐私<span class="arr">›</span></button><button class="menu-row" onclick="toast('VESTORIA Demo 2.0')"><span class="mi">ⓘ</span>关于 VESTORIA<span class="arr">2.0</span></button></div></section>
 
@@ -556,6 +580,7 @@
 <div class="modal" id="returnModal" onclick="if(event.target===this)closeReturnModal()"><div class="sheet"><div class="row"><h3>申请退货</h3><button class="btn tertiary" onclick="closeReturnModal()">关闭</button></div><p id="returnOrderText"></p><div class="field"><label>退货原因</label><select class="input" id="returnReason"><option>尺码不合适</option><option>与预期不符</option><option>商品质量问题</option><option>错发 / 漏发</option><option>其他原因</option></select></div><div class="field"><label>问题说明</label><textarea class="input" id="returnNote" placeholder="请补充说明（可选）"></textarea></div><button class="btn primary full" onclick="submitReturn()">提交退货申请</button></div></div>
 <div class="toast" id="toast"></div></div>
 <script>
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const wardrobe=[
 {id:'w1',name:'奶油白针织开衫',slot:'top',style:'温柔·韩系',season:'autumn',img:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=500&q=80'},
@@ -692,7 +717,7 @@ function initTheme(){let saved='auto';try{saved=localStorage.getItem('vestoria-t
 function fillLogin(u,p){$('#loginUser').value=u;$('#loginPass').value=p}
 const demoUsers={demo:{password:'123456',name:'林间来信',member:'免费版',avatar:'L',wardrobeCount:12,role:'consumer'},vip:{password:'123456',name:'星河会员',member:'PLUS 会员',avatar:'V',wardrobeCount:26,role:'consumer'},newuser:{password:'123456',name:'新朋友',member:'免费版',avatar:'N',wardrobeCount:0,role:'consumer'},merchant:{password:'123456',name:'NORTH ROOM 商家',member:'商家主账号',avatar:'N',wardrobeCount:0,role:'merchant',storeId:'MCH-10086'},admin:{password:'123456',name:'平台管理员',member:'平台管理员',avatar:'A',wardrobeCount:0,role:'platform_admin'}};
 function openPortalLogin(){$('#loginUser').value='';$('#loginPass').value='';$('#loginOverlay').classList.add('show');toast('请输入后台账号，系统将按角色进入商家或平台后台')}
-function login(){let u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(!u||!p)return toast('请输入账号和密码');let user=demoUsers[u];if(!user){if(p.length<6)return toast('演示账号密码至少 6 位');user=demoUsers[u]={password:p,name:'新用户',member:'免费版',avatar:(u[0]||'U').toUpperCase(),wardrobeCount:0,role:'consumer'};toast('已创建本地演示账号')}else if(user.password!==p)return toast('账号或密码不正确');currentRole=user.role;currentAccount=u;$('#loginOverlay').classList.remove('show');if(user.role==='merchant'){toast('商家角色验证通过，进入商家工作台');openSellerPortal();return}if(user.role==='platform_admin'){toast('平台管理员角色验证通过，进入平台后台');openAdminPortal();return}$('.profile-hero b').textContent=user.name;$('.profile-avatar').textContent=user.avatar;$('.profile-hero .pill').textContent=user.member;$('.profile-hero .small').textContent=u+' · '+user.member;toast('欢迎回来，'+user.name)}
+function login(){let u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(!u||!p)return toast('请输入账号和密码');let user=demoUsers[u];if(!user){if(p.length<6)return toast('演示账号密码至少 6 位');user=demoUsers[u]={password:p,name:'新用户',member:'免费版',avatar:(u[0]||'U').toUpperCase(),wardrobeCount:0,role:'consumer'};toast('已创建本地演示账号')}else if(user.password!==p)return toast('账号或密码不正确');currentRole=user.role;currentAccount=u;$('#loginOverlay').classList.remove('show');if(user.role==='merchant'){toast('商家角色验证通过，进入商家工作台');openSellerPortal();return}if(user.role==='platform_admin'){toast('平台管理员角色验证通过，进入平台后台');openAdminPortal();return}$('.profile-hero b').textContent=user.name;$('.profile-avatar').innerHTML=profilePhotos[0]?`<img src="${profilePhotos[0].url}" alt="个人形象头像">`:user.avatar;$('.profile-hero .pill').textContent=user.member;$('.profile-hero .small').textContent=u+' · '+user.member;toast('欢迎回来，'+user.name)}
 function logout(){currentRole='consumer';currentAccount='demo';$('#loginOverlay').classList.add('show')}
 function hasCompletedOnboarding(){try{return sessionStorage.getItem('vestoria-onboarded')==='1'}catch(e){return false}}
 function markOnboardingCompleted(){try{sessionStorage.setItem('vestoria-onboarded','1')}catch(e){}}
@@ -706,10 +731,10 @@ function closeExitOnboarding(){$('#exitOnboardingModal').classList.remove('show'
 function exitOnboardingNow(){$('#exitOnboardingModal').classList.remove('show');$('#onboarding').classList.remove('show');markOnboardingCompleted();$('#loginOverlay').classList.add('show')}
 const photoSlots=[
 {key:'faceFront',name:'正面脸部照',hint:'必备 · 肩部以上，正视镜头',required:true,role:'identity_face'},
-{key:'face45',name:'45°脸部照',hint:'可选 · 五官与轮廓清晰',role:'identity_angle'},
-{key:'halfFront',name:'正面半身照',hint:'可选 · 头顶至腰部',role:'body_half'},
+{key:'face45',name:'补充人像参考照 A',hint:'可选 · 同一人物的另一张公开人像参考照',role:'identity_face_detail'},
+{key:'halfFront',name:'补充人像参考照 B',hint:'可选 · 同一人物的补充人像参考，不冒充半身采集照',role:'body_half'},
 {key:'fullFront',name:'正面全身照',hint:'必备 · 头顶至鞋底完整入镜',required:true,role:'body_full'},
-{key:'fullSide',name:'侧面全身照',hint:'可选 · 展示身体侧面比例',role:'body_profile'}
+{key:'fullSide',name:'另一套全身穿搭参考照',hint:'可选 · 同一人物另一套完整穿搭，不冒充侧面体态照',role:'body_full_reference'}
 ];
 async function handleProfileFiles(input){
  const files=[...(input.files||[])];if(!files.length)return;
@@ -741,13 +766,13 @@ function pickProfilePhoto(i){activePhotoIndex=i;$('#profileSingleInput').click()
 async function handleSingleProfileFile(input){const f=input.files&&input.files[0];if(!f)return;const r=await inspectLocalImageFile(f);if(!r.ok){input.value='';return toast(r.reason)}const old=profilePhotos[activePhotoIndex];if(old?.url)URL.revokeObjectURL(old.url);profilePhotos[activePhotoIndex]={id:'REF-'+Date.now()+'-'+activePhotoIndex+'-'+Math.random().toString(36).slice(2,7),name:f.name,file:f,url:r.url,width:r.width,height:r.height,viewType:photoSlots[activePhotoIndex].key};renderProfilePhotos();input.value='';runPhotoAudit();toast('照片已替换；每次生成固定使用 3 张参考照')}
 
 function renderProfilePhotos(){
- const guides=$('#profileGuides');if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
+ const guides=$('#profileGuides');if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
  const count=profilePhotos.filter(Boolean).length;const pc=$('#profileCount');if(pc)pc.textContent=`已上传 ${count} / 5 张`;
  const badge=$('#profilePhotoCountBadge');if(badge)badge.textContent=count+' / 5 张';
  const gc=$('#generatorProfileCount');if(gc)gc.textContent='已上传 '+count+' / 5 张参考照片';
  const hcount=$('#homeProfileCount');if(hcount)hcount.textContent=demoProfileEnabled?'已启用演示形象 · 本人照片 '+count+' / 5 张':'已上传 '+count+' / 5 张参考照片';
  const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';
- const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}">`:'＋'}<small>${['正面脸','45°脸','半身正','全身正','全身侧'][i]}</small></button>`).join('');
+ const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'＋'}<small>${profilePhotos[i]?.isDemo?(profilePhotos[i].demoLabel||'同一人物参考'):['正面脸','补充人像 A','补充人像 B','全身正','全身穿搭'][i]}</small></button>`).join('');
 }
 
 function removeProfilePhoto(i){const old=profilePhotos[i];if(old?.url)URL.revokeObjectURL(old.url);profilePhotos[i]=undefined;renderProfilePhotos();runPhotoAudit()}
@@ -768,10 +793,10 @@ function renderGeneratorChoices(){
 }
 
 function renderProfilePhotos(){
- const guides=$('#profileGuides');if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
+ const guides=$('#profileGuides');if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
  const count=profilePhotos.filter(Boolean).length;const pc=$('#profileCount');if(pc)pc.textContent=`已上传 ${count} / 5 张`;const badge=$('#profilePhotoCountBadge');if(badge)badge.textContent=count+' / 5 张';
  const gc=$('#generatorProfileCount');if(gc)gc.textContent='已上传 '+count+' / 5 张参考照片';const hcount=$('#homeProfileCount');if(hcount)hcount.textContent=demoProfileEnabled?'已启用演示形象 · 本人照片 '+count+' / 5 张':'已上传 '+count+' / 5 张参考照片';
- const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}">`:'＋'}<small>${['正面脸','45°脸','半身正','全身正','全身侧'][i]}</small></button>`).join('');
+ const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'＋'}<small>${profilePhotos[i]?.isDemo?(profilePhotos[i].demoLabel||'同一人物参考'):['正面脸','补充人像 A','补充人像 B','全身正','全身穿搭'][i]}</small></button>`).join('');
 }
 function renderGeneratorChoices(){const host=$('#generatorChoices');if(!host)return;host.innerHTML=wardrobe.map(g=>`<button class="wardrobe-select-card ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')"><img src="${g.img}" alt="${escapeHTML(g.name)}"><span><b>${escapeHTML(g.name)}</b><small>${escapeHTML(wardrobeCategoryNames[g.category||g.slot]||g.slot)} · ${escapeHTML(g.style||'衣橱单品')}</small></span><i>${selectedGarments.includes(g.id)?'✓':'＋'}</i></button>`).join('');}
 function toggleGarment(id){selectedGarments=selectedGarments.includes(id)?selectedGarments.filter(x=>x!==id):[...selectedGarments,id];renderGeneratorChoices()}
@@ -828,7 +853,7 @@ function editWardrobeItem(id){const item=wardrobe.find(x=>x.id===id);if(!item)re
 function showWardrobeItem(id){const item=wardrobe.find(x=>x.id===id);if(!item)return;const photos=Object.entries(item.photos||{}).map(([k,v])=>`<div style="display:flex;flex-direction:column;gap:4px"><img src="${v.url}" alt="${escapeHTML(k)}" style="width:82px;height:100px;object-fit:cover;border-radius:10px"><span class="small">${escapeHTML(k)}</span></div>`).join('');$('#wardrobeDetailContent').innerHTML=`<div class="row"><h3>${escapeHTML(item.name)}</h3><button class="btn tertiary" onclick="closeWardrobeDetail()">关闭</button></div><div class="row" style="gap:7px;flex-wrap:wrap">${photos||`<img src="${item.img}" style="width:110px;height:140px;object-fit:cover;border-radius:12px">`}</div><div class="detail-section"><b>${wardrobeCategoryNames[item.category||item.slot]||'衣物'} · ${escapeHTML(item.color||'未标颜色')}</b><p class="small">品牌 ${escapeHTML(item.brand||'未填写')} · 尺码 ${escapeHTML(item.size||'未填写')} · 季节 ${escapeHTML(item.season||'未填写')}</p></div><div class="detail-section">材质：${escapeHTML(item.material||'未填写')}<br>版型：${escapeHTML(item.fit||'未填写')}<br>场景：${escapeHTML(item.occasion||'未填写')}<br>护理：${escapeHTML(item.care||'未填写')}</div><div class="detail-section">专属属性：${Object.entries(item.attributes||{}).map(([k,v])=>escapeHTML(k)+'：'+escapeHTML(v)).join('；')||'未填写'}<br>备注：${escapeHTML(item.notes||'无')}</div><div class="row" style="gap:8px"><button class="btn secondary" style="flex:1" onclick="editWardrobeItem('${item.id}')">编辑单品</button><button class="btn outline" style="flex:1" onclick="deleteWardrobeItem('${item.id}')">从衣橱删除</button></div>`;$('#wardrobeDetailModal').classList.add('show')}
 function closeWardrobeDetail(){$('#wardrobeDetailModal').classList.remove('show')}
 function deleteWardrobeItem(id){const idx=wardrobe.findIndex(x=>x.id===id);if(idx<0)return;const item=wardrobe[idx];Object.values(item.photos||{}).forEach(p=>{if(p.url&&p.url.startsWith('blob:'))URL.revokeObjectURL(p.url)});wardrobe.splice(idx,1);selectedGarments=selectedGarments.filter(x=>x!==id);closeWardrobeDetail();renderWardrobe();renderGeneratorChoices();toast('已从衣橱移除')}
-function renderWardrobe(){const host=$('#wardrobeGrid');if(!host)return;const filter=$('#wardrobeFilter')?.value||'all',sort=$('#wardrobeSort')?.value||'recent';let items=wardrobe.filter(x=>filter==='all'||(x.category||x.slot)===filter);if(sort==='name')items.sort((a,b)=>a.name.localeCompare(b.name,'zh'));else if(sort==='category')items.sort((a,b)=>(a.category||a.slot).localeCompare(b.category||b.slot));else items.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));$('#wardrobeCount').textContent=wardrobe.length;host.innerHTML=items.map(g=>`<button class="wardrobe-item" onclick="showWardrobeItem('${g.id}')"><img src="${g.img}" alt="${escapeHTML(g.name)}"><div class="wardrobe-item-body"><b>${escapeHTML(g.name)}</b><div class="small">${wardrobeCategoryNames[g.category||g.slot]||g.slot} · ${escapeHTML(g.color||g.style||'待整理')}</div><div class="small">${g.photos?Object.keys(g.photos).length+' 张照片':'示例衣物'} · ${escapeHTML(g.size||'尺码未记录')}</div></div></button>`).join('')||'<div class="small">这个分类还没有衣物，点击“录入自己的衣服”添加第一件。</div>';}
+function renderWardrobe(){const host=$('#wardrobeGrid');if(!host)return;const filter=$('#wardrobeFilter')?.value||'all',sort=$('#wardrobeSort')?.value||'recent';let items=wardrobe.filter(x=>filter==='all'||(x.category||x.slot)===filter);if(sort==='name')items.sort((a,b)=>a.name.localeCompare(b.name,'zh'));else if(sort==='category')items.sort((a,b)=>(a.category||a.slot).localeCompare(b.category||b.slot));else items.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));$('#wardrobeCount').textContent=wardrobe.length;host.innerHTML=items.map(g=>`<button class="wardrobe-item" onclick="showWardrobeItem('${g.id}')"><img src="${g.img}" alt="${escapeHTML(g.name)}"><div class="wardrobe-item-body"><b>${escapeHTML(g.name)}</b><div class="small">${wardrobeCategoryNames[g.category||g.slot]||g.slot} · ${escapeHTML(g.color||g.style||'待整理')} · ${g.isDemo?'模特参考款（非本人实物）':'本人衣物'}</div><div class="small">${g.photos?Object.keys(g.photos).length+' 张照片':'示例衣物'} · ${escapeHTML(g.size||'尺码未记录')}</div></div></button>`).join('')||'<div class="small">这个分类还没有衣物，点击“录入自己的衣服”添加第一件。</div>';}
 
 function getCatalogProducts(){const active=sellerProducts.filter(x=>x.status==='在售').map(p=>({id:p.id,name:p.name,brand:p.brand,price:p.price,cat:p.cat,slot:({top:'top',bottom:'bottom',outer:'outer',dress:'dress',shoes:'shoes',bag:'bag',accessory:'head',jewelry:'neck'})[p.cat]||'top',season:p.season,style:p.style,img:p.imageUrls?.[0]||'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80',ratio:'3/4',material:p.material,description:p.description,stock:p.stock,sizes:p.sizes,colors:p.colors,sizeChart:p.sizeChart,variants:p.variants,sellerName:p.brand,attributes:p.attributes,sourceType:'merchant_demo'}));return [...products,...active]}
 function profileForProduct(){try{const v=readSizingForm();return validateSizingData(v)?(profileSizing||v):v}catch(e){return profileSizing||{usualTopSize:'M',usualBottomSize:'M',usualDressSize:'M',usualShoeSize:'CN37'}}}
@@ -851,7 +876,7 @@ function renderProductDetail(){
  const sizesHTML=options.map(z=>{const available=!(p.variants||[]).length||(p.variants||[]).some(v=>String(v.size||v.option2||'')===String(z)&&String(v.color||v.option1||'')===String(activeProductColor)&&Number(v.stock??v.inventory_quantity??0)>0);return `<button class="product-option ${z===activeProductSize?'selected':''}" ${available?'':'disabled'} onclick="chooseProductOption('size','${escapeHTML(z)}')">${escapeHTML(z)}${available?'':' · 缺货'}</button>`}).join('');
  const colorsHTML=colors.map(c=>{const available=!(p.variants||[]).length||(p.variants||[]).some(v=>String(v.color||v.option1||'')===String(c)&&Number(v.stock??v.inventory_quantity??0)>0);return `<button class="product-option ${c===activeProductColor?'selected':''}" ${available?'':'disabled'} onclick="chooseProductOption('color','${escapeHTML(c)}')">${escapeHTML(c)}${available?'':' · 缺货'}</button>`}).join('');
  const seller=p.sellerName||p.brand||'VESTORIA SELECT';
- host.innerHTML=`<div class="product-detail-hero"><img class="product-detail-image" src="${p.img}" alt="${escapeHTML(p.name)}"><div class="product-detail-info"><div class="eyebrow">${escapeHTML(seller)}</div><span class="product-category-kicker">${escapeHTML(catLabel)} · ${escapeHTML(seasonName(p.season)||'四季')}</span><h2 class="product-detail-title">${escapeHTML(p.name)}</h2><div class="small">${escapeHTML(p.style||'精选单品')} · 商品号 ${escapeHTML(p.spu||p.id)}</div><div class="product-detail-price">¥${Number(p.price).toFixed(2)}</div><div class="small">${p.stock!=null?'商品总库存 '+p.stock+' 件':'库存以具体规格为准'} · 价格与库存均为演示快照</div><div class="product-reco"><b>你的尺码建议</b><br>${escapeHTML(reco)}</div><div class="detail-section"><b style="font-size:11px">颜色 / 款式</b><div class="product-option-row">${colorsHTML}</div></div><div class="detail-section"><div class="row"><b style="font-size:11px">${p.cat==='bag'?'规格':p.cat==='shoes'?'鞋码':'尺码'}</b><button class="text-btn" onclick="go('profile-setup')">完善个人尺码 →</button></div><div class="product-option-row">${sizesHTML}</div><div class="small" style="margin-top:7px">当前选择：${escapeHTML(activeProductColor)} / ${escapeHTML(activeProductSize)}</div><div class="product-variant-status ${state.available?'':'out'}">${escapeHTML(optionStockText)}</div></div></div></div>
+ host.innerHTML=`<div class="product-detail-hero"><img class="product-detail-image" src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.isPhotoSimilarDemo?`object-fit:cover;object-position:${p.demoCropPosition||'50% 50%'};`:''}"><div class="product-detail-info"><div class="eyebrow">${escapeHTML(seller)}</div><span class="product-category-kicker">${escapeHTML(catLabel)} · ${escapeHTML(seasonName(p.season)||'四季')}</span><h2 class="product-detail-title">${escapeHTML(p.name)}</h2><div class="small">${escapeHTML(p.style||'精选单品')} · 商品号 ${escapeHTML(p.spu||p.id)}</div><div class="product-detail-price">¥${Number(p.price).toFixed(2)}</div><div class="small">${p.stock!=null?'商品总库存 '+p.stock+' 件':'库存以具体规格为准'} · 价格与库存均为演示快照</div>${p.isPhotoSimilarDemo?`<div class="product-spec-note" style="margin-top:8px">穿搭相似款演示：根据模特照片中可见的颜色、类别与廓形建立匹配，用于演示“图片标注 → 商品详情 → SKU”的业务链路；不是模特原片所穿品牌或货号。材质、尺寸表、价格和库存均为模拟商品数据。</div>`:''}<div class="product-reco"><b>你的尺码建议</b><br>${escapeHTML(reco)}</div><div class="detail-section"><b style="font-size:11px">颜色 / 款式</b><div class="product-option-row">${colorsHTML}</div></div><div class="detail-section"><div class="row"><b style="font-size:11px">${p.cat==='bag'?'规格':p.cat==='shoes'?'鞋码':'尺码'}</b><button class="text-btn" onclick="go('profile-setup')">完善个人尺码 →</button></div><div class="product-option-row">${sizesHTML}</div><div class="small" style="margin-top:7px">当前选择：${escapeHTML(activeProductColor)} / ${escapeHTML(activeProductSize)}</div><div class="product-variant-status ${state.available?'':'out'}">${escapeHTML(optionStockText)}</div></div></div></div>
  <div class="product-detail-section"><h3>商品基础信息</h3><div class="product-attributes"><div><span>品牌 / 店铺</span>${escapeHTML(seller)}</div><div><span>商品类目</span>${escapeHTML(catLabel)}</div><div><span>材质 / 成分</span>${escapeHTML(p.material||getProductCategoryAttributes(p).material||'商家未填写')}</div><div><span>风格标签</span>${escapeHTML(p.style||'基础款')}</div><div><span>适用季节</span>${escapeHTML(seasonName(p.season)||'四季')}</div><div><span>发货主体</span>${escapeHTML(p.sellerName||'平台精选')}</div></div><p class="small" style="margin-top:10px">商品属性为演示资料；正式页面展示商家提交并审核通过的数据。${escapeHTML(p.description||'商品版型、面料和实际颜色以商家详情及实物为准。下单前建议核对尺寸、洗护和退换条件。')}</p></div>
  <div class="product-detail-section"><h3>${escapeHTML(catLabel)}专属属性</h3><p class="small">以下展示该类目实际适用字段；不同类目不会共用一套服装属性。</p><div class="product-category-attributes">${attrHTML}</div></div>
  <div class="product-detail-section"><h3>${p.cat==='shoes'?'鞋码适配数据':p.cat==='bag'?'商品尺寸与容量':p.cat==='accessory'||p.cat==='jewelry'?'尺寸与佩戴规格':'商品实测尺码表'}</h3>${chartHTML}</div>
@@ -864,7 +889,7 @@ let productDetailReturnPage='mall';
 function openProductDetail(id,returnPage){productDetailReturnPage=returnPage||(document.getElementById('page-cart')?.classList.contains('active')?'cart':document.getElementById('page-generator')?.classList.contains('active')?'generator':'mall');activeProductId=id;activeProductColor='';activeProductSize='';go('product-detail')}
 function buyProductNow(id){var p=getCatalogProducts().find(x=>x.id===id);if(!p)return;var state=getProductSelectionState(p);if(!state.available)return toast(state.message||'当前规格不可购买');cart=[{...p,qty:1,selectedColor:activeProductColor,selectedSize:activeProductSize,variantId:state.variant?.id||state.variant?.sku_code||state.variant?.sku||null}];updateCartCount();openCheckout();}
 function buyProductNow(id){const p=getCatalogProducts().find(x=>x.id===id);if(!p)return;const state=getProductSelectionState(p);if(!state.available)return toast(state.message||'当前规格不可购买');cart=[{...p,qty:1,selectedColor:activeProductColor,selectedSize:activeProductSize,variantId:state.variant?.id||state.variant?.sku_code||state.variant?.sku||null}];updateCartCount();closeCart();renderCheckout();go('checkout')}
-function renderMall(){let q=($('#mallSearch')?.value||'').toLowerCase().trim(),s=$('#seasonFilter')?.value||'all',c=$('#typeFilter')?.value||'all';let list=getCatalogProducts().filter(p=>(!q||(p.name+p.brand+p.style).toLowerCase().includes(q))&&(s==='all'||p.season===s||p.season==='allseason')&&(c==='all'||p.cat===c)).map(p=>({...p,__rec:getProductRecommendationScore(p)})).filter(p=>p.__rec.score>-999).sort((a,b)=>b.__rec.score-a.__rec.score);$('#mallCount').textContent=`${list.length} 件精选 · 按衣橱适配排序`;const note=$('#mallAiRecoNote');if(note)note.textContent='推荐顺序综合：衣橱品类缺口、季节、风格衔接、预算、尺码匹配和库存。推荐分仅用于候选排序，最终购买前以详情页 SKU 可售状态为准。';$('#mallProducts').innerHTML=list.map(p=>`<article class="product"><div class="product-photo" onclick="openProductDetail('${p.id}')"><img src="${p.img}" style="--ratio:${p.ratio||'3/4'}" alt="${escapeHTML(p.name)}"><span class="product-rec-badge" style="position:absolute;left:8px;top:8px">衣橱适配</span><button class="fav" aria-label="收藏商品" onclick="event.stopPropagation();toast('已收藏 ${escapeHTML(p.name)}')">♡</button></div><div class="product-body"><b onclick="openProductDetail('${p.id}')">${escapeHTML(p.name)}</b><div class="meta">${escapeHTML(p.brand||'精选店铺')} · ${escapeHTML(p.style||'')}</div><div class="row"><span class="price">¥${p.price}</span><span class="small">${seasonName(p.season)}</span></div><div class="product-actions"><button class="details" onclick="openProductDetail('${p.id}')">查看商品详情 <span aria-hidden="true">→</span></button></div></div></article>`).join('')||'<div class="small">没有匹配商品，试试调整筛选条件。</div>';updateCartCount()}
+function renderMall(){let q=($('#mallSearch')?.value||'').toLowerCase().trim(),s=$('#seasonFilter')?.value||'all',c=$('#typeFilter')?.value||'all';let list=getCatalogProducts().filter(p=>(!q||(p.name+p.brand+p.style).toLowerCase().includes(q))&&(s==='all'||p.season===s||p.season==='allseason')&&(c==='all'||p.cat===c)).map(p=>({...p,__rec:getProductRecommendationScore(p)})).filter(p=>p.__rec.score>-999).sort((a,b)=>b.__rec.score-a.__rec.score);$('#mallCount').textContent=`${list.length} 件精选 · 按衣橱适配排序`;const note=$('#mallAiRecoNote');if(note)note.textContent='推荐顺序综合：衣橱品类缺口、季节、风格衔接、预算、尺码匹配和库存。推荐分仅用于候选排序，最终购买前以详情页 SKU 可售状态为准。';$('#mallProducts').innerHTML=list.map(p=>`<article class="product"><div class="product-photo" onclick="openProductDetail('${p.id}')"><img src="${p.img}" style="--ratio:${p.ratio||'3/4'};${p.demoCropPosition?`object-fit:cover;object-position:${p.demoCropPosition};`:''}" alt="${escapeHTML(p.name)}"><span class="product-rec-badge" style="position:absolute;left:8px;top:8px">衣橱适配</span><button class="fav" aria-label="收藏商品" onclick="event.stopPropagation();toast('已收藏 ${escapeHTML(p.name)}')">♡</button></div><div class="product-body"><b onclick="openProductDetail('${p.id}')">${escapeHTML(p.name)}</b><div class="meta">${escapeHTML(p.brand||'精选店铺')} · ${escapeHTML(p.style||'')}</div><div class="row"><span class="price">¥${p.price}</span><span class="small">${seasonName(p.season)}</span></div><div class="product-actions"><button class="details" onclick="openProductDetail('${p.id}')">查看商品详情 <span aria-hidden="true">→</span></button></div></div></article>`).join('')||'<div class="small">没有匹配商品，试试调整筛选条件。</div>';updateCartCount()}
 function seasonName(s){return ({spring:'春季',summer:'夏季',autumn:'秋季',winter:'冬季',allseason:'四季'})[s]||''}
 function addCart(id){let p=getCatalogProducts().find(x=>x.id===id);if(!p)return;const state=getProductSelectionState(p);if(!state.available)return toast(state.message||'当前规格不可购买');let found=cart.find(x=>x.id===id&&x.selectedColor===activeProductColor&&x.selectedSize===activeProductSize);if(found)found.qty++;else{let placeholder=cart.find(x=>x.id===id&&!x.selectedColor&&!x.selectedSize&&!x.variantId);if(placeholder){placeholder.selectedColor=activeProductColor;placeholder.selectedSize=activeProductSize;placeholder.variantId=state.variant?.id||state.variant?.sku_code||state.variant?.sku||null;}else cart.push({...p,qty:1,selectedColor:activeProductColor,selectedSize:activeProductSize,variantId:state.variant?.id||state.variant?.sku_code||state.variant?.sku||null});}updateCartCount();toast('已确认规格并加入购物袋')}
 function updateCartCount(){$('#cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
@@ -1011,31 +1036,9 @@ var OUTFIT_SLOT_META = [
 ];
 function normalizeWardrobeSlots(item){var cat=item?.category||item?.slot||'';var slot=item?.slot||cat;if(cat==='dress'||slot==='dress')return ['top','bottom','dress'];if(['accessory','jewelry'].includes(cat)||['head','neck','ears','wrist','waist'].includes(slot))return ['jewelry'];return [slot];}
 var OUTFIT_IMAGE_DEMOS = [
-  "https://images.pexels.com/photos/5611931/pexels-photo-5611931.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5730982/pexels-photo-5730982.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5646523/pexels-photo-5646523.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4728798/pexels-photo-4728798.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/35182320/pexels-photo-35182320.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/7389752/pexels-photo-7389752.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5646525/pexels-photo-5646525.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/7578710/pexels-photo-7578710.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/7578675/pexels-photo-7578675.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5730984/pexels-photo-5730984.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/6567519/pexels-photo-6567519.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4838045/pexels-photo-4838045.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/6084267/pexels-photo-6084267.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5646668/pexels-photo-5646668.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4698920/pexels-photo-4698920.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5130991/pexels-photo-5130991.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/6793751/pexels-photo-6793751.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/6707837/pexels-photo-6707837.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/3869555/pexels-photo-3869555.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4835813/pexels-photo-4835813.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5290526/pexels-photo-5290526.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/5450271/pexels-photo-5450271.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4348332/pexels-photo-4348332.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4005040/pexels-photo-4005040.jpeg?auto=compress&cs=tinysrgb&w=1200",
-  "https://images.pexels.com/photos/4838043/pexels-photo-4838043.jpeg?auto=compress&cs=tinysrgb&w=1200"
+  "https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",
+  "https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg",
+  "https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg"
 ];
 
 function readDemoQuota(){
@@ -1070,7 +1073,7 @@ function renderProfilePhotos(){
   var hcount=$('#homeProfileCount');if(hcount)hcount.textContent=demoProfileEnabled?'已启用演示形象 · 本人照片 '+count+' / 5 张':'已上传 '+count+' / 5 张参考照片';
   var hf=$('#homeFaceCount');if(hf)hf.textContent=face+' / 2';var hh=$('#homeHalfCount');if(hh)hh.textContent=half+' / 2';var hfull=$('#homeFullCount');if(hfull)hfull.textContent=full+' / 3';
   var status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';
-  var slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}">`:'＋'}<small>${['正面脸','45°脸','正面半身','正面全身','侧面全身'][i]}</small></button>`).join('');
+  var slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'＋'}<small>${['正面脸','45°脸','正面半身','正面全身','侧面全身'][i]}</small></button>`).join('');
 }
 function renderGeneratorChoices(){
   var host=$('#generatorChoices');if(!host)return;
@@ -1337,7 +1340,7 @@ function buildOutfitSet(cfg,candidates,imageUrls){
      recognition:{status:'demo_mock',model:'mock-product-matcher',modelVersion:'demo-mock-matcher-v1',coordinateSpace:'normalized_percent',ownershipFilter:'STORE_PRODUCT_ONLY'}
    };
  });
- const ownItems=wardrobe.filter(x=>cfg.selectedWardrobeIds.includes(x.id)).map(x=>({id:x.id,name:x.name,img:x.img,slot:x.slot,usage:'用户衣橱固定单品'}));
+ const ownItems=wardrobe.filter(x=>cfg.selectedWardrobeIds.includes(x.id)).map(x=>({id:x.id,name:x.name,img:x.img,slot:x.slot,usage:x.isDemo?'模特作品集参考款（非本人实物）':'用户衣橱固定单品'}));
  const allProducts=[...new Map(variants.flat().map(p=>[p.id,p])).values()];
  const payload=buildAiGenerationPayload(cfg,chosen,variants);
  return {
@@ -1362,7 +1365,7 @@ function seedOutfitHistory(){
   {id:'DEMO-LOOK-E',title:'校园日常自然休闲',createdAt:'2026-12-07 15:30',season:'autumn',config:{scene:'campus',style:'韩系温柔',weather:'阴天',temperature:'11_15',palette:'低饱和莫兰迪',colorPreferences:['低饱和莫兰迪','蓝色系'],activity:'日常出行',selectedWardrobeNames:['奶油白针织开衫','浅蓝直筒牛仔裤'],extra:'方便步行，舒适为主。'},ownIds:['w1','w6'],imageProductIds:[['p22','p23','p30'],['p21','p23','p34'],['p22','p32','p30']]}
  ];
  outfitHistorySets=seeds.map((x,i)=>{
-   const ownItems=wardrobe.filter(w=>x.ownIds.includes(w.id)).map(w=>({id:w.id,name:w.name,img:w.img,slot:w.slot,usage:'用户衣橱固定单品'}));
+   const ownItems=wardrobe.filter(w=>x.ownIds.includes(w.id)).map(w=>({id:w.id,name:w.name,img:w.img,slot:w.slot,usage:x.isDemo?'模特作品集参考款（非本人实物）':'用户衣橱固定单品'}));
    const images=x.imageProductIds.map((ids,j)=>{
      const imageId=x.id+'-IMG-'+(j+1);
      return {
@@ -1431,7 +1434,7 @@ function renderOutfitResult(){
  <div class="result-image-set-grid">${set.images.map((im,i)=>`<button class="result-image-thumb ${i===currentOutfitImageIndex?'active':''}" onclick="showOutfitImage(${i})"><img src="${im.image}" alt="${escapeHTML(im.label)}"></button>`).join('')}</div>
  <div class="section-head" style="margin-top:16px"><b>图中商城商品</b><span class="pill">${detected.length} 个商品标注</span></div>
  <div class="result-selection-toolbar"><span class="small">点击引线标签或商品卡选择，也可长按</span><div class="result-mode-switch"><button class="${detectedSelectionMode==='single'?'active':''}" onclick="setDetectedSelectionMode('single')">单选</button><button class="${detectedSelectionMode==='multi'?'active':''}" onclick="setDetectedSelectionMode('multi')">多选</button></div></div>
- <div class="result-product-list">${detected.map((p,i)=>`<button class="result-product-card ${selected.includes(p.id)?'selected':''}" onpointerdown="startDetectedLongPress('${p.id}')" onpointerup="endDetectedLongPress()" onpointerleave="endDetectedLongPress()" onpointercancel="endDetectedLongPress()" onclick="tapDetectedProduct('${p.id}')" oncontextmenu="event.preventDefault()"><img src="${p.img}" alt="${escapeHTML(p.name)}"><span class="result-product-info"><b>${i+1}. ${escapeHTML(p.name)}</b><small>${escapeHTML(p.brand)} · ¥${p.price} · ${escapeHTML(seasonName(p.season))}</small><small>标注位置来自该图片对应的识别结果记录 · 演示置信度 ${Math.round((anns.find(a=>a.productId===p.id)?.confidence||.9)*100)}%</small></span><i class="result-product-check">${selected.includes(p.id)?'✓':''}</i></button>`).join('')||'<div class="small">当前效果图没有可靠商城商品匹配，不强行添加购买标注。</div>'}</div>
+ <div class="result-product-list">${detected.map((p,i)=>`<button class="result-product-card ${selected.includes(p.id)?'selected':''}" onpointerdown="startDetectedLongPress('${p.id}')" onpointerup="endDetectedLongPress()" onpointerleave="endDetectedLongPress()" onpointercancel="endDetectedLongPress()" onclick="tapDetectedProduct('${p.id}')" oncontextmenu="event.preventDefault()"><img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.demoCropPosition?`object-fit:cover;object-position:${p.demoCropPosition};`:''}"><span class="result-product-info"><b>${i+1}. ${escapeHTML(p.name)}</b><small>${escapeHTML(p.brand)} · ¥${p.price} · ${escapeHTML(seasonName(p.season))}</small><small>标注位置来自该图片对应的识别结果记录 · 演示置信度 ${Math.round((anns.find(a=>a.productId===p.id)?.confidence||.9)*100)}%</small></span><i class="result-product-check">${selected.includes(p.id)?'✓':''}</i></button>`).join('')||'<div class="small">当前效果图没有可靠商城商品匹配，不强行添加购买标注。</div>'}</div>
  <div class="result-product-actions"><button class="btn secondary" onclick="addSelectedDetectedToCart()">加入购物车</button><button class="btn primary" onclick="buySelectedDetectedNow()">立即购买 / 确认规格</button></div>
  <button class="btn outline full section" onclick="regenerateOutfitSet()">↻ 不满意？重新生成 3 张</button>
  <div class="small" style="margin-top:9px">每条引线均来自当前照片素材对应的人工核对清单，并绑定图片 ID、商城 SPU/SKU、服装部位、区域框、锚点和标签坐标；未能确认照片中实际可见的商城商品时不显示购买标注。真实生成版需要由视觉识别模型在新生成图片上重新返回区域坐标与商品匹配。</div>`;
@@ -1460,10 +1463,10 @@ function renderHomeRecent(){var host=$('#homeRecentOutfits');if(!host)return;hos
 function buyProductNow(id){var p=getCatalogProducts().find(x=>x.id===id);if(!p)return;var state=getProductSelectionState(p);if(!state.available)return toast(state.message||'当前规格不可购买');var item={...p,qty:1,selectedColor:activeProductColor,selectedSize:activeProductSize,variantId:state.variant?.id||state.variant?.sku_code||state.variant?.sku||null};var found=cart.find(x=>x.id===id&&x.selectedColor===activeProductColor&&x.selectedSize===activeProductSize);if(found)found.qty++;else cart.push(item);updateCartCount();openCheckout();}
 function renderProfilePhotos(){
  const guides=$('#profileGuides');
- if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
+ if(guides)guides.innerHTML=photoSlots.map((slot,i)=>`<div class="profile-photo-slot ${profilePhotos[i]?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'♙'}${profilePhotos[i]?'<span class="check">✓</span>':''}</div><b>${slot.name}</b><small>${profilePhotos[i]?'已上传 · 点击替换':slot.hint}</small></button>${profilePhotos[i]?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`).join('');
  const count=profilePhotos.filter(Boolean).length;const pc=$('#profileCount');if(pc)pc.textContent=`已上传 ${count} / 5 张`;const badge=$('#profilePhotoCountBadge');if(badge)badge.textContent=count+' / 5 张';
  const gc=$('#generatorProfileCount');if(gc)gc.textContent='已上传 '+count+' / 5 张参考照片';const hcount=$('#homeProfileCount');if(hcount)hcount.textContent=demoProfileEnabled?'已启用演示形象 · 本人照片 '+count+' / 5 张':'已上传 '+count+' / 5 张参考照片';
- const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}">`:'＋'}<small>${['正面脸','45°脸','半身正','全身正','全身侧'][i]}</small></button>`).join('');
+ const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'＋'}<small>${profilePhotos[i]?.isDemo?(profilePhotos[i].demoLabel||'同一人物参考'):['正面脸','补充人像 A','补充人像 B','全身正','全身穿搭'][i]}</small></button>`).join('');
 }
 function renderGeneratorChoices(){const host=$('#generatorChoices');if(!host)return;host.innerHTML=wardrobe.map(g=>`<button class="wardrobe-select-card ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')"><img src="${g.img}" alt="${escapeHTML(g.name)}"><span><b>${escapeHTML(g.name)}</b><small>${escapeHTML(wardrobeCategoryNames[g.category||g.slot]||g.slot)} · ${escapeHTML(g.style||'衣橱单品')}</small></span><i>${selectedGarments.includes(g.id)?'✓':'＋'}</i></button>`).join('');}
 function go(page){
@@ -1480,7 +1483,7 @@ function nextOnboarding(){if(onStep<2){onStep++;paintOnboard();}else{$('#onboard
 function skipOnboarding(){onStep=2;$('#onboarding').classList.remove('show');markOnboardingCompleted();go('home');}
 function exitOnboardingNow(){$('#exitOnboardingModal').classList.remove('show');$('#onboarding').classList.remove('show');markOnboardingCompleted();go('home');}
 function confirmExitOnboarding(){$('#onboarding').classList.remove('show');markOnboardingCompleted();go('home');}
-function renderMall(){let q=($('#mallSearch')?.value||'').toLowerCase().trim(),s=($('#seasonFilter')?.value||'all'),c=($('#typeFilter')?.value||'all');let list=getCatalogProducts().filter(p=>(!q||(p.name+p.brand+p.style).toLowerCase().includes(q))&&(s==='all'||p.season===s||p.season==='allseason')&&(c==='all'||p.cat===c)).map(p=>({...p,__rec:getProductRecommendationScore(p)})).filter(p=>p.__rec.score>-999).sort((a,b)=>b.__rec.score-a.__rec.score);$('#mallCount').textContent=`${list.length} 件精选 · 结构化筛选`;const note=$('#mallAiRecoNote');if(note)note.textContent='按类目、季节、风格、衣橱缺口和可售状态筛选。真实库存、SKU 与价格由服务端校验。';$('#mallProducts').innerHTML=list.map(p=>`<article class="product"><div class="product-photo" onclick="openProductDetail('${p.id}')"><img src="${p.img}" style="--ratio:${p.ratio||'3/4'}" alt="${escapeHTML(p.name)}"><span class="product-rec-badge" style="position:absolute;left:8px;top:8px">穿搭候选</span><button class="fav" aria-label="收藏商品" onclick="event.stopPropagation();toast('已收藏 ${escapeHTML(p.name)}')">♡</button></div><div class="product-body"><b onclick="openProductDetail('${p.id}')">${escapeHTML(p.name)}</b><div class="meta">${escapeHTML(p.brand||'精选店铺')} · ${escapeHTML(p.style||'')}</div><div class="row"><span class="price">¥${p.price}</span><span class="small">${seasonName(p.season)}</span></div><div class="product-actions"><button class="details" onclick="openProductDetail('${p.id}')">查看商品详情 →</button></div></div></article>`).join('')||'<div class="small">没有匹配商品，试试调整筛选条件。</div>';updateCartCount();}
+function renderMall(){let q=($('#mallSearch')?.value||'').toLowerCase().trim(),s=($('#seasonFilter')?.value||'all'),c=($('#typeFilter')?.value||'all');let list=getCatalogProducts().filter(p=>(!q||(p.name+p.brand+p.style).toLowerCase().includes(q))&&(s==='all'||p.season===s||p.season==='allseason')&&(c==='all'||p.cat===c)).map(p=>({...p,__rec:getProductRecommendationScore(p)})).filter(p=>p.__rec.score>-999).sort((a,b)=>b.__rec.score-a.__rec.score);$('#mallCount').textContent=`${list.length} 件精选 · 结构化筛选`;const note=$('#mallAiRecoNote');if(note)note.textContent='按类目、季节、风格、衣橱缺口和可售状态筛选。真实库存、SKU 与价格由服务端校验。';$('#mallProducts').innerHTML=list.map(p=>`<article class="product"><div class="product-photo" onclick="openProductDetail('${p.id}')"><img src="${p.img}" style="--ratio:${p.ratio||'3/4'};${p.demoCropPosition?`object-fit:cover;object-position:${p.demoCropPosition};`:''}" alt="${escapeHTML(p.name)}"><span class="product-rec-badge" style="position:absolute;left:8px;top:8px">穿搭候选</span><button class="fav" aria-label="收藏商品" onclick="event.stopPropagation();toast('已收藏 ${escapeHTML(p.name)}')">♡</button></div><div class="product-body"><b onclick="openProductDetail('${p.id}')">${escapeHTML(p.name)}</b><div class="meta">${escapeHTML(p.brand||'精选店铺')} · ${escapeHTML(p.style||'')}</div><div class="row"><span class="price">¥${p.price}</span><span class="small">${seasonName(p.season)}</span></div><div class="product-actions"><button class="details" onclick="openProductDetail('${p.id}')">查看商品详情 →</button></div></div></article>`).join('')||'<div class="small">没有匹配商品，试试调整筛选条件。</div>';updateCartCount();}
 function init(){
   initTheme();
   try{const savedProfile=JSON.parse(localStorage.getItem('vestoria-profile-sizing-v141')||'null');if(savedProfile&&typeof savedProfile==='object'){profileSizing={...profileSizing,...savedProfile};const map={heightCm:'measureHeight',weightKg:'measureWeight',bustCm:'measureBust',waistCm:'measureWaist',hipCm:'measureHip',shoulderCm:'measureShoulder',inseamCm:'measureInseam',thighCm:'measureThigh',footLengthCm:'measureFoot',footWidthCm:'measureFootWidthCm',footWidth:'measureFootWidth',usualTopSize:'usualTopSize',usualOuterSize:'usualOuterSize',usualBottomSize:'usualBottomSize',usualJeansWaist:'usualJeansWaist',usualSkirtSize:'usualSkirtSize',usualDressSize:'usualDressSize',usualShoeSize:'usualShoeSize',sizeRegion:'sizeRegion',fitPreference:'fitPreference'};Object.entries(map).forEach(([k,id])=>{const el=document.getElementById(id);if(el&&savedProfile[k]!=null)el.value=savedProfile[k]})}}catch(e){}
@@ -1493,7 +1496,7 @@ function init(){
    Wardrobe filters + conflict policy + style-led commerce fill + verified photo annotations.
    All annotation coordinates are curated per photo asset; no category-only guessed anchors.
 */
-const V145_VERSION='1.4.5';
+const V146_VERSION='1.4.6';
 const V144_WARDROBE_META={
  w1:{category:'top',color:'奶油米白',colorGroup:'奶油米白',styleTags:['韩系温柔','轻法式'],occasionTags:['coffee_date','campus','city_commute'],season:'autumn'},
  w2:{category:'bottom',color:'深灰',colorGroup:'黑白灰',styleTags:['学院风','复古休闲'],occasionTags:['campus','weekend'],season:'autumn'},
@@ -1554,7 +1557,7 @@ function renderGeneratorChoices(){
  });
  const count=$('#wardrobePickerCount');if(count)count.textContent=`已固定 ${selectedGarments.length} 件衣物 · 当前显示 ${filtered.length} 件`;
  const selectedNames=selectedWardrobeSummaryHtml();
- host.innerHTML=selectedNames+ (filtered.length?filtered.map(g=>`<button type="button" class="wardrobe-select-card ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')" aria-pressed="${selectedGarments.includes(g.id)}"><img src="${g.img}" alt="${escapeHTML(g.name)}" loading="lazy"><span><b>${escapeHTML(g.name)}</b><small>${escapeHTML(wardrobeCategoryNames[g.category||g.slot]||g.slot)} · ${escapeHTML(g.color||g.colorGroup||'颜色待整理')} · ${escapeHTML((g.styleTags||deriveStyleTags(g.style||'')).slice(0,2).join(' / ')||g.style||'待整理')}</small></span><i>${selectedGarments.includes(g.id)?'✓':'＋'}</i></button>`).join(''):'<div class="wardrobe-picker-empty">没有找到符合当前筛选的衣物。可以清除部分筛选条件，或去衣橱补充单品。</div>');
+ host.innerHTML=selectedNames+ (filtered.length?filtered.map(g=>`<button type="button" class="wardrobe-select-card ${selectedGarments.includes(g.id)?'selected':''}" onclick="toggleGarment('${g.id}')" aria-pressed="${selectedGarments.includes(g.id)}"><img src="${g.img}" alt="${escapeHTML(g.name)}" loading="lazy"><span><b>${escapeHTML(g.name)}</b><small>${escapeHTML(wardrobeCategoryNames[g.category||g.slot]||g.slot)} · ${escapeHTML(g.color||g.colorGroup||'颜色待整理')} · ${escapeHTML((g.styleTags||deriveStyleTags(g.style||'')).slice(0,2).join(' / ')||g.style||'待整理')}</small><small>${g.isDemo?'同一模特作品集参考款 · 非本人实物':'本人已拥有'}</small></span><i>${selectedGarments.includes(g.id)?'✓':'＋'}</i></button>`).join(''):'<div class="wardrobe-picker-empty">没有找到符合当前筛选的衣物。可以清除部分筛选条件，或去衣橱补充单品。</div>');
  const cfg={style:$('#outfitStyle')?.value||'',season:$('#outfitSeason')?.value||'',selectedWardrobeIds:[...selectedGarments]};renderWardrobeConflictPanel(cfg);
 }
 function toggleGarment(id){selectedGarments=selectedGarments.includes(id)?selectedGarments.filter(x=>x!==id):[...selectedGarments,id];renderGeneratorChoices();}
@@ -1577,2912 +1580,45 @@ const V144_EXTRA_PRODUCTS=[
  {id:'p48',name:'黑色宽松直筒长裤',brand:'STREET FORM',price:219,cat:'bottom',slot:'bottom',season:'allseason',style:'甜酷街头·休闲',styleTags:['甜酷街头','复古休闲','Clean Fit'],material:'垂感混纺',stock:17,colors:['黑色'],sizes:['S','M','L'],colorTags:['黑白灰'],sceneTags:['weekend','campus','shopping'],weatherTags:['晴朗','多云','小雨'],tags:['直筒','宽松','黑色'],img:'https://images.unsplash.com/photo-1763256433183-95fcdeabc436?auto=format&fit=crop&w=600&q=80'}
 ];
 products.push(...V144_EXTRA_PRODUCTS);
+// V1.4.7：同一位 METRO Models 模特 Xin Yu 的三套公开作品；商城商品为逐件对应的“相似款演示”，不是原片品牌/货号。
+products.push(
+ {id:'p81',name:'黑色细肩带修身背心（相似款）',brand:'VESTORIA 相似款演示',price:129,cat:'top',slot:'top',season:'summer',style:'极简 · Clean Fit',styleTags:['极简通勤','Clean Fit','韩系温柔'],material:'罗纹针织（演示规格）',stock:24,colors:['黑色'],sizes:['S','M','L'],colorTags:['黑白灰'],sceneTags:['city_commute','coffee_date','weekend'],weatherTags:['晴朗','多云'],tags:['黑色','细肩带','修身'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 31%'},
+ {id:'p82',name:'米白高腰垂感阔腿裤（相似款）',brand:'VESTORIA 相似款演示',price:239,cat:'bottom',slot:'bottom',season:'spring',style:'极简 · Clean Fit',styleTags:['极简通勤','Clean Fit','轻法式'],material:'垂感混纺（演示规格）',stock:21,colors:['米白'],sizes:['S','M','L'],colorTags:['奶油米白'],sceneTags:['city_commute','coffee_date','weekend'],weatherTags:['晴朗','多云'],tags:['高腰','阔腿','米白'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 70%'},
+ {id:'p83',name:'奶油白低帮休闲鞋（相似款）',brand:'VESTORIA 相似款演示',price:199,cat:'shoes',slot:'shoes',season:'allseason',style:'简约日常',styleTags:['Clean Fit','日系自然','韩系温柔'],material:'织物 / 合成革（演示规格）',stock:32,colors:['奶油白'],sizes:['36','37','38','39','40'],colorTags:['奶油米白'],sceneTags:['campus','weekend','coffee_date'],weatherTags:['晴朗','多云'],tags:['低帮','休闲','奶油白'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 94%'},
+ {id:'p84',name:'红白细条纹短袖 T 恤（相似款）',brand:'VESTORIA 相似款演示',price:119,cat:'top',slot:'top',season:'summer',style:'复古休闲 · 轻松',styleTags:['复古休闲','美式复古','日系自然'],material:'棉（演示规格）',stock:25,colors:['红白条纹'],sizes:['S','M','L'],colorTags:['红橘色系','奶油米白'],sceneTags:['campus','weekend','travel'],weatherTags:['晴朗','多云'],tags:['条纹','短袖','打结下摆'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 32%'},
+ {id:'p85',name:'芥末黄高腰阔腿长裤（相似款）',brand:'VESTORIA 相似款演示',price:229,cat:'bottom',slot:'bottom',season:'spring',style:'复古休闲 · 美式',styleTags:['复古休闲','美式复古','日系自然'],material:'棉混纺（演示规格）',stock:18,colors:['芥末黄'],sizes:['S','M','L'],colorTags:['黄色系'],sceneTags:['campus','weekend','travel'],weatherTags:['晴朗','多云'],tags:['高腰','阔腿','芥末黄'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 68%'},
+ {id:'p86',name:'黑色短款蓬松外套（相似款）',brand:'VESTORIA 相似款演示',price:399,cat:'outer',slot:'outer',season:'winter',style:'甜酷街头 · 机能',styleTags:['甜酷街头','美式复古','复古休闲'],material:'填充材质待商家确认（演示规格）',stock:13,colors:['黑色'],sizes:['S','M','L'],colorTags:['黑白灰'],sceneTags:['weekend','shopping','travel'],weatherTags:['寒冷','多云'],tags:['短款','蓬松外套','黑色'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 37%'},
+ {id:'p87',name:'棕黑豹纹阔腿长裤（相似款）',brand:'VESTORIA 相似款演示',price:259,cat:'bottom',slot:'bottom',season:'autumn',style:'甜酷街头 · 复古',styleTags:['甜酷街头','美式复古','复古休闲'],material:'垂感混纺（演示规格）',stock:14,colors:['棕黑豹纹'],sizes:['S','M','L'],colorTags:['大地棕卡其','黑白灰'],sceneTags:['weekend','shopping','travel'],weatherTags:['多云','寒冷'],tags:['豹纹','阔腿','复古'],img:'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg',ratio:'3/4',isPhotoSimilarDemo:true,demoCropPosition:'50% 72%'}
+);
+ensureDemoProductSkuCatalog();
+// V1.4.6：补全乐福鞋的明确颜色与尺码，不使用默认色 SKU。
+const __demoLoaferProduct=products.find(p=>p.id==='p6');
+if(__demoLoaferProduct){__demoLoaferProduct.colors=['黑色'];__demoLoaferProduct.sizes=['36','37','38','39','40'];__demoLoaferProduct.variants=[];}
 ensureDemoProductSkuCatalog();
 const V144_PHOTO_PRESETS=[
-  {
-    "id": "VESTORIA-LOCAL-LOOK-01",
-    "url": "./assets/model-looks/vestoria-street-look-01.jpg",
-    "label": "雾蓝衬衫 · 全身城市通勤",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "日系自然",
-      "Clean Fit",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend",
-      "shopping"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "蓝色系",
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "VESTORIA Demo Asset",
-    "sourcePage": "",
-    "photographer": "VESTORIA Demo",
-    "curatedDemoMain": true,
-    "visibleProducts": [
-      {
-        "productId": "p22",
-        "slot": "top",
-        "point": {
-          "x": 54,
-          "y": 37
-        },
-        "bbox": {
-          "x": 32,
-          "y": 22,
-          "w": 39,
-          "h": 34
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 30,
-          "side": "right"
-        },
-        "evidence": "本地全身照片中可见雾蓝色长袖衬衫；按图像主体位置人工复核。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p19",
-        "slot": "bag",
-        "point": {
-          "x": 27,
-          "y": 51
-        },
-        "bbox": {
-          "x": 18,
-          "y": 34,
-          "w": 20,
-          "h": 34
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 48,
-          "side": "left"
-        },
-        "evidence": "本地全身照片中左侧可见棕色大容量托特包；按图像轮廓人工复核。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p23",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 69
-        },
-        "bbox": {
-          "x": 36,
-          "y": 55,
-          "w": 30,
-          "h": 36
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 67,
-          "side": "right"
-        },
-        "evidence": "本地全身照片中可见深蓝高腰直筒牛仔裤；按图像主体位置人工复核。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p18",
-        "slot": "shoes",
-        "point": {
-          "x": 50,
-          "y": 93
-        },
-        "bbox": {
-          "x": 43,
-          "y": 89,
-          "w": 17,
-          "h": 8
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 88,
-          "side": "left"
-        },
-        "evidence": "本地全身照片底部可见奶油白运动鞋；按图像可见鞋面人工复核。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5611931",
-    "url": "https://images.pexels.com/photos/5611931/pexels-photo-5611931.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "花卉长裙 · 城市街拍",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "优雅轻熟",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "dinner",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "黑白灰",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/positive-woman-wearing-stylish-outfit-on-street-5611931/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p11",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：法式碎花连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 88.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p34",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 17.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：金色细链锁骨项链 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5730982",
-    "url": "https://images.pexels.com/photos/5730982/pexels-photo-5730982.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "轻松日常 · 街头",
-    "photoType": "full_body",
-    "styleTags": [
-      "韩系温柔",
-      "轻法式",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "coffee_date",
-      "weekend",
-      "travel"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/happy-woman-in-trendy-outfit-walking-on-street-5730982/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p14",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 30.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：奶油白短袖针织上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p37",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 66.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅蓝高腰阔腿牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 90.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5646523",
-    "url": "https://images.pexels.com/photos/5646523/pexels-photo-5646523.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "驼色外套 · 牛仔裤",
-    "photoType": "full_body",
-    "styleTags": [
-      "甜酷街头",
-      "复古休闲",
-      "美式复古"
-    ],
-    "sceneTags": [
-      "weekend",
-      "shopping",
-      "campus"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "蓝色系",
-      "黑白灰"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/trendy-young-woman-standing-on-sidewalk-on-street-5646523/",
-    "photographer": "Anna Khazova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p40",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅驼色羊毛裹身大衣 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4728798",
-    "url": "https://images.pexels.com/photos/4728798/pexels-photo-4728798.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "优雅裙装 · 城市",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "Clean Fit",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "business_meeting"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "winter"
-    ],
-    "colors": [
-      "黑白灰",
-      "蓝色系"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/self-assured-elegant-woman-standing-on-street-4728798/",
-    "photographer": "Anna Khazova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p4",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 16.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：奶油色贝雷帽 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p22",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 26.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：雾蓝垂感衬衫 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p24",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 66.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：燕麦色垂感西装裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 87.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-35182320",
-    "url": "https://images.pexels.com/photos/35182320/pexels-photo-35182320.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "黑色上衣 · 牛仔半裙",
-    "photoType": "full_body",
-    "styleTags": [
-      "日系自然",
-      "韩系温柔",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-woman-standing-on-urban-street-35182320/",
-    "photographer": "Thang Nguyen",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p41",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色高领修身打底衫 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p45",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色低跟短靴 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-7389752",
-    "url": "https://images.pexels.com/photos/7389752/pexels-photo-7389752.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "街头休闲 · 相机造型",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "优雅轻熟",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "dinner",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "黑白灰",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-female-with-photo-camera-standing-on-street-in-daytime-7389752/",
-    "photographer": "Daniel Torobekov",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p36",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色印花短款上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p37",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅蓝高腰阔腿牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5646525",
-    "url": "https://images.pexels.com/photos/5646525/pexels-photo-5646525.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "长外套 · 休闲鞋",
-    "photoType": "full_body",
-    "styleTags": [
-      "韩系温柔",
-      "轻法式",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "coffee_date",
-      "weekend",
-      "travel"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/fashionable-woman-standing-on-city-sidewalk-5646525/",
-    "photographer": "Anna Khazova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p26",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅卡其中长风衣 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p48",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色宽松直筒长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-7578710",
-    "url": "https://images.pexels.com/photos/7578710/pexels-photo-7578710.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "都市休闲 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "甜酷街头",
-      "复古休闲",
-      "美式复古"
-    ],
-    "sceneTags": [
-      "weekend",
-      "shopping",
-      "campus"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "蓝色系",
-      "黑白灰"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/fashionable-young-ethnic-female-millennial-standing-on-street-and-looking-at-camera-7578710/",
-    "photographer": "John Diez",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p47",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑白豹纹无袖上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p48",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色宽松直筒长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p45",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色低跟短靴 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-7578675",
-    "url": "https://images.pexels.com/photos/7578675/pexels-photo-7578675.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "亚洲女性街拍 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "Clean Fit",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "business_meeting"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "winter"
-    ],
-    "colors": [
-      "黑白灰",
-      "蓝色系"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-young-asian-female-millennial-standing-on-street-and-looking-at-camera-7578675/",
-    "photographer": "John Diez",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p21",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅米色法式针织开衫 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p16",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：燕麦色垂感半身裙 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p3",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：复古棕色腋下包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5730984",
-    "url": "https://images.pexels.com/photos/5730984/pexels-photo-5730984.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "城市漫步 · 日常搭配",
-    "photoType": "full_body",
-    "styleTags": [
-      "日系自然",
-      "韩系温柔",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/positive-female-walking-on-city-street-5730984/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p13",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅蓝棉麻宽松衬衫 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p23",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：深蓝高腰直筒牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p18",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：奶油色轻量运动鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p19",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：棕色软皮托特包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-6567519",
-    "url": "https://images.pexels.com/photos/6567519/pexels-photo-6567519.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "冬季外套 · 手提包",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "优雅轻熟",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "dinner",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "黑白灰",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/smiling-woman-with-gift-package-and-purse-strolling-in-street-6567519/",
-    "photographer": "Tim Douglas",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p40",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅驼色羊毛裹身大衣 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4838045",
-    "url": "https://images.pexels.com/photos/4838045/pexels-photo-4838045.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "都市轻熟 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "韩系温柔",
-      "轻法式",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "coffee_date",
-      "weekend",
-      "travel"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/self-esteem-adult-female-standing-on-paved-sidewalk-4838045/",
-    "photographer": "Anna Khazova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p44",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅咖色无袖针织连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 88.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p3",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 49.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：复古棕色腋下包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-6084267",
-    "url": "https://images.pexels.com/photos/6084267/pexels-photo-6084267.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "校园休闲 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "甜酷街头",
-      "复古休闲",
-      "美式复古"
-    ],
-    "sceneTags": [
-      "weekend",
-      "shopping",
-      "campus"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "蓝色系",
-      "黑白灰"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/happy-ethnic-female-student-smiling-and-walking-on-city-street-6084267/",
-    "photographer": "Keira Burton",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p14",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：奶油白短袖针织上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p37",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅蓝高腰阔腿牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5646668",
-    "url": "https://images.pexels.com/photos/5646668/pexels-photo-5646668.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "简约街拍 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "Clean Fit",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "business_meeting"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "winter"
-    ],
-    "colors": [
-      "黑白灰",
-      "蓝色系"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/trendy-woman-with-blond-hair-on-street-5646668/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p28",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：雾粉收腰连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 87.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 45.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p34",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 17.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：金色细链锁骨项链 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4698920",
-    "url": "https://images.pexels.com/photos/4698920/pexels-photo-4698920.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "利落通勤 · 西装",
-    "photoType": "full_body",
-    "styleTags": [
-      "日系自然",
-      "韩系温柔",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/trendy-woman-in-formal-clothes-walking-on-crosswalk-4698920/",
-    "photographer": "George Shervashidze",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p39",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色皮革短款夹克 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p19",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：棕色软皮托特包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5130991",
-    "url": "https://images.pexels.com/photos/5130991/pexels-photo-5130991.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "都市休闲 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "优雅轻熟",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "dinner",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "黑白灰",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-ethnic-female-teenager-resting-on-street-between-similar-buildings-5130991/",
-    "photographer": "Agung Pratama",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p36",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色印花短款上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p48",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色宽松直筒长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-6793751",
-    "url": "https://images.pexels.com/photos/6793751/pexels-photo-6793751.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "简约日常 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "韩系温柔",
-      "轻法式",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "coffee_date",
-      "weekend",
-      "travel"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/serious-ethnic-woman-with-hands-in-pockets-on-road-6793751/",
-    "photographer": "Nandi Gustian",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p46",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色皮革长外套 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p45",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色低跟短靴 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p3",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：复古棕色腋下包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-6707837",
-    "url": "https://images.pexels.com/photos/6707837/pexels-photo-6707837.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "包袋搭配 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "甜酷街头",
-      "复古休闲",
-      "美式复古"
-    ],
-    "sceneTags": [
-      "weekend",
-      "shopping",
-      "campus"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "蓝色系",
-      "黑白灰"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-woman-with-bag-standing-on-street-6707837/",
-    "photographer": "Alana Sousa",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p26",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅卡其中长风衣 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p23",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：深蓝高腰直筒牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-3869555",
-    "url": "https://images.pexels.com/photos/3869555/pexels-photo-3869555.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "城市漫步 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "Clean Fit",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "business_meeting"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "winter"
-    ],
-    "colors": [
-      "黑白灰",
-      "蓝色系"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/content-trendy-woman-walking-on-sidewalk-3869555/",
-    "photographer": "EVG Kowalievska",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p36",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色印花短款上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p37",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅蓝高腰阔腿牛仔裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p30",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：灰白轻量跑步鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4835813",
-    "url": "https://images.pexels.com/photos/4835813/pexels-photo-4835813.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "裙装街拍 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "日系自然",
-      "韩系温柔",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/thoughtful-woman-standing-on-city-street-4835813/",
-    "photographer": "Darya Sannikova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p44",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅咖色无袖针织连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 88.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p3",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 49.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：复古棕色腋下包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5290526",
-    "url": "https://images.pexels.com/photos/5290526/pexels-photo-5290526.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "明亮色彩 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "优雅轻熟",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "dinner",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "allseason"
-    ],
-    "colors": [
-      "黑白灰",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/positive-trendy-ethnic-young-woman-with-long-hair-on-street-5290526/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p47",
-        "slot": "top",
-        "point": {
-          "x": 51,
-          "y": 34
-        },
-        "bbox": {
-          "x": 31,
-          "y": 20,
-          "w": 38,
-          "h": 29
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑白豹纹无袖上衣 对应素材中的上衣区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p48",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色宽松直筒长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p45",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色低跟短靴 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-5450271",
-    "url": "https://images.pexels.com/photos/5450271/pexels-photo-5450271.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "时髦街拍 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "韩系温柔",
-      "轻法式",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "coffee_date",
-      "weekend",
-      "travel"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-woman-standing-on-sidewalk-with-hand-on-hip-5450271/",
-    "photographer": "Jeff Denlea",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p38",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色简约中长连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 87.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 45.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p34",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 17.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：金色细链锁骨项链 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4348332",
-    "url": "https://images.pexels.com/photos/4348332/pexels-photo-4348332.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "都市外套 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "甜酷街头",
-      "复古休闲",
-      "美式复古"
-    ],
-    "sceneTags": [
-      "weekend",
-      "shopping",
-      "campus"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "蓝色系",
-      "黑白灰"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/fashionable-young-woman-standing-on-entrance-4348332/",
-    "photographer": "ArtHouse Studio",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p40",
-        "slot": "outer",
-        "point": {
-          "x": 51,
-          "y": 36
-        },
-        "bbox": {
-          "x": 27,
-          "y": 17,
-          "w": 46,
-          "h": 57
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 28.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅驼色羊毛裹身大衣 对应素材中的外套区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p42",
-        "slot": "bottom",
-        "point": {
-          "x": 51,
-          "y": 68
-        },
-        "bbox": {
-          "x": 33,
-          "y": 49,
-          "w": 34,
-          "h": 35
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 64.8,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：黑色直筒西装长裤 对应素材中的下装区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 89.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p19",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 46.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：棕色软皮托特包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4005040",
-    "url": "https://images.pexels.com/photos/4005040/pexels-photo-4005040.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "阳光日常 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "极简通勤",
-      "Clean Fit",
-      "优雅轻熟"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "business_meeting"
-    ],
-    "seasons": [
-      "spring",
-      "autumn",
-      "winter"
-    ],
-    "colors": [
-      "黑白灰",
-      "蓝色系"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/sensual-woman-standing-on-street-in-sunny-day-4005040/",
-    "photographer": "Gustavo Fring",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p11",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：法式碎花连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p43",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 87.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米色低跟尖头鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p33",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 45.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：米白编织度假托特包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p34",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 17.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：金色细链锁骨项链 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  },
-  {
-    "id": "PEXELS-FULL-4838043",
-    "url": "https://images.pexels.com/photos/4838043/pexels-photo-4838043.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "label": "长裙穿搭 · 全身",
-    "photoType": "full_body",
-    "styleTags": [
-      "日系自然",
-      "韩系温柔",
-      "轻法式"
-    ],
-    "sceneTags": [
-      "city_commute",
-      "coffee_date",
-      "weekend"
-    ],
-    "seasons": [
-      "spring",
-      "summer",
-      "autumn"
-    ],
-    "colors": [
-      "奶油米白",
-      "大地棕卡其"
-    ],
-    "source": "Pexels",
-    "sourcePage": "https://www.pexels.com/photo/stylish-adult-female-model-walking-on-pavement-4838043/",
-    "photographer": "Anna Khazova",
-    "curatedDemoMain": false,
-    "visibleProducts": [
-      {
-        "productId": "p44",
-        "slot": "dress",
-        "point": {
-          "x": 51,
-          "y": 57
-        },
-        "bbox": {
-          "x": 31,
-          "y": 23,
-          "w": 40,
-          "h": 64
-        },
-        "labelPosition": {
-          "x": 58,
-          "y": 56.0,
-          "side": "right"
-        },
-        "evidence": "演示标注映射：浅咖色无袖针织连衣裙 对应素材中的连衣裙区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p31",
-        "slot": "shoes",
-        "point": {
-          "x": 51,
-          "y": 92
-        },
-        "bbox": {
-          "x": 39,
-          "y": 86,
-          "w": 23,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 87.8,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：黑色方头低跟单鞋 对应素材中的鞋履区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p32",
-        "slot": "bag",
-        "point": {
-          "x": 25,
-          "y": 51
-        },
-        "bbox": {
-          "x": 11,
-          "y": 31,
-          "w": 28,
-          "h": 42
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 45.0,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：焦糖棕软皮单肩包 对应素材中的包袋区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      },
-      {
-        "productId": "p20",
-        "slot": "jewelry",
-        "point": {
-          "x": 51,
-          "y": 18
-        },
-        "bbox": {
-          "x": 44,
-          "y": 11,
-          "w": 15,
-          "h": 12
-        },
-        "labelPosition": {
-          "x": 3,
-          "y": 17.2,
-          "side": "left"
-        },
-        "evidence": "演示标注映射：珍珠银色耳钉 对应素材中的帽饰 / 首饰区域；正式商品识别需由视觉模型和人工验收确认。",
-        "mappingType": "curated_demo_overlay"
-      }
-    ]
-  }
+ {
+  id:'XINYU-METRO-LOOK-01',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",label:'Xin Yu · 黑色背心与米白阔腿裤',photoType:'full_body',source:'METRO Models 官方作品集',sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/",photographer:'METRO Models portfolio',modelId:'METRO-XINYU-2276',styleTags:['极简通勤','Clean Fit','轻法式'],sceneTags:['city_commute','coffee_date','weekend'],seasons:['spring','summer','allseason'],colors:['黑白灰','奶油米白'],curatedDemoMain:true,
+  visibleProducts:[
+   {productId:'p81',slot:'top',point:{x:50,y:30},bbox:{x:39,y:18,w:23,h:27},labelPosition:{x:62,y:15,side:'right'},evidence:'官方原图可见黑色细肩带贴身上衣；相似款按颜色、细肩带和修身轮廓匹配。'},
+   {productId:'p82',slot:'bottom',point:{x:51,y:66},bbox:{x:35,y:42,w:34,h:43},labelPosition:{x:3,y:54,side:'left'},evidence:'官方原图可见米白色高腰宽松阔腿长裤；相似款按颜色、腰位和裤型匹配。'},
+   {productId:'p83',slot:'shoes',point:{x:51,y:94},bbox:{x:40,y:89,w:24,h:9},labelPosition:{x:62,y:82,side:'right'},evidence:'官方原图下缘可见浅色低帮鞋；只标注鞋类相似款，不推断具体品牌和鞋面材质。'}
+  ]
+ },
+ {
+  id:'XINYU-METRO-LOOK-02',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg",label:'Xin Yu · 红白条纹上衣与芥末黄阔腿裤',photoType:'full_body',source:'METRO Models 官方作品集',sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/",photographer:'METRO Models portfolio',modelId:'METRO-XINYU-2276',styleTags:['复古休闲','美式复古','日系自然'],sceneTags:['campus','weekend','travel'],seasons:['spring','summer'],colors:['红橘色系','奶油米白','黄色系'],
+  visibleProducts:[
+   {productId:'p84',slot:'top',point:{x:50,y:28},bbox:{x:30,y:17,w:40,h:24},labelPosition:{x:61,y:14,side:'right'},evidence:'官方原图可见红白细条纹短袖上衣和打结下摆；相似款仅对应条纹、颜色与短袖类别。'},
+   {productId:'p85',slot:'bottom',point:{x:52,y:63},bbox:{x:33,y:42,w:37,h:43},labelPosition:{x:3,y:53,side:'left'},evidence:'官方原图可见芥末黄色高腰阔腿裤；相似款按颜色与阔腿裤轮廓匹配。'},
+   {productId:'p83',slot:'shoes',point:{x:52,y:94},bbox:{x:39,y:89,w:25,h:9},labelPosition:{x:61,y:82,side:'right'},evidence:'官方原图可见白色低帮运动鞋；相似款按鞋型与颜色匹配，不推断具体品牌。'}
+  ]
+ },
+ {
+  id:'XINYU-METRO-LOOK-03',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg",label:'Xin Yu · 黑色短羽绒与豹纹阔腿裤',photoType:'full_body',source:'METRO Models 官方作品集',sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/",photographer:'METRO Models portfolio',modelId:'METRO-XINYU-2276',styleTags:['甜酷街头','美式复古','复古休闲'],sceneTags:['weekend','shopping','travel'],seasons:['autumn','winter'],colors:['黑白灰','大地棕卡其'],
+  visibleProducts:[
+   {productId:'p86',slot:'outer',point:{x:50,y:34},bbox:{x:31,y:19,w:42,h:30},labelPosition:{x:61,y:16,side:'right'},evidence:'官方原图可见黑色短款蓬松外套；相似款按短款、黑色和外套类别匹配，不宣称原片材质一定为羽绒。'},
+   {productId:'p87',slot:'bottom',point:{x:54,y:68},bbox:{x:35,y:47,w:40,h:40},labelPosition:{x:3,y:60,side:'left'},evidence:'官方原图可见棕黑豹纹宽松下装；相似款按豹纹图案和宽松裤型匹配。'},
+  ]
+ }
 ];
 function photoPresetForUrl(url){return V144_PHOTO_PRESETS.find(x=>x.url===url)||null;}
 function photoHasEligibleStoreAnnotations(photo,cfg={}){
@@ -4605,7 +1741,7 @@ function buildOutfitSet(cfg,candidates,imageUrls){
   const annotations=buildImageAnnotations(visibleMap,imageId,i,preset);
   return {id:imageId,assetId:preset?.id||`photo-${i+1}`,image:url,detectedProductIds:productIds,annotations,selectedProductIds:[],label:preset?.label||`女性模特搭配 ${i+1}`,imageIndex:i+1,photoType:preset?.photoType||'portrait',photoSource:preset?.source||'Unsplash',photoSourcePage:preset?.sourcePage||'',visualComposition:{presetId:preset?.id||null,marketplaceProductIds:productIds,ownedWardrobeItemIds:cfg.selectedWardrobeIds.slice(),annotationPolicy:'only curated visible products'},recognition:{status:annotations.length?'curated_demo_overlay':'no_available_store_item_after_wardrobe_lock',model:'curated-photo-manifest',modelVersion:'curated-demo-photo-map-v2',coordinateSpace:'normalized_percent',ownershipFilter:'STORE_PRODUCT_ONLY',annotationCount:annotations.length}};
  });
- const ownItems=wardrobe.filter(x=>cfg.selectedWardrobeIds.includes(x.id)).map(x=>({id:x.id,name:x.name,img:x.img,slot:x.slot,usage:'用户衣橱固定单品'}));
+ const ownItems=wardrobe.filter(x=>cfg.selectedWardrobeIds.includes(x.id)).map(x=>({id:x.id,name:x.name,img:x.img,slot:x.slot,usage:x.isDemo?'模特作品集参考款（非本人实物）':'用户衣橱固定单品'}));
  const visibleAll=[...new Map(variants.flat().map(p=>[p.id,p])).values()];
  const allProducts=[...new Map([...candidates,...visibleAll].map(p=>[p.id,p])).values()];
  const payload=buildAiGenerationPayload(cfg,allProducts,variants);
@@ -4687,24 +1823,252 @@ function renderOutfitResult(){
  const labels=anns.map(a=>{const p=detected.find(x=>x.id===a.productId);if(!p)return '';const pos=a.labelPosition;const isSelected=selected.includes(p.id);return `<button class="result-annotation ${isSelected?'selected':''}" style="left:${pos.x}%;top:${pos.y}%" onpointerdown="startDetectedLongPress('${p.id}')" onpointerup="endDetectedLongPress()" onpointerleave="endDetectedLongPress()" onpointercancel="endDetectedLongPress()" onclick="tapDetectedProduct('${p.id}')" oncontextmenu="event.preventDefault()" aria-label="选择${escapeHTML(p.name)}"><span class="annotation-category">${p.cat==='top'?'衣':p.cat==='bottom'?'裤':p.cat==='dress'?'裙':p.cat==='outer'?'外':p.cat==='bag'?'包':p.cat==='shoes'?'鞋':'饰'}</span><span class="annotation-copy"><b>${escapeHTML(p.name)}</b><small>¥${Number(p.price).toFixed(0)}</small></span><i>${isSelected?'✓':'＋'}</i></button>`;}).join('');
  const ownNames=(set.ownItems||[]).map(x=>x.name);const conflictCount=set.config?.wardrobeCompatibility?.items?.length||0;const match=set.config?.storeStyleMatch||{};
  const matchNote=match.majorGarmentCount?`大面积商城服装：${match.styleMatchedCount||0}/${match.majorGarmentCount} 件符合「${escapeHTML(set.config?.style||'当前风格')}」方向`:'商城匹配不足时由非商品化视觉元素自然补齐，不强行添加商品标签';
- const sourceNote=image.photoSource==='Pexels'&&image.photoSourcePage?`照片来源：<a href="${image.photoSourcePage}" target="_blank" rel="noopener noreferrer">Pexels · ${escapeHTML(photoPresetForUrl(image.image)?.photographer||'摄影师')}</a>。本图商品标签为逐图配置的演示挂签；正式上线应由视觉识别结果替代静态映射。`:'本地 Demo 全身穿搭素材；商品标签来自逐图配置的演示映射，不代表实时视觉识别。';
+ const sourceNote=`模特：<a href="https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" target="_blank" rel="noopener noreferrer">Xin Yu · METRO Models 官方作品集</a>。图中商品为对应可见服装部位的 VESTORIA 相似款演示商品，不是原片品牌/货号；不确定的配饰不推断。公开作品集图片仅供原型演示，生产使用需取得许可。`;
  host.innerHTML=`<div class="result-group-head"><div><span class="eyebrow">03 · GENERATED OUTFIT SET</span><h3 style="font-size:16px;margin-top:5px">${escapeHTML(set.title)}</h3><div class="small">${escapeHTML(set.createdAt)} · 固定 3 张 · ${escapeHTML(set.config?.style||'多风格')}</div></div><button class="text-btn" onclick="go('history')">历史作品 →</button></div>
  <div class="result-section-note" style="margin-top:10px">本次固定衣橱：${escapeHTML(ownNames.join('、')||'未固定自有单品')}。${conflictCount?`检测到 ${conflictCount} 件衣物与目标风格/季节有差异，已按用户选择保留，不会自动替换。`:''}缺失部位优先从商城补齐；若没有足够匹配的在售商品，其他部位使用普通视觉搭配元素，不会伪装成商城商品。</div>
  <div class="result-match-summary"><span class="good">${matchNote}</span><span>${anns.length} 个商品标注</span><span>女性全身穿搭图</span></div>
  <div class="result-photo-shell image-pending"><img src="${image.image}" alt="${escapeHTML(image.label)}，女性露脸全身穿搭示范" loading="eager" onload="this.parentElement.classList.remove('image-pending','image-load-error')" onerror="this.parentElement.classList.remove('image-pending');this.parentElement.classList.add('image-load-error')"><span class="result-photo-badge">${escapeHTML(image.label)} · ${anns.length?'含商品标注':'穿搭参考'}</span><svg class="result-annotation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${leaders}</svg>${labels}</div>
- <div class="result-source-note">${sourceNote} 图片标注不是通用商品推荐：每张演示图均绑定自己的商品映射与坐标；这些是静态 Demo 挂签，不代表已接入真实识别模型。</div>
+ <div class="result-source-note">${sourceNote} 这三张是同一模特的公开作品集穿搭照片，用于验证人物一致性与商品标注链路，并非本次调用 AI 即时生成的新照片。图片标注是逐图人工整理的相似款演示映射，不是实时视觉识别结果。</div>
  <div class="result-image-counter"><button onclick="stepOutfitImage(-1)" aria-label="上一张">‹ 上一张</button><span>${currentOutfitImageIndex+1} / ${set.images.length}</span><button onclick="stepOutfitImage(1)">下一张 ›</button></div>
- <div class="result-image-set-grid">${set.images.map((im,i)=>`<button class="result-image-thumb ${i===currentOutfitImageIndex?'active':''}" onclick="showOutfitImage(${i})"><img src="${im.image}" alt="${escapeHTML(im.label)}" loading="lazy"></button>`).join('')}</div>
+ <div class="result-image-set-grid">${set.images.map((im,i)=>`<button class="result-image-thumb ${i===currentOutfitImageIndex?'active':''}" onclick="showOutfitImage(${i})"><img src="${im.image}" alt="${escapeHTML(im.label)}" loading="lazy" onerror="this.parentElement.classList.add('asset-failed');this.remove()"></button>`).join('')}</div>
  <div class="section-head" style="margin-top:16px"><b>当前图片中的商城商品</b><span class="pill">${detected.length} 个商品标注</span></div>
  <div class="result-selection-toolbar"><span class="small">点击图上商品签或下方商品卡选择，也可长按</span><div class="result-mode-switch"><button class="${detectedSelectionMode==='single'?'active':''}" onclick="setDetectedSelectionMode('single')">单选</button><button class="${detectedSelectionMode==='multi'?'active':''}" onclick="setDetectedSelectionMode('multi')">多选</button></div></div>
- <div class="result-product-list">${detected.map((p,i)=>{const a=anns.find(x=>x.productId===p.id);return `<button class="result-product-card ${selected.includes(p.id)?'selected':''}" onpointerdown="startDetectedLongPress('${p.id}')" onpointerup="endDetectedLongPress()" onpointerleave="endDetectedLongPress()" onpointercancel="endDetectedLongPress()" onclick="tapDetectedProduct('${p.id}')" oncontextmenu="event.preventDefault()"><img src="${p.img}" alt="${escapeHTML(p.name)}"><span class="result-product-info"><b>${i+1}. ${escapeHTML(p.name)}</b><small>${escapeHTML(p.brand||'精选店铺')} · ¥${Number(p.price).toFixed(0)} · ${escapeHTML(seasonName(p.season))}</small><small>图片素材：${escapeHTML(image.assetId||'已核对')} · 商品部位：${escapeHTML(a?.slot||p.slot)} · SPU ${escapeHTML(a?.productSpuId||p.spuId||p.id)}</small></span><i class="result-product-check">${selected.includes(p.id)?'✓':''}</i></button>`;}).join('')||'<div class="small">本张图片没有能够确认对应商城商品的服装部位，其他服装作为非商品化视觉搭配，不添加购买引线。</div>'}</div>
+ <div class="result-product-list">${detected.map((p,i)=>{const a=anns.find(x=>x.productId===p.id);return `<button class="result-product-card ${selected.includes(p.id)?'selected':''}" onpointerdown="startDetectedLongPress('${p.id}')" onpointerup="endDetectedLongPress()" onpointerleave="endDetectedLongPress()" onpointercancel="endDetectedLongPress()" onclick="tapDetectedProduct('${p.id}')" oncontextmenu="event.preventDefault()"><img src="${p.img}" alt="${escapeHTML(p.name)}" style="${p.demoCropPosition?`object-fit:cover;object-position:${p.demoCropPosition};`:''}"><span class="result-product-info"><b>${i+1}. ${escapeHTML(p.name)}</b><small>${escapeHTML(p.brand||'精选店铺')} · ¥${Number(p.price).toFixed(0)} · ${escapeHTML(seasonName(p.season))}</small><small>${p.isPhotoSimilarDemo?'外观相似款演示 · 非原片品牌/货号':'商城商品'}</small><small>图片素材：${escapeHTML(image.assetId||'已核对')} · 商品部位：${escapeHTML(a?.slot||p.slot)} · SPU ${escapeHTML(a?.productSpuId||p.spuId||p.id)}</small><small>SKU 候选：${(a?.productSkuIds||p.variants?.map(v=>v.id)||[]).slice(0,4).map(escapeHTML).join(' / ')}</small></span><i class="result-product-check">${selected.includes(p.id)?'✓':''}</i></button>`;}).join('')||'<div class="small">本张图片没有能够确认对应商城商品的服装部位，其他服装作为非商品化视觉搭配，不添加购买引线。</div>'}</div>
  <div class="result-product-actions"><button class="btn secondary" onclick="addSelectedDetectedToCart()">加入购物车</button><button class="btn primary" onclick="buySelectedDetectedNow()">立即购买 / 确认规格</button></div>
  <button class="btn outline full section" onclick="regenerateOutfitSet()">↻ 不满意？重新生成 3 张</button>
  <div class="small" style="margin-top:9px">每条商品标注均绑定唯一图片 ID、服装部位、商城 SPU、SKU 候选、归一化坐标、引线锚点和标签位置；本版为静态演示映射，生产环境需接入图像识别与人工复核。</div>`;
 }
 
+/* ================= V1.4.6 COMPLETE DEMO DATA =================
+   首次打开即展示虚拟演示档案、尺码参数和衣橱；用户上传真人照片时清空整套虚拟身份素材，防止身份混用。
+   所有个人照片为METRO Models 官方公开作品集中的同一位模特 Xin Yu；公开照片用于原型演示，生产使用需取得授权，不是真实客户或用户上传照片。
+*/
+const V146_DEMO_PROFILE_ID='METRO-XINYU-2276';
+const V146_DEMO_SIZING={
+ heightCm:174,weightKg:55,bustCm:84,waistCm:62,hipCm:89,shoulderCm:39,
+ inseamCm:81,thighCm:54,footLengthCm:24.5,footWidthCm:8.8,footWidth:'regular',
+ usualTopSize:'S',usualOuterSize:'S',usualBottomSize:'S',usualJeansWaist:'25',
+ usualSkirtSize:'S',usualDressSize:'S',usualShoeSize:'EU39',fitPreference:'regular',sizeRegion:'EU'
+};
+const V147_MEASUREMENT_META={
+ agencyVerified:{heightCm:174,bustCm:84,waistCm:62,hipCm:89,shoeEU:39},
+ demoEstimateKeys:['weightKg','shoulderCm','inseamCm','thighCm','footLengthCm','footWidthCm','usualTopSize','usualOuterSize','usualBottomSize','usualJeansWaist','usualSkirtSize','usualDressSize'],
+ source:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/",
+ note:'经纪公司公开数据仅包含身高、胸围、腰围、臀围和鞋码；其余参数与常穿服装尺码为演示估算，不代表模特真实测量值。'
+};
+const V146_DEMO_PROFILE_ASSETS=[
+ {id:'XINYU-REF-FACE-01',key:'faceFront',name:'Xin-Yu-face-closeup.jpg',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg",viewType:'faceFront',role:'identity_face',width:1000,height:1400,sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" },
+ {id:'XINYU-REF-FACE-02',key:'faceDetail',name:'Xin-Yu-denim-portrait.jpg',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597248125-76fa9ee71b06fca5d3ffca884f2cc1fa.jpg",viewType:'faceSupplement',role:'identity_face_supplement',width:1000,height:1400,sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" },
+ {id:'XINYU-REF-FACE-03',key:'faceBlack',name:'Xin-Yu-black-top-portrait.jpg',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597248131-a6d2a5405a83ec571ade07889af50944.jpg",viewType:'faceSupplement',role:'identity_face_supplement',width:1000,height:1400,sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" },
+ {id:'XINYU-REF-FULL-01',key:'fullFront',name:'Xin-Yu-black-top-beige-pants.jpg',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",viewType:'fullFront',role:'body_full',width:715,height:1000,sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" },
+ {id:'XINYU-REF-FULL-02',key:'fullLook',name:'Xin-Yu-striped-top-yellow-pants.jpg',url:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg",viewType:'fullLook',role:'body_full_reference',width:666,height:1000,sourcePage:"https://www.metromodels.com/cn/direct/2276-xin-yu/bio/" }
+];
+function v146GetSku(productId,color,size){
+ const p=products.find(x=>x.id===productId);if(!p)return null;
+ const v=(p.variants||[]).find(x=>String(x.color)===String(color)&&String(x.size)===String(size))
+   ||(p.variants||[]).find(x=>String(x.size)===String(size))||(p.variants||[])[0];
+ return v||null;
+}
+function v146MakeWardrobeItem(row){
+ const p=products.find(x=>x.id===row.productId);if(!p)throw new Error('演示衣橱缺少商品：'+row.productId);
+ const sku=v146GetSku(row.productId,row.catalogColor,row.catalogSize);if(!sku)throw new Error('演示衣橱缺少 SKU：'+row.productId);
+ const img=row.img||p.img;
+ return {
+  id:row.id,name:row.name,slot:p.slot,category:p.cat,brand:p.brand,style:row.style,
+  styleTags:row.styleTags,season:row.season||p.season,color:row.color,colorGroup:row.colorGroup,
+  colorTags:row.colorTags||p.colorTags||[],material:row.material||p.material||'材质待确认',size:row.size,
+  img,photos:{reference:img},photoEvidenceType:row.photoEvidenceType||'catalog_product_image',imageCropPosition:p.demoCropPosition||'',
+  photoNote:row.photoNote||'同一模特公开作品集穿搭参考；不是当前用户实际拥有的衣物，也不是原片原品牌商品。',
+  ownershipType:'DEMO_REFERENCE_NOT_OWNED',source:'same_model_portfolio_reference',isDemo:true,profileId:V146_DEMO_PROFILE_ID,
+  linkedProductId:p.id,linkedSpuId:p.spuId,linkedSkuId:sku.id,
+  skuAttributes:{color:sku.color,size:sku.size},catalogRelationType:'PORTFOLIO_LOOK_REFERENCE_NOT_FOR_SALE',
+  occasionTags:row.occasionTags||p.sceneTags||[],stockReference:'not_applicable_demo_reference',createdAt:'2026-12-16T09:00:00+08:00'
+ };
+}
+const V146_DEMO_WARDROBE_ROWS=[
+ {id:'w1',productId:'p81',name:'黑色细肩带修身背心',catalogColor:'黑色',catalogSize:'S',color:'黑色',colorGroup:'黑白灰',size:'S',style:'极简 · Clean Fit',styleTags:['极简通勤','Clean Fit'],season:'summer',material:'罗纹针织（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 01 的上装可见区域；关联相似款 p81，不代表模特原片商品货号。'},
+ {id:'w2',productId:'p82',name:'米白高腰垂感阔腿裤',catalogColor:'米白',catalogSize:'S',color:'米白',colorGroup:'奶油米白',size:'S',style:'极简 · Clean Fit',styleTags:['极简通勤','Clean Fit','轻法式'],season:'spring',material:'垂感混纺（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 01 的下装可见区域；关联相似款 p82，不代表模特原片商品货号。'},
+ {id:'w3',productId:'p83',name:'奶油白低帮休闲鞋',catalogColor:'奶油白',catalogSize:'39',color:'奶油白',colorGroup:'奶油米白',size:'EU39',style:'简约日常',styleTags:['Clean Fit','日系自然'],season:'allseason',material:'织物 / 合成革（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 01 的鞋履可见区域；尺码 EU39 仅采用模特经纪资料鞋码，不代表用户适配建议。'},
+ {id:'w4',productId:'p84',name:'红白细条纹短袖 T 恤',catalogColor:'红白条纹',catalogSize:'S',color:'红白条纹',colorGroup:'红橘色系',size:'S',style:'复古休闲 · 轻松',styleTags:['复古休闲','美式复古'],season:'summer',material:'棉（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 02 的上装可见区域；关联相似款 p84，不代表原片品牌/货号。'},
+ {id:'w5',productId:'p85',name:'芥末黄高腰阔腿长裤',catalogColor:'芥末黄',catalogSize:'S',color:'芥末黄',colorGroup:'黄色系',size:'S',style:'复古休闲 · 美式',styleTags:['复古休闲','美式复古'],season:'spring',material:'棉混纺（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 02 的下装可见区域；关联相似款 p85，不代表原片品牌/货号。'},
+ {id:'w6',productId:'p86',name:'黑色短款蓬松外套',catalogColor:'黑色',catalogSize:'S',color:'黑色',colorGroup:'黑白灰',size:'S',style:'甜酷街头 · 机能',styleTags:['甜酷街头','美式复古'],season:'winter',material:'外观类别相似款（具体填充材质待商家确认）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 03 的外套可见区域；商品按外观相似款展示，不推断原片真实材质。'},
+ {id:'w7',productId:'p87',name:'棕黑豹纹阔腿长裤',catalogColor:'棕黑豹纹',catalogSize:'S',color:'棕黑豹纹',colorGroup:'大地棕卡其',size:'S',style:'甜酷街头 · 复古',styleTags:['甜酷街头','美式复古','复古休闲'],season:'autumn',material:'垂感混纺（演示规格）',img:"https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg",photoEvidenceType:'same_model_public_look_reference',photoNote:'来自 Xin Yu 官方作品集 Look 03 的下装可见区域；关联相似款 p87，不代表原片品牌/货号。'}
+];
+const V146_DEMO_WARDROBE=V146_DEMO_WARDROBE_ROWS.map(v146MakeWardrobeItem);
+wardrobe.splice(0,wardrobe.length,...V146_DEMO_WARDROBE);
+
+function v146ApplySizingToForm(){
+ const values={...V146_DEMO_SIZING};
+ try{const saved=JSON.parse(localStorage.getItem('vestoria-profile-sizing-v141')||'null');if(saved&&typeof saved==='object')Object.entries(saved).forEach(([k,v])=>{if(v!==null&&v!==undefined&&v!=='')values[k]=v;});}catch(e){}
+ profileSizing=values;
+ const ids={heightCm:'measureHeight',weightKg:'measureWeight',bustCm:'measureBust',waistCm:'measureWaist',hipCm:'measureHip',shoulderCm:'measureShoulder',inseamCm:'measureInseam',thighCm:'measureThigh',footLengthCm:'measureFoot',footWidthCm:'measureFootWidthCm',footWidth:'measureFootWidth',usualTopSize:'usualTopSize',usualOuterSize:'usualOuterSize',usualBottomSize:'usualBottomSize',usualJeansWaist:'usualJeansWaist',usualSkirtSize:'usualSkirtSize',usualDressSize:'usualDressSize',usualShoeSize:'usualShoeSize',fitPreference:'fitPreference',sizeRegion:'sizeRegion'};
+ Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=values[key]});
+ try{localStorage.setItem('vestoria-profile-sizing-v141',JSON.stringify(values));}catch(e){}
+}
+function seedCompleteDemoProfile(force=false){
+ if(!force&&profilePhotos.some(p=>p&&!p.isDemo))return;
+ profilePhotos=V146_DEMO_PROFILE_ASSETS.map((a)=>({...a,file:null,url:a.url,isDemo:true,source:'metro_models_public_portfolio',profileId:V146_DEMO_PROFILE_ID}));
+ demoProfileEnabled=true;
+ try{localStorage.setItem('vestoria-demo-profile-v141','1');localStorage.removeItem('vestoria-user-profile-mode-v146');}catch(e){}
+ v146ApplySizingToForm();
+ renderProfilePhotos();
+ renderWardrobe();
+ if($('#profileAuditNote'))$('#profileAuditNote').textContent='公开模特演示档案：Xin Yu（METRO Models，模特 ID 2276）。5 张参考照片均来自同一官方模特档案；这是公开作品集示例，不是当前用户本人。上传真实本人照片时会清空整套演示参考照，避免人物身份混用。经纪公司测量数据与演示估算值已分开标识。';
+ const avatar=document.querySelector('.profile-avatar');if(avatar)avatar.innerHTML='<img src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="Xin Yu 模特演示头像" onerror="this.parentElement.classList.add(\'avatar-load-failed\');this.remove()">';
+ const homeAvatar=document.querySelector('.home-profile-avatar');if(homeAvatar)homeAvatar.innerHTML='<img id="homeProfileAvatar" src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="Xin Yu 模特演示头像" onerror="this.parentElement.classList.add(\'avatar-load-failed\');this.remove()">';
+ const topAvatar=document.querySelector('.topbar .avatar');if(topAvatar)topAvatar.innerHTML='<img src="https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg" alt="Xin Yu 模特演示头像" onerror="this.parentElement.classList.add(\'avatar-load-failed\');this.remove()">';
+}
+function useDemoProfile(){seedCompleteDemoProfile(true);selectedGarments=[];renderGeneratorChoices();renderWardrobe();toast('已载入 Xin Yu 同一人物公开作品集演示档案；商城商品为图片可见款式的相似款演示。');}
+function hasUsableProfile(){const count=profilePhotos.filter(Boolean).length;return demoProfileEnabled?count>=3:(!!profilePhotos[0]&&!!profilePhotos[3]&&count>=3);}
+function chooseGenerationReferencePhotos(){
+ const preferred=[profilePhotos[0],profilePhotos[3],profilePhotos[2]||profilePhotos[1]||profilePhotos[4]].filter(Boolean);
+ if(preferred.length!==3)throw new Error('需要正面脸部、正面全身和 1 张补充参考照，共 3 张');
+ return preferred.map((p,i)=>({referenceId:p.id,viewType:p.viewType||photoSlots[[0,3,2][i]].key,role:p.role||photoSlots.find(x=>x.key===p.viewType)?.role||'body_reference',fileName:p.name,previewUrl:p.url,source:p.isDemo?'public_model_portfolio_demo':'local_upload',profileId:p.profileId||V146_DEMO_PROFILE_ID}));
+}
+function renderProfilePhotos(){
+ const avatarPhoto=profilePhotos.find(Boolean);
+ const avatarUrl=avatarPhoto?.url||(demoProfileEnabled?'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg':'');
+ const topAvatar=document.querySelector('.topbar .avatar');
+ if(topAvatar)topAvatar.innerHTML=avatarUrl?`<img src="${avatarUrl}" alt="个人头像" onerror="this.parentElement.classList.add('avatar-load-failed');this.remove()">`:'L';
+ const profileAvatar=document.querySelector('.profile-avatar');
+ if(profileAvatar)profileAvatar.innerHTML=avatarUrl?`<img src="${avatarUrl}" alt="个人形象头像" onerror="this.parentElement.classList.add('avatar-load-failed');this.remove()">`:'L';
+ const homeAvatar=document.querySelector('.home-profile-avatar');
+ if(homeAvatar)homeAvatar.innerHTML=avatarUrl?`<img id="homeProfileAvatar" src="${avatarUrl}" alt="个人形象头像" onerror="this.parentElement.classList.add('avatar-load-failed');this.remove()">`:'＋';
+ const guides=$('#profileGuides');
+ if(guides)guides.innerHTML=photoSlots.map((slot,i)=>{
+  const p=profilePhotos[i];
+  return `<div class="profile-photo-slot ${p?'uploaded':''} ${slot.required?'required':''}"><button class="guide ${p?'done':''}" onclick="pickProfilePhoto(${i})"><div class="silhouette">${p?`<img src="${p.url}" alt="${slot.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'♙'}${p?'<span class="check">✓</span>':''}</div><b>${p?.isDemo?(p.demoLabel||slot.name):slot.name}</b><small>${p?(p.isDemo?'同一模特公开作品集参考照 · 点击替换':'本人已上传 · 点击替换'):slot.hint}</small></button>${p?`<button class="profile-photo-remove" onclick="removeProfilePhoto(${i})">删除照片</button>`:''}</div>`;
+ }).join('');
+ const count=profilePhotos.filter(Boolean).length;
+ const label=demoProfileEnabled?`演示档案 ${count} / 5 张`:`已上传 ${count} / 5 张`;
+ const pc=$('#profileCount');if(pc)pc.textContent=label;
+ const badge=$('#profilePhotoCountBadge');if(badge)badge.textContent=count+' / 5 张';
+ const gc=$('#generatorProfileCount');if(gc)gc.textContent=(demoProfileEnabled?'演示档案已就绪 · ':'本人参考照片 ') + count+' / 5 张';
+ const hc=$('#homeProfileCount');if(hc)hc.textContent=demoProfileEnabled?'演示形象已就绪 · 5 / 5 张参考照':'已上传 '+count+' / 5 张参考照片';
+ const status=$('#homeProfileStatus');if(status)status.textContent=hasUsableProfile()?'可用于生成':'待建立';
+ const slots=$('#homePhotoSlots');if(slots)slots.innerHTML=photoSlots.map((slot,i)=>`<button class="home-photo-slot ${profilePhotos[i]?'done':''}" onclick="pickProfilePhoto(${i})" aria-label="${slot.name}">${profilePhotos[i]?`<img src="${profilePhotos[i].url}" alt="${slot.name}" onerror="this.parentElement.classList.add('asset-failed');this.remove()">`:'＋'}<small>${profilePhotos[i]?.isDemo?(profilePhotos[i].demoLabel||'同一人物参考'):(['正面脸','补充人像 A','补充人像 B','全身正','全身参考'][i])}</small></button>`).join('');
+}
+async function runPhotoAudit(){
+ const host=$('#photoAudit');if(!host)return;
+ if(demoProfileEnabled){host.innerHTML='<div class="audit-pass">演示档案已预置 5 张同一位 METRO Models 模特 Xin Yu 的公开作品集照片（正面面部近照、两张补充人像、两张全身穿搭照）。这不是当前用户上传照片；正式使用需取得照片使用授权。</div><div style="margin-top:6px">切换为本人照片时，将清空演示人物的全部参考图；真实上传照片需重新按正面脸部 / 全身 / 补充视角采集。</div>';return;}
+ const reports=[];for(let i=0;i<profilePhotos.length;i++){const p=profilePhotos[i];if(!p)continue;if(!p.file){reports.push(photoSlots[i].name+'：本地参考素材');continue;}const f=p.file;const issues=[];if(f.size>15*1024*1024)issues.push('超过 15MB');if(!['image/jpeg','image/png','image/webp'].includes(f.type))issues.push('格式建议 JPG/PNG/WEBP');reports.push(photoSlots[i].name+'：'+(issues.length?issues.join('、'):'格式检查通过'));}
+ host.innerHTML=`<div class="audit-pass">${reports.join('<br>')||'尚未上传本人照片'}</div><div style="margin-top:6px">本地演示仅做文件基本校验，正式环境仍需服务端图像审核。</div>`;
+}
+const __v146OriginalHandleProfileFiles=handleProfileFiles;
+async function handleProfileFiles(input){
+ if(demoProfileEnabled&&profilePhotos.some(p=>p&&p.isDemo)){profilePhotos=[];demoProfileEnabled=false;try{localStorage.removeItem('vestoria-demo-profile-v141');localStorage.setItem('vestoria-user-profile-mode-v146','1');}catch(e){}}
+ return __v146OriginalHandleProfileFiles(input);
+}
+const __v146OriginalHandleSingleProfileFile=handleSingleProfileFile;
+async function handleSingleProfileFile(input){
+ if(demoProfileEnabled&&profilePhotos.some(p=>p&&p.isDemo)){profilePhotos=[];demoProfileEnabled=false;try{localStorage.removeItem('vestoria-demo-profile-v141');localStorage.setItem('vestoria-user-profile-mode-v146','1');}catch(e){}}
+ return __v146OriginalHandleSingleProfileFile(input);
+}
+const __v146OriginalBuildPayload=buildAiGenerationPayload;
+buildAiGenerationPayload=function(cfg,candidates,imageProductVariants=[]){
+ const payload=__v146OriginalBuildPayload(cfg,candidates,imageProductVariants);
+ payload.personProfile={...(payload.personProfile||{}),personId:V146_DEMO_PROFILE_ID,profileLabel:demoProfileEnabled?'公开模特演示档案 · Xin Yu':'用户本人档案',isDemoProfile:!!demoProfileEnabled,avatarAssetUrl:demoProfileEnabled?'https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350384-8b15e8ffbc1fe4e516ea19c24a231b54.jpg':null};
+ payload.identityReferenceImages=(payload.identityReferenceImages||[]).map(x=>({...x,profileId:V146_DEMO_PROFILE_ID,identitySet:'single_person_consistent',isPublicModelDemo:!!demoProfileEnabled,modelId:'METRO-XINYU-2276',modelDisplayName:'Xin Yu',modelAgency:'METRO Models',sourcePage:'https://www.metromodels.com/cn/direct/2276-xin-yu/bio/'}));
+ payload.wardrobeLocks=wardrobe.filter(x=>(cfg.selectedWardrobeIds||[]).includes(x.id)).map(x=>({wardrobeItemId:x.id,category:x.category||x.slot,slot:x.slot,displayName:x.name,role:x.ownershipType==='DEMO_REFERENCE_NOT_OWNED'?'demo_reference_selected_item':'user_owned_locked_item',ownershipType:x.ownershipType,profileId:x.profileId,catalogRelation:{productId:x.linkedProductId,spuId:x.linkedSpuId,skuId:x.linkedSkuId,skuAttributes:x.skuAttributes,relationType:x.catalogRelationType||'USER_OWNED_REFERENCE_NOT_FOR_SALE'}}));
+ payload.demoSeedVersion='V1.4.7';payload.demoProfileId=V146_DEMO_PROFILE_ID;payload.identityMode=demoProfileEnabled?'same_real_model_public_portfolio_demo':'user_uploaded_identity';payload.photoRightsNote=demoProfileEnabled?'公开经纪公司作品集图片仅用于原型展示，生产使用前需取得授权。':'用户本人授权照片';
+ return payload;
+};
+// 让生成页默认有一套可直接体验的自有衣物，且组成与本地模特图一致。
+selectedGarments=[];
+
+
+/* ================= V1.4.7 SAME-PERSON MODEL + STRICT LOOK MATCH =================
+   Three result photographs are all from the same official METRO Models profile (Xin Yu / 2276).
+   Store items are explicit style-similar demo alternatives for visible garment slots, never the original photographed SKU.
+*/
+const V147_MODEL_ID='METRO-XINYU-2276';
+const V147_MODEL_SOURCE="https://www.metromodels.com/cn/direct/2276-xin-yu/bio/";
+const V147_LOOK_URLS=["https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/10420/large-1687350388-c06a8e8167db528cf956381b68d691d4.jpg", "https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072756-7008bb3b419986391c07f4814e996521.jpg", "https://mediaslide-europe.storage.googleapis.com/metromodels/pictures/2276/5994/large-1597072500-45f0e5921f018fe1d1df7ab7d00c5c84.jpg"];
+// Three curated look photos only; repeat across batches is allowed because the demo is a static portfolio preview.
+getDistinctDemoImages=function(count,cfg={}){
+ const shuffled=V147_LOOK_URLS.slice();
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+ return shuffled.slice(0,Math.min(count,shuffled.length));
+};
+// Photo mapping is the source of truth for item visibility; selected wardrobe slots suppress matching store tags.
+buildImageProductVariants=function(cfg,baseCandidates,imageUrls=[]){
+ const ownSlots=new Set(wardrobe.filter(x=>(cfg.selectedWardrobeIds||[]).includes(x.id)).flatMap(x=>normalizeWardrobeSlots(x)));
+ const ownsSeparate=ownSlots.has('top')||ownSlots.has('bottom');
+ return imageUrls.map(url=>{const preset=photoPresetForUrl(url);return (preset?.visibleProducts||[]).filter(item=>{
+  if(ownSlots.has(item.slot))return false;
+  if(ownsSeparate&&item.slot==='dress')return false;
+  if(ownSlots.has('dress')&&['top','bottom'].includes(item.slot))return false;
+  const product=products.find(p=>p.id===item.productId);return !!product&&Number(product.stock||0)>0&&product.status!=='缺货'&&product.status!=='下架';
+ }).map(item=>products.find(p=>p.id===item.productId)).filter(Boolean);});
+};
+loadOutfitHistory=function(){
+ try{const saved=JSON.parse(localStorage.getItem('vestoria-outfit-history-v147')||'null');outfitHistorySets=Array.isArray(saved)?saved.filter(x=>x&&Array.isArray(x.images)).slice(0,30).map(hydrateDemoSetAnnotations):[];}
+ catch(e){outfitHistorySets=[];}
+};
+saveOutfitHistory=function(){try{localStorage.setItem('vestoria-outfit-history-v147',JSON.stringify(outfitHistorySets.slice(0,30)));}catch(e){toast('本地历史记录空间不足，本次仅保留当前会话');}};
+seedOutfitHistory=function(){
+ outfitHistorySets=outfitHistorySets.filter(x=>!String(x.id||'').startsWith('DEMO-XINYU-'));
+ const urls=V147_LOOK_URLS.slice();
+ const cfg={scene:'city_commute',style:'同一模特 · 官方作品集三套造型',season:'allseason',weather:'晴朗',temperature:'16_20',selectedWardrobeIds:[],selectedWardrobeNames:[]};
+ const variants=buildImageProductVariants(cfg,[],urls);
+ const images=urls.map((url,i)=>{const preset=photoPresetForUrl(url),imageId='DEMO-XINYU-LOOKS-IMG-'+(i+1);const visible=(preset?.visibleProducts||[]).filter(item=>(variants[i]||[]).some(p=>p.id===item.productId));const ids=visible.map(x=>x.productId);const anns=buildImageAnnotations(visible,imageId,i,preset);return {id:imageId,assetId:preset.id,image:url,detectedProductIds:ids,annotations:anns,selectedProductIds:[],label:preset.label,imageIndex:i+1,photoType:'full_body',photoSource:'METRO Models official portfolio',photoSourcePage:V147_MODEL_SOURCE,modelId:V147_MODEL_ID,recognition:{status:'curated_demo_style_alternative',model:'same-model-portfolio-curation',modelVersion:'v147',annotationCount:anns.length}};});
+ const existing=outfitHistorySets.filter(x=>!String(x.id||'').startsWith('DEMO-145-')&&!String(x.id||'').startsWith('DEMO-144-'));
+ outfitHistorySets=[{id:'DEMO-XINYU-LOOKS',title:'Xin Yu · 同一人物三套全身穿搭示范',createdAt:'2026-12-18 09:00',season:'allseason',config:cfg,ownItems:[],storeCandidates:[...new Set(variants.flat().map(p=>p.id))],imageProductVariants:variants.map(a=>a.map(p=>p.id)),images,selectedProductIds:[],source:'same_person_public_portfolio_demo'},...existing].slice(0,30);saveOutfitHistory();
+};
+// Profile form storage migrates to a versioned key so old synthetic-model values cannot overwrite the public model data.
+v146ApplySizingToForm=function(){
+ const values={...V146_DEMO_SIZING};
+ try{const saved=JSON.parse(localStorage.getItem('vestoria-profile-sizing-v147')||'null');if(saved&&typeof saved==='object')Object.entries(saved).forEach(([k,v])=>{if(v!==null&&v!==undefined&&v!=='')values[k]=v;});}catch(e){}
+ profileSizing=values;
+ const ids={heightCm:'measureHeight',weightKg:'measureWeight',bustCm:'measureBust',waistCm:'measureWaist',hipCm:'measureHip',shoulderCm:'measureShoulder',inseamCm:'measureInseam',thighCm:'measureThigh',footLengthCm:'measureFoot',footWidthCm:'measureFootWidthCm',footWidth:'measureFootWidth',usualTopSize:'usualTopSize',usualOuterSize:'usualOuterSize',usualBottomSize:'usualBottomSize',usualJeansWaist:'usualJeansWaist',usualSkirtSize:'usualSkirtSize',usualDressSize:'usualDressSize',usualShoeSize:'usualShoeSize',fitPreference:'fitPreference',sizeRegion:'sizeRegion'};
+ Object.entries(ids).forEach(([key,id])=>{const el=document.getElementById(id);if(el)el.value=values[key];});
+ try{localStorage.setItem('vestoria-profile-sizing-v147',JSON.stringify(values));}catch(e){}
+};
+seedCompleteDemoProfile=function(force=false){
+ if(!force&&profilePhotos.some(p=>p&&!p.isDemo))return;
+ profilePhotos=V146_DEMO_PROFILE_ASSETS.map(a=>({...a,file:null,url:a.url,isDemo:true,source:'metro_models_public_portfolio',profileId:V146_DEMO_PROFILE_ID,modelId:V147_MODEL_ID,licenseStatus:'prototype_reference_only',demoLabel:a.viewType==='faceFront'?'正面面部参考':a.role==='body_full'?'正面全身穿搭':a.role==='body_full_reference'?'另一套全身穿搭':'同一人物补充人像'}));
+ demoProfileEnabled=true;try{localStorage.setItem('vestoria-demo-profile-v141','1');localStorage.removeItem('vestoria-user-profile-mode-v146');}catch(e){}
+ v146ApplySizingToForm();renderProfilePhotos();renderWardrobe();
+ if($('#profileAuditNote'))$('#profileAuditNote').textContent='演示档案：Xin Yu（METRO Models，ID 2276）；5 张照片来自同一官方模特作品集。公开照片只作为身份一致性演示，正式商业使用前需获得授权。身高/胸围/腰围/臀围/鞋码来自经纪公司公开资料，其余身体参数与常穿尺码为演示估算。';
+ const avatar=V146_DEMO_PROFILE_ASSETS[0].url;
+ const profileAvatar=document.querySelector('.profile-avatar');if(profileAvatar)profileAvatar.innerHTML=`<img src="${avatar}" alt="Xin Yu 模特演示头像">`;
+ const homeAvatar=document.querySelector('.home-profile-avatar');if(homeAvatar)homeAvatar.innerHTML=`<img id="homeProfileAvatar" src="${avatar}" alt="Xin Yu 模特演示头像">`;
+ const topAvatar=document.querySelector('.topbar .avatar');if(topAvatar)topAvatar.innerHTML=`<img src="${avatar}" alt="Xin Yu 模特演示头像">`;
+};
+chooseGenerationReferencePhotos=function(){
+ const chosen=[profilePhotos[0],profilePhotos[3],profilePhotos[4]].filter(Boolean);
+ if(chosen.length!==3)throw new Error('需要同一人物的面部正面照、全身照和另一张全身穿搭参考照，共 3 张');
+ return chosen.map((p,i)=>({referenceId:p.id,viewType:p.viewType,role:p.role,order:i+1,fileName:p.name,previewUrl:p.url,source:'public_model_portfolio_demo',profileId:V146_DEMO_PROFILE_ID,modelId:V147_MODEL_ID,sourcePage:V147_MODEL_SOURCE}));
+};
+// Use the exact look-specific product IDs in each image; never mix the three looks' product sets.
+buildOutfitSet=function(cfg,candidates,imageUrls){
+ const now=new Date(),id='LOOK-XINYU-'+now.getTime()+'-'+Math.random().toString(36).slice(2,6);
+ const urls=imageUrls||getDistinctDemoImages(FIXED_GENERATION_IMAGE_COUNT,cfg);
+ if(urls.length!==FIXED_GENERATION_IMAGE_COUNT)throw new Error('同一模特可用穿搭素材不足，未生成混用其他人物的图片');
+ const variants=buildImageProductVariants(cfg,candidates,urls);
+ const images=urls.map((url,i)=>{
+  const preset=photoPresetForUrl(url),visible=variants[i]||[],imageId=id+'-IMG-'+(i+1),visibleMap=(preset?.visibleProducts||[]).filter(v=>visible.some(p=>p.id===v.productId));
+  const ids=visible.map(p=>p.id),annotations=buildImageAnnotations(visibleMap,imageId,i,preset);
+  return {id:imageId,assetId:preset.id,image:url,detectedProductIds:ids,annotations,selectedProductIds:[],label:preset.label,imageIndex:i+1,photoType:'full_body',photoSource:'METRO Models official portfolio',photoSourcePage:V147_MODEL_SOURCE,modelId:V147_MODEL_ID,visualComposition:{presetId:preset.id,marketplaceProductIds:ids,ownedWardrobeItemIds:cfg.selectedWardrobeIds.slice(),annotationPolicy:'only image-visible style-alternative products'},recognition:{status:'curated_demo_style_alternative',model:'same-model-portfolio-curation',modelVersion:'v147',annotationCount:annotations.length}};
+ });
+ const visibleAll=[...new Map(variants.flat().map(p=>[p.id,p])).values()],allProducts=[...new Map([...candidates,...visibleAll].map(p=>[p.id,p])).values()];
+ const payload=buildAiGenerationPayload(cfg,allProducts,variants);
+ payload.demoSeedVersion='V1.4.7';payload.personProfile={...(payload.personProfile||{}),personId:V146_DEMO_PROFILE_ID,modelId:V147_MODEL_ID,modelName:'Xin Yu',agency:'METRO Models',isDemoProfile:true,sourcePage:V147_MODEL_SOURCE};
+ payload.photoManifest=images.map(im=>({imageId:im.id,assetId:im.assetId,modelId:im.modelId,photoSource:im.photoSource,photoSourcePage:im.photoSourcePage,visibleProductIds:im.detectedProductIds,annotationCount:im.annotations.length}));
+ payload.productMatchPolicy='Visible style-alternative only. The photo is a public model portfolio image; demo SKU is a comparable VESTORIA catalog alternative, never the original photographed brand/SKU.';
+ return {id,title:'Xin Yu · 同一人物三套穿搭演示',createdAt:now.toLocaleString('zh-CN'),season:cfg.season,config:cfg,ownItems:wardrobe.filter(x=>cfg.selectedWardrobeIds.includes(x.id)).map(x=>({id:x.id,name:x.name,img:x.img,slot:x.slot})),storeCandidates:[...new Set(variants.flat().map(p=>p.id))],imageProductVariants:variants.map(a=>a.map(p=>p.id)),images,selectedProductIds:[],requestPayload:payload,source:'same_person_public_portfolio_demo'};
+};
+// Old synthetic default wardrobe locks would suppress unrelated slots on this curated portfolio set; keep the wardrobe available but unselected.
+selectedGarments=[];
+
 init();
 bindV144Interactions();
+seedCompleteDemoProfile();
+selectedGarments=[];
 renderGeneratorChoices();
+runPhotoAudit();
+renderGeneratorChoices();
+renderWardrobe();
+renderHomeRecent();
 
 </script></body></html>
